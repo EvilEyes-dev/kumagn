@@ -1,5 +1,5 @@
 import type { Prediction } from '../../api/client'
-import { PlayButton, StatusBadge } from '../../components/ui'
+import { PlayButton, ValidationBadges } from '../../components/ui'
 import { displayFrench } from '../../domain/phrases'
 
 /** Affiche une reconnaissance : traduction, ou rejet explicite, puis les 3 hypothèses. */
@@ -15,15 +15,15 @@ export function PredictionView({ prediction }: { prediction: Prediction }) {
           </p>
           <p className="mt-1 text-2xl text-indigo-ink sm:text-3xl">{displayFrench(best)}</p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <StatusBadge status={best.status} />
-            <PlayButton src={best.audio} label="Écouter un locuteur natif" variant="quiet" />
+            <ValidationBadges phrase={best} />
+            {best.audio && <PlayButton src={best.audio} label="Écouter un locuteur natif" variant="quiet" />}
           </div>
         </div>
       ) : (
         <div className="rounded-2xl border border-reject/30 bg-reject-soft p-5 sm:p-6">
           <p className="text-sm font-medium text-reject">Expression non reconnue</p>
           <p className="mt-2 text-lg text-indigo-ink">
-            Cette prononciation ne correspond avec assez de certitude à aucune des 20 expressions connues.
+            Cette prononciation ne correspond avec assez de certitude à aucune des 20 expressions reconnues au micro.
             Rien n'est traduit.
           </p>
           <p className="mt-2 text-sm text-slate">

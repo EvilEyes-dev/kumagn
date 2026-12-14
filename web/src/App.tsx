@@ -21,7 +21,7 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <NavLink to="/" className="flex items-baseline gap-3">
             <span className="font-susu text-2xl font-bold">SoussouVoice</span>
-            <span className="text-sm text-slate">20 expressions · prototype</span>
+            <span className="text-sm text-slate">Prototype, vocabulaire restreint</span>
           </NavLink>
           <nav aria-label="Navigation principale" className="-mx-1 flex flex-wrap gap-1">
             {NAV.map((item) => (

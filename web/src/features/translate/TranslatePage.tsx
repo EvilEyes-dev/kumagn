@@ -17,8 +17,8 @@ export function TranslatePage() {
         <div>
           <h1 className="font-susu text-3xl font-bold sm:text-4xl">Assistant vocal soussou ↔ français</h1>
           <p className="mt-2 max-w-2xl text-slate">
-            Vocabulaire restreint de 20 expressions d'un assistant téléphonique : chiffres, oui et non, gestion des
-            contacts, maman et papa. Ce n'est pas un traducteur de conversations.
+            Vocabulaire restreint d'un assistant téléphonique : chiffres, oui, non et rien, gestion des contacts, maman
+            et papa. 20 expressions sont reconnues au micro. Ce n'est pas un traducteur de conversations.
           </p>
         </div>
         <div role="tablist" aria-label="Sens de traduction" className="inline-flex shrink-0 rounded-full border border-line bg-paper p-1">

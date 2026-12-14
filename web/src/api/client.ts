@@ -3,14 +3,23 @@
  */
 
 export type ValidationStatus = 'non_verifie' | 'valide' | 'a_corriger'
+export type AudioStatus = ValidationStatus | 'sans_audio'
 
 export interface Phrase {
   id: string
+  /** slr106 : classe du corpus ; soussouvoice : ajoutée par l'équipe */
+  source: 'slr106' | 'soussouvoice'
   french: string
   susu: string
-  status: ValidationStatus
-  audio: string
-  audio_alt: string
+  /** validation du texte et du sens */
+  linguistic_status: ValidationStatus
+  /** validation, séparée, de l'écoute des enregistrements */
+  audio_status: AudioStatus
+  /** null tant qu'aucun enregistrement n'existe pour cette expression */
+  audio: string | null
+  audio_alt: string | null
+  /** true seulement si le modèle audio a des références pour cette expression */
+  recognizable: boolean
 }
 
 export interface RankedPhrase extends Phrase {

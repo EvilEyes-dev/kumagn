@@ -1,17 +1,22 @@
 import { useRef, useState, type ReactNode } from 'react'
-import type { ValidationStatus } from '../api/client'
-import { STATUS_LABELS } from '../domain/phrases'
+import type { Phrase } from '../api/client'
+import { AUDIO_LABELS, LINGUISTIC_LABELS } from '../domain/phrases'
 
-export function StatusBadge({ status }: { status: ValidationStatus }) {
-  const style =
-    status === 'valide'
-      ? 'bg-ok-soft text-ok'
-      : status === 'a_corriger'
-        ? 'bg-reject-soft text-reject'
-        : 'bg-indigo-soft text-slate'
+function badgeStyle(status: string): string {
+  if (status === 'valide') return 'bg-ok-soft text-ok'
+  if (status === 'a_corriger') return 'bg-reject-soft text-reject'
+  return 'bg-indigo-soft text-slate'
+}
+
+/** Deux mentions distinctes : valider le sens ne valide pas l'enregistrement. */
+export function ValidationBadges({ phrase }: { phrase: Pick<Phrase, 'linguistic_status' | 'audio_status'> }) {
+  const base = 'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium'
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${style}`}>
-      {STATUS_LABELS[status]}
+    <span className="inline-flex flex-wrap gap-1.5">
+      <span className={`${base} ${badgeStyle(phrase.linguistic_status)}`}>{LINGUISTIC_LABELS[phrase.linguistic_status]}</span>
+      {phrase.audio_status !== 'sans_audio' && (
+        <span className={`${base} ${badgeStyle(phrase.audio_status)}`}>{AUDIO_LABELS[phrase.audio_status]}</span>
+      )}
     </span>
   )
 }

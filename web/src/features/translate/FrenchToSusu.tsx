@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Phrase } from '../../api/client'
-import { Notice, PlayButton, Spinner, StatusBadge } from '../../components/ui'
+import { Notice, PlayButton, Spinner, ValidationBadges } from '../../components/ui'
 import { GROUP_LABELS, digitOf, displayFrench, groupOf, searchPhrases, type PhraseGroup } from '../../domain/phrases'
 import { usePhrases } from './usePhrases'
 
@@ -61,21 +61,21 @@ function SearchBox({
   return (
     <div className="mt-3">
       <label htmlFor="fr-search" className="text-sm text-slate">
-        Rechercher dans les 20 expressions
+        Rechercher dans le vocabulaire
       </label>
       <input
         id="fr-search"
         type="search"
         value={query}
         onChange={(e) => onQuery(e.target.value)}
-        placeholder="ex. appelle, oui, 7, maman"
+        placeholder="ex. appelle, rien, 0, maman"
         className="mt-1 w-full rounded-xl border border-line bg-paper px-4 py-3 text-lg placeholder:text-slate/60 focus:border-indigo-ink focus:outline-none"
       />
       {query.trim() !== '' && (
         <div className="mt-2 flex flex-wrap gap-2">
           {matches.length === 0 ? (
             <p className="text-sm text-slate">
-              Cette expression ne fait pas partie du vocabulaire. Le prototype ne traduit que les 20 expressions
+              Cette expression ne fait pas partie du vocabulaire. Le prototype ne connaît que les expressions
               ci-dessous.
             </p>
           ) : (
@@ -169,18 +169,34 @@ function SusuCard({ phrase }: { phrase: Phrase }) {
       <p lang="sus" className="mt-3 font-susu text-5xl font-bold break-words sm:text-6xl">
         {phrase.susu}
       </p>
-      <div className="mt-6 flex flex-wrap gap-3">
-        <PlayButton src={phrase.audio} label="Écouter (voix A)" variant="quiet" />
-        <PlayButton src={phrase.audio_alt} label="Voix B" variant="quiet" />
-      </div>
+      {phrase.audio ? (
+        <div className="mt-6 flex flex-wrap gap-3">
+          <PlayButton src={phrase.audio} label="Écouter (voix A)" variant="quiet" />
+          {phrase.audio_alt && <PlayButton src={phrase.audio_alt} label="Voix B" variant="quiet" />}
+        </div>
+      ) : (
+        <p className="mt-6 rounded-xl bg-paper/10 px-4 py-3 text-indigo-soft">
+          Pas encore d'enregistrement pour cette expression.
+        </p>
+      )}
       <div className="mt-6 space-y-2 border-t border-paper/15 pt-4 text-sm text-indigo-soft/80">
         <div>
-          <StatusBadge status={phrase.status} />
+          <ValidationBadges phrase={phrase} />
         </div>
-        <p>
-          Enregistrements réels de deux locuteurs natifs du soussou, corpus SLR106 (Doumbouya et al., 2021), licence
-          CC BY-SA 4.0. Aucune voix n'est synthétisée.
-        </p>
+        {phrase.source === 'slr106' ? (
+          <p>
+            Enregistrements réels de deux locuteurs natifs du soussou, corpus SLR106 (Doumbouya et al., 2021),
+            licence CC BY-SA 4.0. Aucune voix n'est synthétisée.
+          </p>
+        ) : (
+          <p>Expression ajoutée et vérifiée par l'équipe SoussouVoice ; elle ne provient pas du corpus SLR106.</p>
+        )}
+        {!phrase.recognizable && (
+          <p>
+            Pas encore reconnue au micro : il faut d'abord l'enregistrer, l'ajouter aux données d'entraînement et
+            évaluer le modèle.
+          </p>
+        )}
       </div>
     </article>
   )

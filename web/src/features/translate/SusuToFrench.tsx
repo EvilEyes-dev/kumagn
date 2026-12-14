@@ -92,7 +92,7 @@ export function SusuToFrench() {
           <div className="rounded-2xl border border-dashed border-line p-6 text-slate">
             <p>La traduction française apparaîtra ici.</p>
             <p className="mt-2 text-sm">
-              Le système reconnaît uniquement les 20 expressions du vocabulaire. Pour toute autre parole, il doit
+              Le système reconnaît uniquement 20 expressions enregistrées. Pour toute autre parole, il doit
               répondre « non reconnue » plutôt que d'inventer une traduction.
             </p>
           </div>

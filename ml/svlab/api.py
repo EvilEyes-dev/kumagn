@@ -107,11 +107,17 @@ def phrase_payload(class_id: str) -> dict:
     lex = s.lexicon[class_id]
     return {
         "id": class_id,
-        "french": lex["francais"],
+        "source": lex["source"],
+        # Les corrections validées par un locuteur priment sur le texte source du corpus
+        "french": lex["francais_corrige"] or lex["francais"],
         "susu": lex["susu_corrige"] or lex["susu_source"],
-        "status": lex["statut"],
-        "audio": f"/api/audio/{lex['audio_principal']}",
-        "audio_alt": f"/api/audio/{lex['audio_alternatif']}",
+        # Deux validations distinctes : le sens (texte) et l'écoute des enregistrements
+        "linguistic_status": lex["statut_linguistique"],
+        "audio_status": lex["statut_audio"],
+        "audio": f"/api/audio/{lex['audio_principal']}" if lex["audio_principal"] else None,
+        "audio_alt": f"/api/audio/{lex['audio_alternatif']}" if lex["audio_alternatif"] else None,
+        # Reconnaissable au micro uniquement si la classe a des enregistrements de référence
+        "recognizable": class_id in s.recognizer.classes,
     }
 
 
@@ -158,7 +164,7 @@ def demo_clips() -> list[dict]:
     test = [u for u in s.susu.values() if s.split[u.speaker_id] == "test"]
     natives = sorted({u.speaker_id for u in test if u.speaker_mothertongue == "susu"})
     clips = []
-    for i, cid in enumerate(sorted(s.lexicon)):
+    for i, cid in enumerate(s.recognizer.classes):  # seules les classes enregistrées
         candidates = sorted((u for u in test if u.class_id == cid),
                             key=lambda u: (u.device_id != "d001", u.speaker_id))
         preferred = [natives[(i + k) % len(natives)] for k in range(len(natives))] if natives else []
@@ -257,7 +263,10 @@ def results() -> dict:
     return {
         "test": {"n_speakers": dtw["n_test_speakers"], "n_files": dtw["per_file"]["n"],
                  "n_pronunciations": dtw["per_pronunciation"]["n"], "n_oov": dtw["out_of_vocabulary"]["n"]},
-        "classes": dtw["classes"],
+        # Affichage : textes du lexique validé. Les fichiers de résultats, eux, ne sont pas modifiés
+        # (ils gardent la traduction du corpus au moment de l'évaluation, ex. 301 = « zero »).
+        "classes": [{**c, "french": phrase_payload(c["id"])["french"], "susu": phrase_payload(c["id"])["susu"]}
+                    for c in dtw["classes"]],
         "systems": systems,
         "selected": state().model_name,
         "oov_note": "Il s'agit d'énoncés d'autres langues du corpus (maninka, pular, français) et prénoms. "

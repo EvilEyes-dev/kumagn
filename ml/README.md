@@ -120,7 +120,17 @@ L'API utilise le classifieur s'il a été exporté. `SV_MODEL=dtw` force la base
 - **Peu de locuteurs natifs** : 7 sur 43 dans le corpus, 2 dans le test. Le top-1 mesuré sur ces 2 natifs est de 78,7 %
   sur 108 fichiers, un chiffre seulement indicatif.
 - Confusion principale : *firin* (deux) → *keren* (un).
-- Les textes soussou viennent des auteurs du corpus et sont **en cours de vérification** (`lexicon/slr106_susu_lexicon.csv`).
+- **Lexique** (`lexicon/slr106_susu_lexicon.csv`) : deux validations distinctes.
+  `statut_linguistique` (texte et sens) : 21/21 `valide`, vérifiées le 14/12/2026 par le porteur du projet, locuteur
+  du soussou. `statut_audio` (écoute des clips A et B) : 20 `non_verifie`, 1 `sans_audio` ; aucun enregistrement
+  n'a encore été écouté et validé individuellement. Décisions consignées :
+  - correction du corpus : *sese* (classe 301, label `301_zero`) signifie **« rien »**, pas « zéro ».
+    Seule la traduction change ; le mot prononcé et les résultats mesurés sont inchangés ;
+  - ajout de *fouyan* = **« zéro »** (classe **311**, `source = soussouvoice`). Il n'a **aucun enregistrement** :
+    il est consultable dans le sens Français → Soussou, mais **n'est pas reconnu au micro** tant qu'il n'a pas été
+    enregistré, intégré à l'entraînement et évalué.
+- Les fichiers `results/*.json` conservent la traduction du corpus au moment de l'évaluation (301 = « zero ») ;
+  l'API affiche les traductions du lexique vérifié.
 
 ## Licences
 
