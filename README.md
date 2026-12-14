@@ -13,7 +13,60 @@ supabase/   Migrations SQL (schéma, RLS, Storage) et tests de sécurité pgTAP
 ml/         Reconnaissance de commandes soussou (SLR106) + API locale — voir ml/README.md
 ```
 
-## Démarrage local
+## Démo hackathon : assistant vocal soussou ↔ français (local, sans Internet)
+
+### Ce que fait la démo, et ses limites
+
+- **Soussou → français** : on prononce une expression au micro, et l'application affiche son équivalent français.
+- **Français → soussou** : on choisit une expression française, et l'application affiche sa forme soussou et fait
+  entendre un véritable enregistrement du corpus SLR106. Aucune voix n'est synthétisée.
+- **Vocabulaire fermé** : 20 expressions d'un assistant téléphonique (chiffres, oui, non, contacts, maman, papa…).
+  **Seules ces 20 expressions enregistrées sont reconnues au micro.** Toute autre parole doit être rejetée, et ce
+  rejet reste imparfait (voir la page Résultats).
+- **Ce n'est pas un traducteur libre** : aucune phrase ni conversation n'est traduite, dans aucun sens.
+- Résultats mesurés, méthode et licences : pages « Résultats » et « Données et limites », et `ml/README.md`.
+
+### Prérequis
+
+- Python 3.12 et `ffmpeg` dans le PATH ; Node.js ≥ 20.
+- Le corpus SLR106 extrait dans `ml/data/slr106/` (hors Git) : voir `ml/README.md`, section Données.
+- La démo **n'utilise pas Supabase** et ne nécessite **aucun** fichier `.env`.
+
+### Installation (une seule fois)
+
+```bash
+cd ml
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m svlab.classifier export   # optionnel : modèle entraîné (sinon la démo utilise DTW seul)
+cd ../web
+npm install
+```
+
+### Lancement (deux terminaux)
+
+```bash
+# Terminal 1 : backend (API de reconnaissance), depuis ml/
+cd ml
+.venv/bin/uvicorn svlab.api:app --host 127.0.0.1 --port 8000
+# pour forcer la baseline sans entraînement : SV_MODEL=dtw .venv/bin/uvicorn svlab.api:app --host 127.0.0.1 --port 8000
+
+# Terminal 2 : frontend, depuis web/
+cd web
+npm run dev
+```
+
+| Adresse | Rôle |
+|---|---|
+| http://localhost:5173 | Application de démonstration |
+| http://127.0.0.1:8000/api/health | État du backend et système actif |
+| http://127.0.0.1:8000/api/docs | Documentation de l'API |
+
+Le frontend transmet les appels `/api` au backend (proxy Vite). Le micro du navigateur fonctionne sur `localhost`.
+Si le micro pose problème pendant la démo, utilisez la page « Démonstration » : elle reconnaît des clips de
+locuteurs jamais utilisés comme références.
+
+## Mode 2 (collecte, Supabase) : démarrage local
 
 Prérequis : Node.js ≥ 20, Docker.
 

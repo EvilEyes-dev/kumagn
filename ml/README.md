@@ -18,6 +18,11 @@ python3 -m venv .venv
 
 Ni PyTorch ni MMS ne sont nécessaires.
 
+Les bibliothèques de calcul sont **figées** (`numpy`, `scipy`, `scikit-learn`, `joblib`, `soundfile`), car ce sont
+celles qui ont produit les résultats et le modèle exporté. Vérifié le 14/12/2026 : un venv neuf installé depuis
+`requirements.txt` reconstruit avec `classifier export` un modèle strictement identique.
+scikit-learn reste en 1.10.x : `SVC(probability=True)`, utilisé par un candidat rejeté, disparaît en 1.11.
+
 ## Données (hors Git)
 
 Corpus **SLR106** — *West African Virtual Assistant Speech Recognition Corpus*, Doumbouya, Einstein & Piech (AAAI 2021),
@@ -70,10 +75,47 @@ Source : `results/dtw_test.json`.
 | Exactitude quand la commande est acceptée | 90,9 % | 90,9 % |
 | Hors-vocabulaire accepté à tort (2 143 énoncés en d'autres langues ou prénoms) | 46,7 % | — |
 
+## Expérience 2 : classifieur entraîné pour le rejet (`classifier.py`)
+
+```bash
+.venv/bin/python -m svlab.classifier tune     # entraînement sur TRAIN, choix sur DEV -> results/clf_dev.json
+.venv/bin/python -m svlab.classifier final    # UNE évaluation sur TEST + comparaison DTW -> results/clf_test.json
+.venv/bin/python -m svlab.classifier export   # ré-entraîne la config gelée sur TRAIN -> data/models/ (hors Git)
+```
+
+- **Objectif** : mieux rejeter le hors-vocabulaire. C'est un **modèle entraîné**.
+- **Données d'entraînement (TRAIN uniquement)** : les 20 commandes, plus une classe « inconnu » formée des 4 142 énoncés
+  non soussou des locuteurs train.
+- **Candidats** (budget de 2 h) :
+  - A. MFCC ramenées à une longueur fixe, avec régression logistique ou SVM : top-1 sur dev de 49 à 66 %, **rejeté** ;
+  - B. les 20 scores DTW par classe, avec régression logistique. Pour les exemples d'entraînement, les références du
+    même locuteur sont exclues.
+- **Critère d'adoption, fixé avant exécution** (sur DEV, au même taux de rejet des connus, 10 %) : au moins 10 points
+  de gain sur le hors-vocabulaire, et au plus 3 points de perte en top-1.
+  B (C = 1) a été adopté : top-1 dev 88,5 % contre 91,3 % pour DTW, hors-vocabulaire accepté 26,4 % contre 37,4 %.
+
+### Comparaison sur le même TEST (évaluation unique)
+
+| | MFCC + DTW | DTW + régression logistique (entraînée) |
+|---|---|---|
+| Top-1 (632 fichiers) | 87,2 % | 86,4 % |
+| Commandes connues rejetées | 9,5 % | 11,4 % |
+| Exactitude si acceptée | 90,9 % | 92,9 % |
+| **Hors-vocabulaire accepté à tort** (2 143) | **46,7 %** | **27,3 %** |
+| Natifs (2 locuteurs, 108 fichiers) : top-1 / rejet | 78,7 % / 11,1 % | 83,3 % / 19,4 % |
+| Maninka (7 loc., 302) : top-1 / rejet | 87,4 % / 9,3 % | 84,4 % / 11,6 % |
+| Pular (4 loc., 222) : top-1 / rejet | 91,0 % / 9,0 % | 90,5 % / 7,2 % |
+
+Le hors-vocabulaire accepté à tort par le classifieur se répartit ainsi : maninka 39,9 % (n = 416),
+français 35,1 % (n = 336), pular 25,3 % (n = 316), prénoms 20,6 % (n = 1 075).
+Une partie des acceptations du maninka sont des mots apparentés de même sens (*kelen* / *keren* pour « un »).
+
+L'API utilise le classifieur s'il a été exporté. `SV_MODEL=dtw` force la baseline.
+
 ## Limites
 
 - **Vocabulaire fermé** de 20 expressions (assistant téléphonique : chiffres, oui/non, contacts, maman/papa).
-- **Rejet faible** : près d'un énoncé hors-vocabulaire sur deux est accepté, en particulier en maninka, langue proche.
+- **Rejet imparfait** : 46,7 % du hors-vocabulaire accepté avec DTW, 27,3 % avec le classifieur ; le maninka, langue proche, est le plus difficile.
   Le hors-vocabulaire est approché par d'autres langues, pas par d'autres mots soussou.
 - **Peu de locuteurs natifs** : 7 sur 43 dans le corpus, 2 dans le test. Le top-1 mesuré sur ces 2 natifs est de 78,7 %
   sur 108 fichiers, un chiffre seulement indicatif.

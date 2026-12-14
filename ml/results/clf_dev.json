@@ -1,0 +1,66 @@
+{
+  "split_version": "slr106_susu_v1",
+  "git_sha": "34786aa",
+  "dtw_dev_reference": {
+    "top1": 0.912568306010929,
+    "oov_false_acceptance": 0.3741690408357075
+  },
+  "criterion": "gain hors-vocabulaire >= 0.10 et perte top1 <= 0.03 (dev)",
+  "grid": [
+    {
+      "name": "A_logreg_N16_C0.1",
+      "threshold": 0.06153093702090069,
+      "top1": 0.5355191256830601,
+      "false_rejection_rate": 0.10109289617486339,
+      "accuracy_when_accepted": 0.5562310030395137,
+      "oov_false_acceptance": 0.698005698005698,
+      "adoptable": false
+    },
+    {
+      "name": "A_logreg_N16_C1",
+      "threshold": 0.009841935952306518,
+      "top1": 0.4890710382513661,
+      "false_rejection_rate": 0.10109289617486339,
+      "accuracy_when_accepted": 0.5167173252279635,
+      "oov_false_acceptance": 0.7037037037037037,
+      "adoptable": false
+    },
+    {
+      "name": "A_svm_N16_C10",
+      "threshold": 0.022397811169317876,
+      "top1": 0.6584699453551912,
+      "false_rejection_rate": 0.10109289617486339,
+      "accuracy_when_accepted": 0.7021276595744681,
+      "oov_false_acceptance": 0.5745489078822412,
+      "adoptable": false
+    },
+    {
+      "name": "A_svm_N24_C10",
+      "threshold": 0.024271331312528968,
+      "top1": 0.6557377049180327,
+      "false_rejection_rate": 0.10109289617486339,
+      "accuracy_when_accepted": 0.7112462006079028,
+      "oov_false_acceptance": 0.5280151946818613,
+      "adoptable": false
+    },
+    {
+      "name": "B_dtwscores_logreg_C1",
+      "threshold": 0.5116482367687399,
+      "top1": 0.8852459016393442,
+      "false_rejection_rate": 0.10109289617486339,
+      "accuracy_when_accepted": 0.9240121580547113,
+      "oov_false_acceptance": 0.26400759734093066,
+      "adoptable": true
+    },
+    {
+      "name": "B_dtwscores_logreg_C10",
+      "threshold": 0.5283523041647636,
+      "top1": 0.860655737704918,
+      "false_rejection_rate": 0.10109289617486339,
+      "accuracy_when_accepted": 0.8966565349544073,
+      "oov_false_acceptance": 0.30864197530864196,
+      "adoptable": false
+    }
+  ],
+  "selected": "B_dtwscores_logreg_C1"
+}

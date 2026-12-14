@@ -1,9 +1,17 @@
-# Dépendances légères du module expérimental (pas de PyTorch, pas de MMS).
+# Module expérimental : pas de PyTorch, pas de MMS.
 # Installation : python3 -m venv ml/.venv && ml/.venv/bin/pip install -r ml/requirements.txt
-numpy>=2.0,<3
-scipy>=1.13,<2
-scikit-learn>=1.5,<2
-soundfile>=0.12,<1
+#
+# Calcul et modèle : versions FIGÉES. Ce sont celles qui ont produit results/*.json et
+# data/models/classifier.joblib ; un fichier joblib n'est fiable qu'avec la même version de scikit-learn.
+# scikit-learn reste en 1.10.x : SVC(probability=True), utilisé par un candidat rejeté de l'expérience,
+# est retiré en 1.11.
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+joblib==1.6.0
+soundfile==0.14.0
+
+# API locale de démonstration : sans effet sur les résultats, versions compatibles.
 fastapi>=0.115,<1
 uvicorn>=0.30,<1
 python-multipart>=0.0.9,<1
