@@ -1,0 +1,40 @@
+# --- Secrets : ne jamais versionner ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Node / Vite ---
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- Données audio et artefacts ML (données personnelles : jamais dans Git) ---
+ml/data/
+ml/outputs/
+*.wav
+*.webm
+*.ogg
+*.mp3
+*.m4a
+
+# --- Supabase local ---
+supabase/.branches/
+supabase/.temp/
+
+# --- Éditeurs / OS / outils locaux ---
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json*
+*.log
