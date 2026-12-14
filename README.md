@@ -10,7 +10,7 @@ Parcours MVP : **enregistrement → transcription humaine → validation → exp
 ```
 web/        Frontend React + TypeScript strict + Vite + Tailwind CSS
 supabase/   Migrations SQL (schéma, RLS, Storage) et tests de sécurité pgTAP
-ml/         Expérimentations Python (à venir)
+ml/         Reconnaissance de commandes soussou (SLR106) + API locale — voir ml/README.md
 ```
 
 ## Démarrage local

@@ -1,0 +1,9 @@
+# Dépendances légères du module expérimental (pas de PyTorch, pas de MMS).
+# Installation : python3 -m venv ml/.venv && ml/.venv/bin/pip install -r ml/requirements.txt
+numpy>=2.0,<3
+scipy>=1.13,<2
+scikit-learn>=1.5,<2
+soundfile>=0.12,<1
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.9,<1

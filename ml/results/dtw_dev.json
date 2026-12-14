@@ -1,0 +1,96 @@
+{
+  "split_version": "slr106_susu_v1",
+  "git_sha": "fdfeb7d",
+  "selected": {
+    "features_name": "mfcc13+d+dd_cmvn_trim",
+    "features": {
+      "n_mfcc": 13,
+      "n_mels": 26,
+      "frame_ms": 25.0,
+      "hop_ms": 10.0,
+      "deltas": true,
+      "cmvn": true,
+      "trim_silence": true,
+      "trim_db": 30.0
+    },
+    "k": 3,
+    "band": null,
+    "reject_threshold": 3.821849083759581
+  },
+  "threshold_rule": "quantile 0.90 des meilleurs scores des commandes connues (dev)",
+  "dev_oov_false_acceptance": 0.3741690408357075,
+  "grid": [
+    {
+      "features": "mfcc13+d+dd_cmvn_trim",
+      "k": 1,
+      "top1": 0.8852459016393442,
+      "top3": 0.9699453551912568
+    },
+    {
+      "features": "mfcc13+d+dd_cmvn_trim",
+      "k": 3,
+      "top1": 0.912568306010929,
+      "top3": 0.9699453551912568
+    },
+    {
+      "features": "mfcc13+d+dd_cmvn_trim",
+      "k": 5,
+      "top1": 0.9043715846994536,
+      "top3": 0.9699453551912568
+    },
+    {
+      "features": "mfcc13+d+dd_cmvn_notrim",
+      "k": 1,
+      "top1": 0.8934426229508197,
+      "top3": 0.9808743169398907
+    },
+    {
+      "features": "mfcc13+d+dd_cmvn_notrim",
+      "k": 3,
+      "top1": 0.9316939890710383,
+      "top3": 0.9781420765027322
+    },
+    {
+      "features": "mfcc13+d+dd_cmvn_notrim",
+      "k": 5,
+      "top1": 0.9180327868852459,
+      "top3": 0.9863387978142076
+    },
+    {
+      "features": "mfcc13_cmvn_trim",
+      "k": 1,
+      "top1": 0.8224043715846995,
+      "top3": 0.9863387978142076
+    },
+    {
+      "features": "mfcc13_cmvn_trim",
+      "k": 3,
+      "top1": 0.8879781420765027,
+      "top3": 0.9918032786885246
+    },
+    {
+      "features": "mfcc13_cmvn_trim",
+      "k": 5,
+      "top1": 0.8797814207650273,
+      "top3": 0.994535519125683
+    },
+    {
+      "features": "mfcc20+d+dd_cmvn_trim_40mel",
+      "k": 1,
+      "top1": 0.7814207650273224,
+      "top3": 0.9344262295081968
+    },
+    {
+      "features": "mfcc20+d+dd_cmvn_trim_40mel",
+      "k": 3,
+      "top1": 0.8415300546448088,
+      "top3": 0.9453551912568307
+    },
+    {
+      "features": "mfcc20+d+dd_cmvn_trim_40mel",
+      "k": 5,
+      "top1": 0.8469945355191257,
+      "top3": 0.9480874316939891
+    }
+  ]
+}

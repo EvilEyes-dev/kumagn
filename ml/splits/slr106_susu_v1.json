@@ -1,0 +1,95 @@
+{
+  "version": "slr106_susu_v1",
+  "seed": 20261215,
+  "method": "speaker-level, stratified by speaker_mothertongue, ratios test=0.30 dev=0.20 train=rest (in speakers)",
+  "metadata_sha256": "3b85e2b39f1a7bcc6326617631a03f142aef9ef6bcea39af493a9bfd04b284ef",
+  "summary": {
+    "train": {
+      "speakers": 22,
+      "susu_files": 1100,
+      "susu_pronunciations": 420,
+      "mothertongue": {
+        "maninka": 12,
+        "pular": 6,
+        "susu": 4
+      }
+    },
+    "dev": {
+      "speakers": 8,
+      "susu_files": 366,
+      "susu_pronunciations": 155,
+      "mothertongue": {
+        "maninka": 5,
+        "pular": 2,
+        "susu": 1
+      }
+    },
+    "test": {
+      "speakers": 13,
+      "susu_files": 632,
+      "susu_pronunciations": 244,
+      "mothertongue": {
+        "maninka": 7,
+        "pular": 4,
+        "susu": 2
+      }
+    },
+    "excluded": {
+      "speakers": 6,
+      "susu_files": 0,
+      "susu_pronunciations": 0,
+      "mothertongue": {}
+    }
+  },
+  "speakers": {
+    "s001": "dev",
+    "s002": "excluded",
+    "s003": "train",
+    "s004": "test",
+    "s005": "test",
+    "s006": "excluded",
+    "s007": "dev",
+    "s008": "excluded",
+    "s009": "test",
+    "s010": "train",
+    "s011": "test",
+    "s012": "train",
+    "s013": "train",
+    "s014": "train",
+    "s015": "test",
+    "s016": "test",
+    "s017": "train",
+    "s018": "test",
+    "s019": "train",
+    "s020": "test",
+    "s021": "train",
+    "s022": "train",
+    "s023": "train",
+    "s024": "test",
+    "s025": "train",
+    "s026": "train",
+    "s027": "train",
+    "s028": "test",
+    "s029": "train",
+    "s030": "excluded",
+    "s031": "dev",
+    "s032": "train",
+    "s033": "train",
+    "s034": "dev",
+    "s035": "train",
+    "s036": "dev",
+    "s037": "dev",
+    "s038": "train",
+    "s039": "train",
+    "s040": "train",
+    "s041": "test",
+    "s042": "dev",
+    "s043": "train",
+    "s044": "train",
+    "s045": "test",
+    "s046": "test",
+    "s047": "excluded",
+    "s048": "dev",
+    "s049": "excluded"
+  }
+}
