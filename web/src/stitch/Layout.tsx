@@ -107,16 +107,25 @@ const TABS: { to: string; label: string; icon: IconName }[] = [
  * logo, 4 entrées, devise en bas. Collée à l'écran pendant le défilement.
  * Une seule des deux navigations est affichée (display: none pour l'autre).
  */
-/** Entrée réservée au rôle validator (affichage seulement ; le serveur vérifie le rôle). */
-const LINGUIST_TAB: { to: string; label: string; icon: IconName } = { to: '/linguiste', label: 'Espace linguiste', icon: 'verified' }
+/**
+ * Menu d'un linguiste (rôle validator) : il ne joue pas, il décide. Affichage
+ * seulement ; le serveur vérifie le rôle à chaque appel.
+ */
+const LINGUIST_TABS: { to: string; label: string; icon: IconName }[] = [
+  { to: '/linguiste', label: 'Espace linguiste', icon: 'verified' },
+  { to: '/profil', label: 'Profil', icon: 'person' },
+]
+
+function useTabs() {
+  return useMyRole() === 'validator' ? LINGUIST_TABS : TABS
+}
 
 function SideNav() {
-  const role = useMyRole()
-  const tabs = role === 'validator' ? [...TABS, LINGUIST_TAB] : TABS
+  const tabs = useTabs()
   return (
     <aside className="hidden lg:flex sticky top-0 h-dvh w-64 shrink-0 flex-col justify-between bg-surface-container border-r border-outline p-gutter-lg">
       <div className="flex flex-col gap-gutter-xl">
-        <NavLink to="/accueil" aria-label="KUMAGN, retour à l'accueil" className="self-start rounded-md">
+        <NavLink to={tabs[0]?.to ?? '/accueil'} aria-label="KUMAGN, retour à l'accueil" className="self-start rounded-md">
           <BrandLogo className="h-10" />
         </NavLink>
         <nav aria-label="Navigation principale" className="flex flex-col gap-gutter-sm">
@@ -150,12 +159,13 @@ function SideNav() {
   )
 }
 
-/** Navigation inférieure fixe à 4 onglets (maquette Stitch mobile), masquée en desktop. */
+/** Navigation inférieure fixe (4 onglets, 2 pour un linguiste), masquée en desktop. */
 export function BottomNav() {
+  const tabs = useTabs()
   return (
     <nav aria-label="Navigation principale" className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container border-t border-outline">
-      <div className="max-w-md mx-auto grid grid-cols-4 px-gutter-sm py-gutter-sm gap-gutter-xs">
-        {TABS.map((tab) => (
+      <div className={`max-w-md mx-auto grid ${tabs.length === 2 ? 'grid-cols-2' : 'grid-cols-4'} px-gutter-sm py-gutter-sm gap-gutter-xs`}>
+        {tabs.map((tab) => (
           <NavLink
             key={tab.to}
             to={tab.to}

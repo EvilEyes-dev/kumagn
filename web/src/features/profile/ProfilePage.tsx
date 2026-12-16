@@ -32,20 +32,52 @@ export default function ProfilePage() {
         <h1 className="sr-only">Profil et paramètres</h1>
         {state.status === 'loading' && <Loading label="Chargement de ton profil…" />}
         {state.status === 'error' && <ErrorNotice error={state.error} onRetry={reload} />}
-        {state.status === 'ready' && (
+        {state.status === 'ready' && (() => {
+          // Un linguiste ne joue pas : ni langue de jeu, ni défis. Il garde l'accès à ce qui le
+          // concerne encore (enregistrements envoyés avant son rôle, autorisations accordées), pour
+          // pouvoir les retirer.
+          const linguist = state.data.profile.role === 'validator'
+          const hasRecordings = state.data.contributions.some((c) => c.status !== 'withdrawn')
+          const isGranted = (scope: string) => state.data.consents.some((c) => c.scope === scope && c.granted)
+          const consentCopies = [
+            COLLECTION_COPY,
+            ...REVIEW_COPIES,
+            // Non demandées par KUMAGN : visibles seulement si accordées un jour, pour les retirer.
+            ...UNUSED_COPIES.filter((copy) => isGranted(copy.scope)),
+          ].filter((copy) => !linguist || isGranted(copy.scope))
+          return (
           <>
-            <Identity data={state.data} />
+            {linguist ? <LinguistIdentity /> : <Identity data={state.data} />}
             <div className="grid gap-gutter-lg lg:grid-cols-2 lg:items-start">
               <div className="flex flex-col gap-gutter-lg">
-                <LanguageSection data={state.data} />
-                <RecordingsSection
-                  contributions={state.data.contributions}
-                  languageNames={state.data.languageNames}
-                  pending={pending}
-                  onWithdraw={withdraw}
-                />
+                {linguist ? (
+                  <section aria-labelledby="role" className="flex flex-col gap-gutter-sm">
+                    <h2 id="role" className="font-title text-title-md text-on-surface">Ton rôle</h2>
+                    <CardLink
+                      to="/linguiste"
+                      icon="verified"
+                      title="Espace linguiste"
+                      description="Décisions officielles sur les enregistrements"
+                    />
+                    <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                      En tant que linguiste, tu ne joues pas : tu rends les décisions officielles. Tu ne peux jamais
+                      décider sur ta propre voix, ni sur un enregistrement que tu as déjà évalué comme joueur.
+                    </p>
+                  </section>
+                ) : (
+                  <LanguageSection data={state.data} />
+                )}
+                {(!linguist || hasRecordings) && (
+                  <RecordingsSection
+                    contributions={state.data.contributions}
+                    languageNames={state.data.languageNames}
+                    pending={pending}
+                    onWithdraw={withdraw}
+                  />
+                )}
               </div>
               <div className="flex flex-col gap-gutter-lg">
+                {consentCopies.length > 0 && (
                 <section aria-labelledby="autorisations" className="flex flex-col gap-gutter-sm">
                   <h2 id="autorisations" className="font-title text-title-md text-on-surface">Autorisations</h2>
                   <p className="font-body text-body-md text-on-surface-variant text-pretty">
@@ -58,12 +90,7 @@ export default function ProfilePage() {
                       : 'Majorité non attestée : les défis vocaux et l’écoute des voix ne sont pas disponibles.'}
                   </p>
                   {actionError !== null && <ErrorNotice error={actionError} />}
-                  {[
-                    COLLECTION_COPY,
-                    ...REVIEW_COPIES,
-                    // Non demandées par KUMAGN : visibles seulement si accordées un jour, pour les retirer.
-                    ...UNUSED_COPIES.filter((copy) => state.data.consents.some((c) => c.scope === copy.scope && c.granted)),
-                  ].map((copy) => (
+                  {consentCopies.map((copy) => (
                     <ConsentRow
                       key={copy.scope}
                       copy={copy}
@@ -75,22 +102,16 @@ export default function ProfilePage() {
                     />
                   ))}
                 </section>
+                )}
                 <section aria-labelledby="compte" className="flex flex-col gap-gutter-sm">
                   <h2 id="compte" className="font-title text-title-md text-on-surface">Compte</h2>
-                  {state.data.profile.role === 'validator' && (
-                    <CardLink
-                      to="/linguiste"
-                      icon="verified"
-                      title="Espace linguiste"
-                      description="Décisions officielles sur les enregistrements"
-                    />
-                  )}
                   <SignOutButton fullWidth />
                 </section>
               </div>
             </div>
           </>
-        )}
+          )
+        })()}
       </div>
     </StitchShell>
   )
@@ -127,6 +148,26 @@ function Identity({ data }: { data: ProfileData }) {
       <div className="grid grid-cols-2 gap-gutter-md shrink-0">
         <Stat value={recordedWords} label={recordedWords > 1 ? 'Mots enregistrés' : 'Mot enregistré'} accent />
         <Stat value={data.reviewsCount} label={data.reviewsCount > 1 ? 'Avis donnés' : 'Avis donné'} />
+      </div>
+    </section>
+  )
+}
+
+/** En-tête du profil d'un linguiste : pas d'XP ni de Kémo, il ne joue pas. */
+function LinguistIdentity() {
+  const session = useSession()
+  const email = session.status === 'signed_in' ? (session.session.user.email ?? '') : ''
+  return (
+    <section
+      aria-label="Ton profil"
+      className={`${CARD} shadow-sm p-gutter-lg flex items-center gap-gutter-md min-w-0`}
+    >
+      <span className="w-16 h-16 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+        <Icon name="verified" size={32} filled />
+      </span>
+      <div className="flex flex-col gap-gutter-xs min-w-0">
+        <p className="font-headline text-headline-md lg:text-headline-lg text-on-surface break-all">{email}</p>
+        <p className="font-body text-body-md text-on-surface-variant">Linguiste</p>
       </div>
     </section>
   )

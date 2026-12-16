@@ -19,6 +19,7 @@ const LinguistPage = lazy(() => import('./features/linguist/LinguistPage'))
 const WelcomePage = lazy(() => import('./features/welcome/WelcomePage'))
 const GuestOnly = lazy(() => import('./features/auth/guards').then((m) => ({ default: m.GuestOnly })))
 const RequireSession = lazy(() => import('./features/auth/guards').then((m) => ({ default: m.RequireSession })))
+const PlayerOnly = lazy(() => import('./features/auth/guards').then((m) => ({ default: m.PlayerOnly })))
 const RequireValidator = lazy(() => import('./features/auth/guards').then((m) => ({ default: m.RequireValidator })))
 
 // Aperçu des composants Stitch : uniquement en développement (absent du build).
@@ -37,7 +38,9 @@ const StitchPreview = import.meta.env.DEV ? lazy(() => import('./stitch/StitchPr
  *   /linguiste                 Espace linguiste (rôle validator ; le serveur vérifie aussi le rôle)
  *   /compte                    ancienne adresse, redirigée vers /profil
  *   /                          bienvenue (visiteurs) ; un joueur connecté va à l'accueil
- * Toutes les routes du jeu exigent une session (RequireSession).
+ * Toutes les routes du jeu exigent une session (RequireSession). Les écrans de joueur
+ * (PlayerOnly) renvoient un linguiste vers /linguiste : son interface se limite à
+ * l'Espace linguiste et au Profil.
  */
 export default function App() {
   return (
@@ -53,14 +56,14 @@ export default function App() {
         <Route path="/connexion" element={<Lazy><GuestOnly><LoginPage /></GuestOnly></Lazy>} />
         <Route path="/inscription" element={<Lazy><GuestOnly><SignupPage /></GuestOnly></Lazy>} />
         <Route path="/compte" element={<Navigate to="/profil" replace />} />
-        <Route path="/accueil" element={<Lazy><RequireSession><HomePage /></RequireSession></Lazy>} />
-        <Route path="/defi" element={<Lazy><RequireSession><ChallengePage /></RequireSession></Lazy>} />
-        <Route path="/collection" element={<Lazy><RequireSession><CollectionPage /></RequireSession></Lazy>} />
+        <Route path="/accueil" element={<Lazy><RequireSession><PlayerOnly><HomePage /></PlayerOnly></RequireSession></Lazy>} />
+        <Route path="/defi" element={<Lazy><RequireSession><PlayerOnly><ChallengePage /></PlayerOnly></RequireSession></Lazy>} />
+        <Route path="/collection" element={<Lazy><RequireSession><PlayerOnly><CollectionPage /></PlayerOnly></RequireSession></Lazy>} />
         <Route path="/profil" element={<Lazy><RequireSession><ProfilePage /></RequireSession></Lazy>} />
-        <Route path="/langue" element={<Lazy><RequireSession><LanguagePage /></RequireSession></Lazy>} />
-        <Route path="/compagnon" element={<Lazy><RequireSession><CompanionPage /></RequireSession></Lazy>} />
+        <Route path="/langue" element={<Lazy><RequireSession><PlayerOnly><LanguagePage /></PlayerOnly></RequireSession></Lazy>} />
+        <Route path="/compagnon" element={<Lazy><RequireSession><PlayerOnly><CompanionPage /></PlayerOnly></RequireSession></Lazy>} />
         <Route path="/linguiste" element={<Lazy><RequireSession><RequireValidator><LinguistPage /></RequireValidator></RequireSession></Lazy>} />
-        <Route path="/valider" element={<Lazy><RequireSession><ReviewPage /></RequireSession></Lazy>} />
+        <Route path="/valider" element={<Lazy><RequireSession><PlayerOnly><ReviewPage /></PlayerOnly></RequireSession></Lazy>} />
       </Route>
       {StitchPreview && (
         <Route
