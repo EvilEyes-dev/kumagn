@@ -3,8 +3,7 @@
  * (réponse vocale, avis, quiz). Jours comptés dans le fuseau du navigateur.
  */
 
-/** Nombre d'actions récompensées visé chaque jour. */
-export const DAILY_GOAL = 3
+import type { ActivityEvent } from '../../services/progress'
 
 function dayKey(date: Date): string {
   return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`
@@ -34,4 +33,28 @@ export function computeStreak(isoDates: string[], now: Date = new Date()): Strea
     cursor.setDate(cursor.getDate() - 1)
   }
   return { days, today, atRisk: days > 0 && today === 0 }
+}
+
+/** Un objectif du jour : sa progression est calculée depuis mes gains d'XP d'aujourd'hui. */
+export interface DailyQuest {
+  key: 'name' | 'review' | 'xp'
+  label: string
+  icon: 'mic' | 'hearing' | 'star'
+  done: number
+  target: number
+}
+
+/**
+ * Trois objectifs par jour, remis à zéro à minuit (fuseau du navigateur). Ils ne
+ * donnent pas d'XP en plus : ils orientent le joueur (jouer, vérifier, persévérer).
+ */
+export function computeQuests(events: ActivityEvent[], now: Date = new Date()): DailyQuest[] {
+  const today = events.filter((e) => dayKey(new Date(e.createdAt)) === dayKey(now))
+  const count = (source: ActivityEvent['source']) => today.filter((e) => e.source === source).length
+  const xp = today.reduce((sum, e) => sum + e.amount, 0)
+  return [
+    { key: 'name', label: 'Nomme 3 images', icon: 'mic', done: Math.min(count('contribution'), 3), target: 3 },
+    { key: 'review', label: 'Écoute 2 voix en gardien', icon: 'hearing', done: Math.min(count('review'), 2), target: 2 },
+    { key: 'xp', label: 'Gagne 50 XP', icon: 'star', done: Math.min(xp, 50), target: 50 },
+  ]
 }

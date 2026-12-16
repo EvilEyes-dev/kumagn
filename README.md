@@ -34,8 +34,11 @@ autorisations explicites et séparées (voir [Données vocales et consentements]
    Collection), images jamais enregistrées d'abord.
 5. **Récompenses** : +10 XP par réponse envoyée, écran « Bien joué ! » ou « Kémo a grandi ! » au passage d'un
    stade, récapitulatif de fin de session (« Catégorie terminée ! Nouvelle catégorie débloquée »).
-6. **Vérifier une prononciation** (`/valider`), mission facultative : écouter la réponse anonyme d'un autre
-   joueur et répondre « Correct », « Incorrect » ou « Je ne sais pas ».
+6. **Gardien des voix** (`/valider`, onglet « Gardien » du menu) : écouter la réponse anonyme d'un autre joueur
+   de la même langue et répondre « Correct », « Incorrect » ou « Je ne sais pas » (+5 XP pour un avis décisif,
+   +2 XP sinon). Mise en avant sur l'accueil, proposée à la fin de chaque session de défi et comptée dans les
+   objectifs du jour ; volontairement non bloquante : quand peu de joueurs partagent une langue, il n'y a parfois
+   aucune voix à écouter.
 7. **Collection : un parcours par catégories** (`/collection`) : Salutations et maison, Fruits, Légumes,
    Tubercules et céréales, Vêtements, Nature et animaux, Arbres. Seule la première est ouverte au départ ; une
    catégorie s'ouvre quand **toutes les images de la précédente ont été envoyées** (sans attendre leur validation).
@@ -49,9 +52,12 @@ autorisations explicites et séparées (voir [Données vocales et consentements]
    indécis, jugées incorrectes, sans avis, jugées correctes), décide une par une ou par lot et
    consulte l'historique de ses décisions. Aucune identité d'auteur ni d'évaluateur n'est affichée.
 
-**Engagement** : série de jours consécutifs et objectif du jour (3 actions récompensées), calculés côté
-navigateur à partir de l'historique d'XP du joueur ; micro-animations (Kémo, compteur d'XP) désactivées si le
-système demande moins d'animations.
+**Accueil et engagement** : Kémo parle (un message selon la situation : série à prolonger, images restantes,
+stade tout proche…) et saute quand on le touche ; la carte « Ton parcours » montre la catégorie en cours, ses
+images (envoyées en couleur), ce qu'il reste avant de débloquer la suivante, et la collection entière ; trois
+**objectifs du jour** (nommer 3 images, vérifier 2 voix, gagner 50 XP) et la **série de jours** sont calculés
+côté navigateur à partir de l'historique d'XP du joueur, sans XP supplémentaire. Micro-animations (apparition des
+cartes, remplissage des barres, Kémo) désactivées si le système demande moins d'animations.
 
 ## État actuel
 
@@ -178,6 +184,7 @@ Le micro du navigateur exige `localhost` ou HTTPS : pour tester depuis un télé
 | `20261216120000_more_image_concepts.sql` | 23 nouveaux concepts illustrés et leurs défis en soussou et en pular (29 au total) |
 | `20261216130000_concept_categories.sql` | Catégories d'images (ordre du parcours) et rattachement de chaque image |
 | `20261216150000_require_review_consent.sql` | Enregistrer exige aussi les deux accords de vérification (écoute communautaire et validation linguistique) |
+| `20261216170000_companion_stage_thresholds.sql` | Kémo grandit moins vite : Jeune compagnon à 100 XP, Compagnon évolué à 300 XP |
 
 Appliquer sur la base locale les migrations ajoutées depuis le dernier démarrage, sans effacer les données :
 
@@ -271,7 +278,8 @@ l'interface.
   - avis communautaire : +5 pour un avis décisif, +2 pour « Je ne sais pas » ;
   - quiz : +5 **uniquement pour une bonne réponse**, une fois par défi et par jour (UTC) ;
   - limites : 60 contributions (tentatives de dépôt) et 100 avis par période glissante de 24 heures.
-- **Stades de Kémo** : Bébé (0 XP), Jeune compagnon (50 XP), Compagnon évolué (150 XP).
+- **Stades de Kémo** : Bébé (0 XP), Jeune compagnon (100 XP : au moins une catégorie entière, plus une deuxième
+  ou des vérifications), Compagnon évolué (300 XP : environ tout le parcours actuel).
 
 > ⚠️ Les textes de consentement en base sont des **brouillons non validés juridiquement**. Aucune collecte réelle
 > ne doit avoir lieu avant leur relecture par une personne compétente.

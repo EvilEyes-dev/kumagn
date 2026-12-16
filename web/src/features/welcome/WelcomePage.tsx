@@ -31,11 +31,17 @@ export default function WelcomePage() {
             <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance max-w-xl">
               Chaque voix fait grandir une langue.
             </h1>
-            <p className="font-body text-body-lg text-on-surface-variant text-pretty max-w-lg">
-              Une image s'affiche, tu dis ce que tu vois en soussou ou en pular. Tu te réécoutes et tu n'envoies que
-              quand tu es prêt. Chaque réponse fait grandir Kémo, ton compagnon calao, et aide toute la communauté à
-              faire vivre ta langue.
-            </p>
+            <div className="flex flex-col gap-gutter-sm max-w-lg font-body text-body-md lg:text-body-lg text-on-surface-variant text-pretty">
+              <p>
+                <strong className="font-semibold text-on-surface">Chaque langue porte une histoire, une culture et une identité.</strong>{' '}
+                Aujourd’hui, tu as l’opportunité de contribuer à leur avenir.
+              </p>
+              <p>
+                Aux côtés de Kémo, ton compagnon calao, pars à la découverte d’un univers où chaque image raconte quelque
+                chose et où chaque mot prononcé dans ta langue devient une contribution précieuse.
+              </p>
+              <p>Observe, exprime-toi, relève des défis et fais évoluer ton compagnon au fil de ton aventure.</p>
+            </div>
             <p className="flex items-start gap-gutter-sm max-w-lg p-gutter-sm rounded-xl bg-surface-container border border-outline text-left font-body text-body-md text-on-surface text-pretty">
               <Icon name="shield" size={20} className="text-primary shrink-0 mt-0.5" />
               <span>

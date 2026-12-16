@@ -98,6 +98,7 @@ export function TopBar({
 const TABS: { to: string; label: string; icon: IconName }[] = [
   { to: '/accueil', label: 'Accueil', icon: 'home' },
   { to: '/defi', label: 'Jouer', icon: 'mic' },
+  { to: '/valider', label: 'Gardien', icon: 'hearing' },
   { to: '/collection', label: 'Collection', icon: 'book' },
   { to: '/profil', label: 'Profil', icon: 'person' },
 ]
@@ -159,12 +160,14 @@ function SideNav() {
   )
 }
 
-/** Navigation inférieure fixe (4 onglets, 2 pour un linguiste), masquée en desktop. */
+const GRID_COLS: Record<number, string> = { 2: 'grid-cols-2', 4: 'grid-cols-4', 5: 'grid-cols-5' }
+
+/** Navigation inférieure fixe (5 onglets, 2 pour un linguiste), masquée en desktop. */
 export function BottomNav() {
   const tabs = useTabs()
   return (
     <nav aria-label="Navigation principale" className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container border-t border-outline">
-      <div className={`max-w-md mx-auto grid ${tabs.length === 2 ? 'grid-cols-2' : 'grid-cols-4'} px-gutter-sm py-gutter-sm gap-gutter-xs`}>
+      <div className={`max-w-md mx-auto grid ${GRID_COLS[tabs.length] ?? 'grid-cols-5'} px-gutter-sm py-gutter-sm gap-gutter-xs`}>
         {tabs.map((tab) => (
           <NavLink
             key={tab.to}

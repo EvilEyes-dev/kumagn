@@ -83,9 +83,17 @@ export async function listCompanionStages(): Promise<CompanionStage[]> {
  * Dates de mes gains d'XP (RLS : uniquement les miens), du plus récent au plus
  * ancien. Sert à la série de jours et à l'objectif du jour, calculés côté client.
  */
-export async function listMyActivityDates(limit = 500): Promise<string[]> {
+/** Un gain d'XP : sa date, son origine et son montant (série et objectifs du jour). */
+export interface ActivityEvent {
+  createdAt: string
+  source: 'contribution' | 'review' | 'quiz'
+  amount: number
+}
+
+/** Mes derniers gains d'XP, du plus récent au plus ancien (RLS : uniquement les miens). */
+export async function listMyActivity(limit = 500): Promise<ActivityEvent[]> {
   const rows = unwrap(
-    await supabase.from('xp_events').select('created_at').order('created_at', { ascending: false }).limit(limit),
+    await supabase.from('xp_events').select('created_at, source, amount').order('created_at', { ascending: false }).limit(limit),
   )
-  return rows.map((r) => r.created_at)
+  return rows.map((r) => ({ createdAt: r.created_at, source: r.source, amount: r.amount }))
 }

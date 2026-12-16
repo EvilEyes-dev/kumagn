@@ -12,6 +12,7 @@ const BY_PATH: Record<string, string> = Object.fromEntries(
 )
 
 const SIZES = {
+  mini: 'w-14 h-14 lg:w-16 lg:h-16',
   thumb: 'w-20 h-20 lg:w-24 lg:h-24',
   sm: 'w-full h-24 lg:h-32',
   md: 'w-36 h-36 lg:w-44 lg:h-44',
@@ -32,12 +33,12 @@ export function ConceptImage({
   return (
     <div className={`${SIZES[size]} rounded-xl bg-surface-container border border-outline flex items-center justify-center overflow-hidden shrink-0`}>
       {url ? (
-        // Défi (md, lg) : photo entière, c'est elle qu'il faut nommer. Vignettes (thumb, sm) :
+        // Défi (md, lg) : photo entière, c'est elle qu'il faut nommer. Vignettes (mini, thumb, sm) :
         // le cadre est rempli, quitte à rogner légèrement les bords.
         <img
           src={url}
           alt={`Image : ${gloss}`}
-          className={`w-full h-full ${size === 'thumb' || size === 'sm' ? 'object-cover' : 'object-contain'}`}
+          className={`w-full h-full ${size === 'mini' || size === 'thumb' || size === 'sm' ? 'object-cover' : 'object-contain'}`}
           loading="lazy"
         />
       ) : (

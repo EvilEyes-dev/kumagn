@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { getMyProfile } from '../../services/auth'
 import { listCategories, listChallenges } from '../../services/challenges'
 import { listMyContributions } from '../../services/contributions'
-import { buildJourney, currentStep } from '../journey/journey'
+import { buildJourney, type JourneyStep } from '../journey/journey'
 import { listCompanionStages, listMyProgress, type CompanionStage, type LanguageProgress } from '../../services/progress'
 
 /**
@@ -17,8 +17,9 @@ export interface ActiveLanguage {
   nextStage: CompanionStage | null
   /** Tous les stades, dans l'ordre (libellés et seuils du serveur). */
   stages: CompanionStage[]
-  /** Catégorie en cours du parcours ; null si tout est terminé. */
-  step: { name: string; recorded: number; total: number } | null
+  /** Parcours des catégories (ordre, statut, images) et images déjà envoyées. */
+  journey: JourneyStep[]
+  recorded: ReadonlySet<string>
 }
 
 export type HomeState =
@@ -35,18 +36,17 @@ export function useHomeData(): { state: HomeState; reload: () => void } {
     ;(async () => {
       const [profile, progressList, stages] = await Promise.all([getMyProfile(), listMyProgress(), listCompanionStages()])
       const progress = progressList.find((p) => p.languageCode === profile.activeLanguageCode) ?? null
-      if (!progress) return { progress, stages, step: null }
+      if (!progress) return { progress, stages, journey: [], recorded: new Set<string>() }
       const [challenges, contributions, categories] = await Promise.all([
         listChallenges(progress.languageCode),
         listMyContributions(),
         listCategories(),
       ])
       const recorded = new Set(contributions.filter((c) => c.status !== 'withdrawn').map((c) => c.challengeId))
-      const current = currentStep(buildJourney(categories, challenges, recorded))
-      const step = current ? { name: current.category.name, recorded: current.recorded, total: current.challenges.length } : null
-      return { progress, stages, step }
+      const journey = buildJourney(categories, challenges.filter((c) => c.categoryKey !== null), recorded)
+      return { progress, stages, journey, recorded }
     })()
-      .then(({ progress, stages, step }) => {
+      .then(({ progress, stages, journey, recorded }) => {
         if (cancelled) return
         const active: ActiveLanguage | null = progress
           ? {
@@ -55,7 +55,8 @@ export function useHomeData(): { state: HomeState; reload: () => void } {
               nextStage:
                 progress.nextStageXp === null ? null : (stages.find((s) => s.minXp === progress.nextStageXp) ?? null),
               stages,
-              step,
+              journey,
+              recorded,
             }
           : null
         setState({ status: 'ready', active })

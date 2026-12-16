@@ -8,10 +8,12 @@ import { StitchShell, TopBar } from '../../stitch/Layout'
 import { EmptyState, ErrorNotice, Loading } from '../../stitch/States'
 import { CountUp } from '../../stitch/CountUp'
 import { ChooseLanguageCard } from '../home/HomeCards'
-import { DailyGoal, StreakBadge } from '../streak/StreakBadge'
-import { useStreak } from '../streak/useStreak'
+import { DailyQuests } from '../streak/DailyQuests'
+import { StreakBadge } from '../streak/StreakBadge'
+import { useDaily } from '../streak/useStreak'
 import { ChallengeRound } from './ChallengeRound'
 import { buildJourney, type JourneyStep } from '../journey/journey'
+import { GUARDIAN_NAME, GUARDIAN_XP } from '../review/guardian'
 import { hasConsent, useChallengeData, type ChallengeData } from './useChallengeData'
 
 /**
@@ -125,7 +127,7 @@ function SessionSummary({
   onReplay: () => void
 }) {
   const navigate = useNavigate()
-  const streak = useStreak(answered) // relu à la fin de la session
+  const daily = useDaily(answered) // relu à la fin de la session
   const next = news.unlocked[0]
   return (
     <StitchShell bottomNav={false} width="2xl">
@@ -160,13 +162,13 @@ function SessionSummary({
             )}
           </div>
         )}
-        {streak && (
+        {daily && (
           <div className="w-full max-w-md flex flex-col gap-gutter-md p-gutter-md rounded-xl bg-surface-container border border-outline animate-rise [animation-delay:240ms]">
             <div className="flex items-center justify-between gap-gutter-sm">
               <span className="font-body text-body-md text-on-surface">Série en cours</span>
-              <StreakBadge streak={streak} />
+              <StreakBadge streak={daily.streak} />
             </div>
-            <DailyGoal streak={streak} />
+            <DailyQuests quests={daily.quests} compact />
           </div>
         )}
       </div>
@@ -180,7 +182,10 @@ function SessionSummary({
             Continuer
           </PrimaryButton>
         )}
-        <SecondaryButton variant="soft" to="/collection" fullWidth>
+        <SecondaryButton variant="soft" to="/valider" icon="hearing" fullWidth>
+          {GUARDIAN_NAME} : écoute un autre joueur (+{GUARDIAN_XP.decisive} XP)
+        </SecondaryButton>
+        <SecondaryButton variant="ghost" to="/collection" fullWidth>
           Voir mon parcours
         </SecondaryButton>
         <SecondaryButton variant="ghost" to="/accueil" fullWidth>

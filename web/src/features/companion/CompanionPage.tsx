@@ -12,7 +12,7 @@ const CARD = 'bg-surface-container text-on-surface-container rounded-xl border b
 
 /**
  * Évolution du compagnon (/compagnon), maquettes volution_du_compagnon(_desktop).html.
- * Stades, libellés et seuils viennent du serveur (0, 50, 150 XP). Écarts
+ * Stades, libellés et seuils viennent du serveur (0, 100, 300 XP). Écarts
  * assumés : pas de « niveau » (notion absente du serveur).
  */
 export default function CompanionPage() {

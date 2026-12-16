@@ -3,11 +3,13 @@ import type { ReviewVerdict } from '../../services/reviews'
 import { AudioButton } from '../../stitch/AudioButton'
 import { ConceptImage } from '../../stitch/ConceptImage'
 import { IconButton, PrimaryButton, SecondaryButton } from '../../stitch/Buttons'
+import { Icon } from '../../stitch/Icon'
 import { Badge } from '../../stitch/Indicators'
 import { Kemo } from '../../stitch/Kemo'
 import { StitchShell } from '../../stitch/Layout'
 import { EmptyState, ErrorNotice, Loading } from '../../stitch/States'
 import { ChooseLanguageCard } from '../home/HomeCards'
+import { GUARDIAN_NAME, GUARDIAN_XP } from './guardian'
 import { useReviewSession, type ReviewItem } from './useReviewSession'
 
 /**
@@ -23,7 +25,9 @@ export default function ReviewPage() {
     <StitchShell bottomNav={false} width="2xl">
       <header className="flex items-center justify-between gap-gutter-md">
         <IconButton icon="arrow_back" label="Revenir à l'accueil" to="/accueil" />
-        <span className="font-body text-label-sm lg:text-body-md text-on-surface-variant">Contribution anonyme</span>
+        <span className="inline-flex items-center gap-1 font-body text-label-sm lg:text-body-md text-on-surface-variant">
+          <Icon name="hearing" size={16} className="text-primary" /> {GUARDIAN_NAME}
+        </span>
         {state.status === 'done' && state.xpGained > 0 ? (
           <Badge icon="star" label={`${state.xpGained} points d'expérience gagnés`}>
             +{state.xpGained} XP
@@ -32,7 +36,7 @@ export default function ReviewPage() {
           <span className="w-11" aria-hidden="true" />
         )}
       </header>
-      {state.status !== 'done' && <h1 className="sr-only">Vérifier une prononciation</h1>}
+      {state.status !== 'done' && <h1 className="sr-only">{GUARDIAN_NAME}</h1>}
 
       {state.status === 'loading' && <Loading label="Recherche d'un enregistrement…" />}
       {state.status === 'error' && <ErrorNotice error={state.error} onRetry={next} />}
@@ -53,7 +57,7 @@ export default function ReviewPage() {
       )}
 
       {state.status === 'empty' && (
-        <Message title="Rien à écouter pour le moment" text="Aucune nouvelle prononciation n'attend ton avis. Reviens plus tard !">
+        <Message title="Aucune voix à écouter pour le moment" text="Tous les enregistrements ont reçu assez d'avis. De nouveaux joueurs enregistrent chaque jour : reviens bientôt, gardien !">
           <PrimaryButton to="/accueil" icon="home" fullWidth>
             Retour à l'accueil
           </PrimaryButton>
@@ -63,7 +67,7 @@ export default function ReviewPage() {
       {state.status === 'unavailable' && (
         <Message title="Cet enregistrement n'est plus disponible" text="Ton avis n'a pas été enregistré. Il n'y a rien à refaire.">
           <PrimaryButton onClick={next} icon="arrow_forward" iconPosition="end" fullWidth>
-            Écouter le suivant
+            Écouter la voix suivante
           </PrimaryButton>
           <SecondaryButton variant="ghost" to="/accueil" fullWidth>
             Retour à l'accueil
@@ -74,15 +78,15 @@ export default function ReviewPage() {
       {state.status === 'done' && (
         <Message
           kemo
-          title="Merci pour ton avis !"
+          title="Merci, gardien !"
           text={
             state.verdict === 'unsure'
-              ? 'Merci pour ton honnêteté. D’autres joueurs écouteront aussi cet enregistrement.'
-              : 'Ton avis s’ajoute à ceux des autres joueurs. La décision finale revient à un linguiste.'
+              ? 'Merci pour ton honnêteté. D’autres gardiens écouteront aussi cet enregistrement.'
+              : 'Ton avis s’ajoute à ceux des autres gardiens. La décision finale revient à un linguiste.'
           }
         >
           <PrimaryButton onClick={next} icon="arrow_forward" iconPosition="end" fullWidth>
-            Écouter le suivant
+            Écouter la voix suivante
           </PrimaryButton>
           <SecondaryButton variant="ghost" to="/accueil" fullWidth>
             Retour à l'accueil
@@ -145,6 +149,10 @@ function ReviewItemView({
         <SecondaryButton variant="ghost" onClick={() => onAnswer('unsure')} disabled={locked} fullWidth>
           Je ne sais pas
         </SecondaryButton>
+        <p className="flex items-center justify-center gap-1 font-body text-label-sm text-on-surface-variant">
+          <Icon name="star" size={14} filled className="text-warning" />
+          +{GUARDIAN_XP.decisive} XP pour « Correct » ou « Incorrect », +{GUARDIAN_XP.unsure} XP pour « Je ne sais pas »
+        </p>
       </footer>
     </>
   )
