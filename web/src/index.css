@@ -1,42 +1,174 @@
+/*
+ * Andika : police conçue pour l'alphabétisation, couvrant les lettres
+ * africaines (ɛ, ɔ…). Conservée pour un éventuel texte soussou qui les
+ * utiliserait (utilitaire font-susu) ; aucun écran KUMAGN ne l'utilise encore.
+ */
 @import '@fontsource/andika/400.css';
 @import '@fontsource/andika/700.css';
-@import '@fontsource-variable/public-sans/wght.css';
+/* Polices Stitch, hébergées localement (aucun appel à Google Fonts) */
+@import '@fontsource/fredoka/400.css';
+@import '@fontsource/fredoka/500.css';
+@import '@fontsource/fredoka/600.css';
+@import '@fontsource/varela-round/400.css';
 @import 'tailwindcss';
 
 /*
- * Tokens SoussouVoice
- * indigo : teinture indigo ouest-africaine (surfaces d'interaction, texte fort)
- * chalk  : fond légèrement vert-gris
- * mango  : SEUL signal (enregistrement en cours, focus)
+ * Jetons KUMAGN, repris du tailwind.config des maquettes Stitch (frontend-stitch/).
+ * Texte et accents adaptés au logo KUMAGN (brun #5C3A21, orange #F4A340) ;
+ * le vert des maquettes reste la couleur d'action (boutons, navigation, Kémo).
  */
 @theme {
-  --color-indigo-ink: #1c2554;
-  --color-indigo-deep: #141b40;
-  --color-indigo-soft: #e4e7f2;
-  --color-chalk: #f2f3ee;
-  --color-paper: #fbfbf8;
-  --color-mango: #f0b323;
-  --color-ok: #2f7a57;
-  --color-ok-soft: #e3f0e8;
-  --color-reject: #b23a2b;
-  --color-reject-soft: #f6e4e1;
-  --color-slate: #5b6275;
-  --color-line: #d9dbd3;
+  --color-primary: #397a59;
+  --color-on-primary: #ffffff;
+  --color-primary-soft: #ddebdd;
+  --color-on-primary-soft: #5c3a21;
+  --color-accent: #f4a340; /* orange clair du logo */
+  --color-on-accent: #5c3a21;
+  --color-accent-soft: #fde7d2;
+  --color-on-accent-soft: #5c3a21;
+  --color-surface: #faf8f1;
+  --color-on-surface: #5c3a21; /* brun du logo (9,5:1 sur crème) */
+  --color-surface-container: #ffffff;
+  --color-on-surface-container: #5c3a21;
+  --color-surface-container-low: #f3efe4;
+  --color-on-surface-variant: #7a5236; /* brun moyen (6,4:1 sur crème) */
+  --color-secondary-gray: #858b84;
+  --color-outline: #dee4de;
+  --color-outline-strong: #bfc9c0;
+  --color-success: #286a4a;
+  --color-on-success: #ffffff;
+  --color-success-container: #ddebdd;
+  --color-on-success-container: #002112;
+  --color-warning: #a84f0e; /* orange foncé (5,2:1 sur crème) */
+  --color-on-warning: #070707;
+  --color-warning-container: #fde7d2;
+  --color-on-warning-container: #5c3a21;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #410002;
 
+  --font-display: 'Fredoka', sans-serif;
+  --font-headline: 'Fredoka', sans-serif;
+  --font-title: 'Fredoka', sans-serif;
+  --font-body: 'Varela Round', sans-serif;
+  --font-label: 'Varela Round', sans-serif;
   --font-susu: 'Andika', 'Noto Sans', sans-serif;
-  --font-ui: 'Public Sans Variable', system-ui, sans-serif;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 28px;
+  --spacing-page-margin: 20px;
+
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 42px;
+  --text-display-lg--letter-spacing: -0.25px;
+  --text-display-lg--font-weight: 600;
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 600;
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 30px;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 26px;
+  --text-headline-md--font-weight: 500;
+  --text-title-md: 17px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--font-weight: 500;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.2px;
+
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-progress-fill: cubic-bezier(0.2, 0, 0, 1);
 }
 
+/*
+ * Micro-animations du jeu : courtes, sans boucle agressive. Toutes sont
+ * neutralisées par la règle prefers-reduced-motion en fin de fichier.
+ */
+@theme {
+  --animate-rise: kumagn-rise 360ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-pop: kumagn-pop 520ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-hop: kumagn-hop 900ms ease-out both;
+  --animate-float: kumagn-float 4s ease-in-out infinite;
+
+  @keyframes kumagn-rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes kumagn-pop {
+    0% { opacity: 0; transform: scale(0.6); }
+    60% { opacity: 1; transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+  @keyframes kumagn-hop {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-14px); }
+    45% { transform: translateY(0); }
+    65% { transform: translateY(-6px); }
+    80% { transform: translateY(0); }
+  }
+  @keyframes kumagn-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+}
+
+@utility duration-state-change {
+  transition-duration: 120ms;
+}
+@utility duration-surface-enter {
+  transition-duration: 240ms;
+}
+@utility duration-progress-fill {
+  transition-duration: 400ms;
+}
+
+/* Base du document : mêmes fond, couleur et police que les écrans KUMAGN. */
 html {
-  font-family: var(--font-ui);
-  background: var(--color-chalk);
-  color: var(--color-indigo-ink);
+  font-family: var(--font-body);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
   -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-mango);
+  outline: 3px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+/*
+ * Coquille des écrans : les rayons Stitch (plus grands que ceux de Tailwind),
+ * le fond, la couleur et la police s'appliquent dans .stitch. Les utilitaires
+ * rounded-* lisent ces variables.
+ */
+.stitch {
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  min-height: 100dvh;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+}
+
+.stitch :focus-visible {
+  outline-color: var(--color-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {

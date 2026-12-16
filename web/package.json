@@ -10,8 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/public-sans": "^5.3.1",
     "@fontsource/andika": "^5.3.1",
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/varela-round": "^5.3.1",
     "@supabase/supabase-js": "^2.120.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
