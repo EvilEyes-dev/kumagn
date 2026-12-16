@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collection linguistique — WALI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#397A59',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#DDEBDD',
+        'on-primary-soft': '#252B27',
+        'accent': '#F5C85B',
+        'on-accent': '#252B27',
+        'accent-soft': '#FFEFD2',
+        'on-accent-soft': '#251A00',
+        'surface': '#FAF8F1',
+        'on-surface': '#252B27',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#252B27',
+        'surface-container-low': '#F3EFE4',
+        'on-surface-variant': '#57615A',
+        'secondary-gray': '#858B84',
+        'outline': '#DEE4DE',
+        'outline-strong': '#BFC9C0',
+        'success': '#286A4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDEBDD',
+        'on-success-container': '#002112',
+        'warning': '#967200',
+        'on-warning': '#070707',
+        'warning-container': '#FFEFD2',
+        'on-warning-container': '#251A00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Varela Round"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'progress-fill': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'progress-fill': '50ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'progress-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- En-tête de collection -->
+      <header class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Collection</h1>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm tabular-nums">5 / 6 mots</span>
+          </span>
+        </div>
+
+        <div class="w-full h-2.5 rounded-full bg-primary-soft overflow-hidden" role="progressbar" aria-valuenow="5" aria-valuemin="0" aria-valuemax="6" aria-label="Mots découverts">
+          <div class="h-full w-5/6 rounded-full bg-primary"></div>
+        </div>
+      </header>
+
+      <!-- Filtres pilules -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Filtrer les mots" class="inline-flex items-center gap-1 p-1 rounded-full bg-surface-container-low">
+          <button role="tab" type="button" data-filter="all" aria-selected="true" class="filter-tab px-4 py-1.5 rounded-full bg-surface-container text-on-surface shadow-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Tous</span>
+          </button>
+          <button role="tab" type="button" data-filter="mastered" aria-selected="false" class="filter-tab px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Maîtrisés</span>
+          </button>
+          <button role="tab" type="button" data-filter="todo" aria-selected="false" class="filter-tab px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">À découvrir</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grille de cartes illustrées -->
+      <section aria-label="Mots et expressions en Soussou" class="grid grid-cols-2 items-stretch gap-gutter-md">
+        <!-- Mot 1 -->
+        <article data-status="mastered" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="word-card h-full bg-surface-container text-on-surface-container rounded-xl border border-outline p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="w-full h-24 rounded-md bg-surface flex items-center justify-center overflow-hidden p-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8XPyVen5iMwJhyeNRkh5UEWBBASUOPaYEod2-uVABDsRU7dLo4tQJk4RBRCIa-AuxlSTKC38wKD8lHI_ovq9pKl_jE-0srt8IUlvnOkwVUgioPb1mHeEOcen9XGja8Uf2YWcNpZ1K2dBx92lz2I7NXCJhk_JoyrjOAz-q_QkMrN2hGS_br4Qyd5fND-ti8yG0t57BVWEQ_ia7CoOGzVWcrhhD9wLZyDIxzmR-uXX88D5ptggXsj1mDg" alt="Illustration pour I kénè" class="w-20 h-20 object-contain">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">I kénè</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Bonjour</p>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft">
+              <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Maîtrisé</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Mot 2 -->
+        <article data-status="progress" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="word-card h-full bg-surface-container text-on-surface-container rounded-xl border border-outline p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="w-full h-24 rounded-md bg-surface flex items-center justify-center overflow-hidden p-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8LyubWG5ivEqPYaHuHQtptO2g79MUUweBdKlDL1nvOEOxrJY9o7Llcr-35rnqSCLBPgcdh0B2Pa12Xmk-xFpCUZGplsJ-1vkD8te3LMTf8Mf_VEkMKObyEa7tN-gxKGJeaSsZuxJM19KHRUn3QQSs_mzTikZ6e5hTh_-9XG-KTFOGlfI2yMyh0hP32y0_z7hHEkabCdQWFsCYTKQdX0w01gk1oLFlCfrEKpx-64_TwCk" alt="Illustration pour Yé" class="w-20 h-20 object-contain">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Yé</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">L&#39;eau</p>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent-soft text-on-accent-soft">
+              <span class="material-symbols-outlined text-[14px] text-warning" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">En validation</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Mot 3 -->
+        <article data-status="mastered" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="word-card h-full bg-surface-container text-on-surface-container rounded-xl border border-outline p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="w-full h-24 rounded-md bg-surface flex items-center justify-center overflow-hidden p-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsiMppPTDGHTfRCffG-EhdnJ8EaoFfj3YOqI8TTuR6yprAMUOiFb9GQGWHk4xKl1VdO_8sLqpEAl6i7c1OhMDGeamwON9nUcj5xdioGyiVJNYGy5Tn8nvA-nt-FwYVEID_2QbMhanjmhkOJ9vM33p9gHbMoK7IFn2DiVKaZq6OKZauzDWgzqUf68ilALLxEHQfg_xbDVkolzfKcC6Tusbodkur24c4IZ1aNWB-Mq0CP-rTNQ" alt="Illustration pour Sogé" class="w-20 h-20 object-contain">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sogé</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Le soleil</p>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft">
+              <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Maîtrisé</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Mot 4 -->
+        <article data-status="mastered" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="word-card h-full bg-surface-container text-on-surface-container rounded-xl border border-outline p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="w-full h-24 rounded-md bg-surface flex items-center justify-center overflow-hidden p-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsujKpTvH671iXpABnbH8UJuFHzC_G-BI1DCu-dsrn2uNEDNWWE_mHsTGMg_FbaH7J804vACNjnPMaDT0echH_QEzkK91sfs3u0P2YPi4uPPdQVgDn4GFiHxz4mD7bIyxdCDEHcm-IDuwM5dboaiBx0sypcV2-9fB8mzacKQt7ZER929M9_p2QYpMWB1YuF7ZvcGJc0cXQpeSK26tZf-eo1mZNrjY2sqJSrEqh2ZcKAog-Pw" alt="Illustration pour Banxi" class="w-20 h-20 object-contain">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Banxi</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">La maison</p>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft">
+              <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Maîtrisé</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Mot 5 -->
+        <article data-status="mastered" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="word-card h-full bg-surface-container text-on-surface-container rounded-xl border border-outline p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="w-full h-24 rounded-md bg-surface flex items-center justify-center overflow-hidden p-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDr5t1U5UaZm1uQhBwAG-340YDwcGDmhRjfue51ah5pEACHwH52y8b4jh6Ek68e1WQwB6vGif_LxaCmSC1pMFG-Ci2dKDqigmNbYIg8_zuiX5L3O1RicKIgeDW1bR4ZSBlMamUUKDVQReujgXiK3aywYYlyUUEeT7suJCmu4s8hHvnmPjmOV40LEOh21kWkFzXzcH3FeM4iwbQ2FMv5V3-L4v_cllRWWtybSFceoWYuFg2psw" alt="Illustration pour Wuri" class="w-20 h-20 object-contain">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Wuri</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">L&#39;arbre</p>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft">
+              <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Maîtrisé</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Mot 6 : À découvrir -->
+        <a href="../defi-prononciation/DefiPrononciation.html" data-status="todo" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="word-card h-full bg-surface-container-low text-on-surface-container rounded-xl border border-outline p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-primary transition-colors duration-state-change">
+          <div class="w-full h-24 rounded-md bg-surface-container flex items-center justify-center overflow-hidden p-gutter-xs opacity-75">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4ekAzWSwOovA_l_hl4ZPHe1LIVGz1fVcW6vQMuu0WWilDklAvAqpmIbxxJMXgFUU3OjGkITvdxGe5X4AS1goyjjcPubak5NKKOfj6urdXjaho10cUoiebXc7hp1ToqJ_rHxzngP8d5r7odMfA3gRGJY2WmoynhdmFQQJBlMo9tTki5Rw2OEVnCUEMsI3YSKKXj5iCql52TaucYamvxpQxTlptX1Q43TiXTWTZDP1_o3Zf" alt="Illustration pour I nou wali" class="w-20 h-20 object-contain">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">I nou wali</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Merci</p>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container border border-outline text-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock_open</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">À découvrir</span>
+            </span>
+          </div>
+        </a>
+      </section>
+    </main>
+
+    <!-- Barre de navigation inférieure fixe à 4 onglets -->
+    <nav aria-label="Navigation principale" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container border-t border-outline">
+      <div class="max-w-md mx-auto grid grid-cols-4 px-gutter-sm py-gutter-sm gap-gutter-xs">
+        <a href="../accueil/Accueil.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Accueil</span>
+        </a>
+        <a href="../defi-prononciation/DefiPrononciation.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mic</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Jouer</span>
+        </a>
+        <a href="../collection/Collection.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md bg-primary-soft text-on-primary-soft">
+          <span class="material-symbols-outlined text-[22px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_stories</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Collection</span>
+        </a>
+        <a href="../profil/Profil.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Profil</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.filter-tab');
+      var cards = document.querySelectorAll('.word-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-surface-container', 'text-on-surface', 'shadow-sm');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-surface-container', 'text-on-surface', 'shadow-sm');
+          tab.classList.remove('text-on-surface-variant');
+
+          cards.forEach(function (card) {
+            var status = card.getAttribute('data-status');
+            if (filter === 'all' || status === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

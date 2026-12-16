@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Évolution du compagnon — WALI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#397A59',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#DDEBDD',
+        'on-primary-soft': '#252B27',
+        'accent': '#F5C85B',
+        'on-accent': '#252B27',
+        'accent-soft': '#FFEFD2',
+        'on-accent-soft': '#251A00',
+        'surface': '#FAF8F1',
+        'on-surface': '#252B27',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#252B27',
+        'surface-container-low': '#F3EFE4',
+        'on-surface-variant': '#57615A',
+        'secondary-gray': '#858B84',
+        'outline': '#DEE4DE',
+        'outline-strong': '#BFC9C0',
+        'success': '#286A4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDEBDD',
+        'on-success-container': '#002112',
+        'warning': '#967200',
+        'on-warning': '#070707',
+        'warning-container': '#FFEFD2',
+        'on-warning-container': '#251A00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Varela Round"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'progress-fill': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'progress-fill': '50ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'progress-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-lg gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- En-tête -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <a href="../accueil/Accueil.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Revenir à l&#39;accueil" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container text-on-surface border border-outline hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Mon compagnon</h1>
+      <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-accent-soft text-on-accent-soft">
+        <span class="material-symbols-outlined text-[16px] text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm tabular-nums">340 XP</span>
+      </span>
+    </header>
+
+    <!-- Portrait émotionnel du compagnon -->
+    <main class="flex-1 flex flex-col gap-gutter-lg">
+      <section class="bg-surface-container rounded-xl border border-outline p-gutter-lg shadow-sm flex flex-col items-center text-center gap-gutter-md">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Stade 1 • Bébé calao</span>
+        </span>
+
+        <div class="w-48 h-48 rounded-full bg-surface flex items-center justify-center overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVRzPwb_MfOhATwfi5NXg6eFQk9qD20OHv6fU_rQChRmHQKXXtUIiAuGBLfx77dIgVZO2DL6t42LeUnm4mxXLhzP5MsteJ5jGLvq_GyQ9BGgDm0yapLif6l680thmPbmRH5yJBDU3--sR1nz1HKv394xxWTuthgyupDGImb2uROoQolwAKKm6-2G9e2Suhsy5_mucFkuFqZEK7XhSE8ksGIefciywXl0gBKr6CkXjFbDua4ps" alt="Kémo au stade Bébé calao" class="w-44 h-44 object-contain">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">Kémo</h2>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-primary">Niveau 4</p>
+        </div>
+
+        <!-- Barre de progression vers la prochaine évolution -->
+        <div class="w-full flex flex-col gap-gutter-sm pt-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Prochaine évolution : Jeune calao</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface tabular-nums">340 / 500 XP</span>
+          </div>
+          <div class="w-full h-3.5 rounded-full bg-primary-soft overflow-hidden" role="progressbar" aria-valuenow="340" aria-valuemin="0" aria-valuemax="500" aria-label="Progression vers Jeune calao">
+            <div class="h-full w-[68%] rounded-full bg-primary"></div>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty pt-gutter-xs">
+            « Chaque mot que tu prononces me donne des forces ! Plus que 160 XP. »
+          </p>
+        </div>
+      </section>
+
+      <!-- Les 3 stades d'évolution -->
+      <section aria-label="Les 3 évolutions de Kémo" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ses évolutions</h2>
+        <div class="grid grid-cols-3 items-stretch gap-gutter-sm">
+          <!-- Stade 1 : Actuel -->
+          <div class="h-full bg-surface-container rounded-lg border-2 border-primary p-gutter-sm flex flex-col items-center text-center gap-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVRzPwb_MfOhATwfi5NXg6eFQk9qD20OHv6fU_rQChRmHQKXXtUIiAuGBLfx77dIgVZO2DL6t42LeUnm4mxXLhzP5MsteJ5jGLvq_GyQ9BGgDm0yapLif6l680thmPbmRH5yJBDU3--sR1nz1HKv394xxWTuthgyupDGImb2uROoQolwAKKm6-2G9e2Suhsy5_mucFkuFqZEK7XhSE8ksGIefciywXl0gBKr6CkXjFbDua4ps" alt="Bébé calao" class="w-16 h-16 object-contain rounded-md">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface">Bébé</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-primary">Actuel</span>
+          </div>
+
+          <!-- Stade 2 : Prochain -->
+          <div class="h-full bg-surface-container rounded-lg border border-outline p-gutter-sm flex flex-col items-center text-center gap-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoV4le9MycREWuBC-qfX5JNjphRbs5SVZz2r56zyNObWvs21ZW7KYTj127l00Ub4qmk4gsGmjD5tCCu2GgNjY1g-QTGxxM_48cZsNsGFbbvcNUiyTv_U__PoNjErSniQyollrYskZIhWetDiC5-POSD13808XX82eSp-OPbKNCLeqsQJrXgrVAfZnVU4Az0BypdC_U3XRYysSQ7GEseJ0my3eJ0FVAnJEEAZTPJ1yDm_Je4s4" alt="Jeune calao" class="w-16 h-16 object-contain rounded-md opacity-80">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface">Jeune</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant tabular-nums">500 XP</span>
+          </div>
+
+          <!-- Stade 3 : Adulte -->
+          <div class="h-full bg-surface-container-low rounded-lg border border-outline p-gutter-sm flex flex-col items-center text-center gap-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrACu6w57yI_rQV5gVobblfvM0wE9gm-0u8fpUXhY6x9CxrWMXw9oJ8Y3v9lOHYdtrCE2oe-S6iGZZVP5JbIdjMVbCnFExIVEEMNPq0GffUL0cD0-AY8kfVp3ZzmOLGvjzrC88Av8_l7bsFWM6q0J7GnSKcQPwom9Pbk5X1gkBxWfMpXE-CIXH5rReNbGjiH1yuC2udBbJ-HNPA4Uk_WMClNOD2_rdcc_fzUewYBFCl6OKhFNQohpw" alt="Calao adulte" class="w-16 h-16 object-contain rounded-md opacity-65">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface">Adulte</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant tabular-nums">1200 XP</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Action principale claire -->
+    <footer>
+      <a href="../defi-prononciation/DefiPrononciation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 rounded-full bg-primary text-on-primary font-body shadow-sm hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Faire grandir Kémo</span>
+      </a>
+    </footer>
+  </div>
+
+
+</body></html>

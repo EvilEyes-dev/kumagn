@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Défi de prononciation — WALI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#397A59',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#DDEBDD',
+        'on-primary-soft': '#252B27',
+        'accent': '#F5C85B',
+        'on-accent': '#252B27',
+        'accent-soft': '#FFEFD2',
+        'on-accent-soft': '#251A00',
+        'surface': '#FAF8F1',
+        'on-surface': '#252B27',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#252B27',
+        'surface-container-low': '#F3EFE4',
+        'on-surface-variant': '#57615A',
+        'secondary-gray': '#858B84',
+        'outline': '#DEE4DE',
+        'outline-strong': '#BFC9C0',
+        'success': '#286A4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDEBDD',
+        'on-success-container': '#002112',
+        'warning': '#967200',
+        'on-warning': '#070707',
+        'warning-container': '#FFEFD2',
+        'on-warning-container': '#251A00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Varela Round"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'progress-fill': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'progress-fill': '50ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'progress-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- En-tête contextuel simple -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <a href="../accueil/Accueil.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Revenir à l&#39;accueil" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container text-on-surface border border-outline hover:bg-surface-container-low active:scale-[0.96] transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <div class="flex-1 flex flex-col gap-gutter-xs">
+        <div class="w-full h-2.5 rounded-full bg-primary-soft overflow-hidden" role="progressbar" aria-valuenow="2" aria-valuemin="1" aria-valuemax="3" aria-label="Progression du défi">
+          <div id="challenge-progress-bar" class="h-full w-2/3 rounded-full bg-primary"></div>
+        </div>
+      </div>
+
+      <span id="challenge-step-label" data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant tabular-nums">2 / 3</span>
+    </header>
+
+    <!-- Carte du mot à prononcer -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-gutter-lg py-gutter-lg">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface-container text-on-surface-container rounded-xl border border-outline p-gutter-lg shadow-sm flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-36 h-36 rounded-xl bg-surface flex items-center justify-center overflow-hidden p-gutter-sm">
+          <img id="word-image" src="https://lh3.googleusercontent.com/aida/ALJJyrA8LyubWG5ivEqPYaHuHQtptO2g79MUUweBdKlDL1nvOEOxrJY9o7Llcr-35rnqSCLBPgcdh0B2Pa12Xmk-xFpCUZGplsJ-1vkD8te3LMTf8Mf_VEkMKObyEa7tN-gxKGJeaSsZuxJM19KHRUn3QQSs_mzTikZ6e5hTh_-9XG-KTFOGlfI2yMyh0hP32y0_z7hHEkabCdQWFsCYTKQdX0w01gk1oLFlCfrEKpx-64_TwCk" alt="Illustration du mot Yé (l&#39;eau)" class="w-full h-full object-contain">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="word-soussou" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">Yé</h1>
+          <p id="word-french" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-variant">L&#39;eau</p>
+        </div>
+
+        <!-- Bouton d'écoute de la prononciation de référence -->
+        <button id="btn-listen-ref" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2.5 rounded-full bg-primary-soft text-on-primary-soft font-body hover:opacity-90 active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">volume_up</span>
+          <span id="listen-ref-label" data-design-text-token="label-lg" class="font-body text-label-lg">Écouter la référence</span>
+        </button>
+      </article>
+    </main>
+
+    <!-- Zone centrale d'enregistrement -->
+    <footer class="flex flex-col items-center gap-gutter-md pb-gutter-sm">
+      <p id="record-instruction" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-center">
+        Prononce ce mot à voix haute
+      </p>
+
+      <!-- Indication visuelle d'enregistrement -->
+      <div id="recording-indicator" class="hidden items-center gap-1.5 px-4 py-1.5 rounded-full bg-accent-soft text-on-accent-soft" aria-live="polite">
+        <span class="w-2.5 h-2.5 rounded-full bg-error animate-pulse"></span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Enregistrement en cours…</span>
+      </div>
+
+      <!-- État de chargement lors de l'envoi -->
+      <div id="loading-indicator" class="hidden items-center gap-2 px-4 py-1.5 rounded-full bg-primary-soft text-on-primary-soft" aria-live="polite">
+        <span class="material-symbols-outlined text-[18px] text-primary animate-spin" aria-hidden="true">progress_activity</span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Envoi de ta voix…</span>
+      </div>
+
+      <!-- État d'erreur (micro, son trop court, réseau) -->
+      <div id="error-banner" class="hidden w-full bg-error-container text-on-error-container rounded-xl p-gutter-md items-center justify-between gap-gutter-sm" role="alert">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <p id="error-message" data-design-text-token="body-md" class="font-body text-body-md text-on-error-container text-pretty">
+            Enregistrement trop court. Essaie de parler un peu plus longtemps.
+          </p>
+        </div>
+        <button id="btn-retry-error" type="button" class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface shrink-0 hover:opacity-90">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Réessayer</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-center gap-gutter-lg">
+        <button id="btn-mic" type="button" aria-label="Enregistrer ma prononciation" aria-pressed="false" class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary text-on-primary shadow-md hover:opacity-95 active:scale-[0.95] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-soft">
+          <span id="mic-icon" class="material-symbols-outlined text-[34px]" aria-hidden="true">mic</span>
+        </button>
+      </div>
+
+      <a id="btn-finish-record" href="../resultat-enregistrement/ResultatEnregistrement.html" class="text-label-sm font-body text-on-surface-variant underline hover:text-on-surface">
+        <span data-design-text-token="label-sm">Voir le résultat de l&#39;enregistrement</span>
+      </a>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="5003e6398ea3867d===../../images/mot_salutation.jpg|||9f1bf0fa5408ee34===../../images/mot_eau.jpg|||91e7a2c80c71a254===../../images/mot_soleil.jpg|||3e7a0c2fcc374180===../../images/mot_merci.jpg">
+    (function () {
+      var words = [
+        { soussou: 'I kénè', french: 'Bonjour', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD8XPyVen5iMwJhyeNRkh5UEWBBASUOPaYEod2-uVABDsRU7dLo4tQJk4RBRCIa-AuxlSTKC38wKD8lHI_ovq9pKl_jE-0srt8IUlvnOkwVUgioPb1mHeEOcen9XGja8Uf2YWcNpZ1K2dBx92lz2I7NXCJhk_JoyrjOAz-q_QkMrN2hGS_br4Qyd5fND-ti8yG0t57BVWEQ_ia7CoOGzVWcrhhD9wLZyDIxzmR-uXX88D5ptggXsj1mDg', step: '1 / 3', width: 'w-1/3' },
+        { soussou: 'Yé', french: "L'eau", img: 'https://lh3.googleusercontent.com/aida/ALJJyrA8LyubWG5ivEqPYaHuHQtptO2g79MUUweBdKlDL1nvOEOxrJY9o7Llcr-35rnqSCLBPgcdh0B2Pa12Xmk-xFpCUZGplsJ-1vkD8te3LMTf8Mf_VEkMKObyEa7tN-gxKGJeaSsZuxJM19KHRUn3QQSs_mzTikZ6e5hTh_-9XG-KTFOGlfI2yMyh0hP32y0_z7hHEkabCdQWFsCYTKQdX0w01gk1oLFlCfrEKpx-64_TwCk', step: '2 / 3', width: 'w-2/3' },
+        { soussou: 'Sogé', french: 'Le soleil', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCsiMppPTDGHTfRCffG-EhdnJ8EaoFfj3YOqI8TTuR6yprAMUOiFb9GQGWHk4xKl1VdO_8sLqpEAl6i7c1OhMDGeamwON9nUcj5xdioGyiVJNYGy5Tn8nvA-nt-FwYVEID_2QbMhanjmhkOJ9vM33p9gHbMoK7IFn2DiVKaZq6OKZauzDWgzqUf68ilALLxEHQfg_xbDVkolzfKcC6Tusbodkur24c4IZ1aNWB-Mq0CP-rTNQ', step: '3 / 3', width: 'w-full' },
+        { soussou: 'I nou wali', french: 'Merci', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB4ekAzWSwOovA_l_hl4ZPHe1LIVGz1fVcW6vQMuu0WWilDklAvAqpmIbxxJMXgFUU3OjGkITvdxGe5X4AS1goyjjcPubak5NKKOfj6urdXjaho10cUoiebXc7hp1ToqJ_rHxzngP8d5r7odMfA3gRGJY2WmoynhdmFQQJBlMo9tTki5Rw2OEVnCUEMsI3YSKKXj5iCql52TaucYamvxpQxTlptX1Q43TiXTWTZDP1_o3Zf', step: '3 / 3', width: 'w-full' }
+      ];
+      var params = new URLSearchParams(window.location.search);
+      var motIndex = parseInt(params.get('mot') || '2', 10) - 1;
+      if (motIndex >= 0 && motIndex < words.length) {
+        var current = words[motIndex];
+        var imgEl = document.getElementById('word-image');
+        var soussouEl = document.getElementById('word-soussou');
+        var frenchEl = document.getElementById('word-french');
+        var stepEl = document.getElementById('challenge-step-label');
+        var barEl = document.getElementById('challenge-progress-bar');
+        if (imgEl) {
+          imgEl.src = current.img;
+          imgEl.alt = 'Illustration du mot ' + current.soussou + ' (' + current.french + ')';
+        }
+        if (soussouEl) soussouEl.textContent = current.soussou;
+        if (frenchEl) frenchEl.textContent = current.french;
+        if (stepEl) stepEl.textContent = current.step;
+        if (barEl) {
+          barEl.classList.remove('w-1/3', 'w-2/3', 'w-full');
+          barEl.classList.add(current.width);
+        }
+      }
+
+      var micBtn = document.getElementById('btn-mic');
+      var micIcon = document.getElementById('mic-icon');
+      var indicator = document.getElementById('recording-indicator');
+      var loadingIndicator = document.getElementById('loading-indicator');
+      var errorBanner = document.getElementById('error-banner');
+      var errorMessage = document.getElementById('error-message');
+      var retryBtn = document.getElementById('btn-retry-error');
+      var instruction = document.getElementById('record-instruction');
+      var listenBtn = document.getElementById('btn-listen-ref');
+      var listenLabel = document.getElementById('listen-ref-label');
+      var isRecording = false;
+      var isLoading = false;
+      var recordStart = 0;
+
+      function showError(msg) {
+        if (errorMessage) errorMessage.textContent = msg;
+        if (errorBanner) {
+          errorBanner.classList.remove('hidden');
+          errorBanner.classList.add('flex');
+        }
+      }
+
+      function hideError() {
+        if (errorBanner) {
+          errorBanner.classList.add('hidden');
+          errorBanner.classList.remove('flex');
+        }
+      }
+
+      var etat = params.get('etat');
+      if (etat === 'erreur-micro') {
+        showError("Micro non autorisé. Active l'accès au microphone dans les réglages.");
+      } else if (etat === 'erreur-son') {
+        showError('Son trop faible ou trop court. Rapproche-toi du micro et réessaie.');
+      } else if (etat === 'erreur-reseau') {
+        showError('Connexion perdue. Vérifie ton réseau puis réessaie.');
+      }
+
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          hideError();
+          instruction.textContent = 'Prononce ce mot à voix haute';
+        });
+      }
+
+      if (micBtn) {
+        micBtn.addEventListener('click', function () {
+          if (isLoading) return;
+          hideError();
+          isRecording = !isRecording;
+          micBtn.setAttribute('aria-pressed', String(isRecording));
+          if (isRecording) {
+            recordStart = Date.now();
+            micBtn.classList.remove('bg-primary', 'text-on-primary');
+            micBtn.classList.add('bg-accent', 'text-on-accent');
+            micIcon.textContent = 'stop';
+            indicator.classList.remove('hidden');
+            indicator.classList.add('inline-flex');
+            instruction.textContent = 'Appuie pour terminer';
+          } else {
+            var elapsed = Date.now() - recordStart;
+            indicator.classList.add('hidden');
+            indicator.classList.remove('inline-flex');
+            micBtn.classList.remove('bg-accent', 'text-on-accent');
+            if (elapsed < 400) {
+              micBtn.classList.add('bg-primary', 'text-on-primary');
+              micIcon.textContent = 'mic';
+              instruction.textContent = 'Prononce ce mot à voix haute';
+              showError('Enregistrement trop court. Maintiens un peu plus longtemps pour prononcer le mot.');
+              return;
+            }
+            isLoading = true;
+            loadingIndicator.classList.remove('hidden');
+            loadingIndicator.classList.add('inline-flex');
+            micBtn.disabled = true;
+            micBtn.classList.add('bg-outline', 'text-on-surface-variant', 'opacity-70');
+            micIcon.textContent = 'hourglass_top';
+            instruction.textContent = 'Préparation de ton enregistrement…';
+            setTimeout(function () {
+              window.location.href = '../resultat-enregistrement/ResultatEnregistrement.html';
+            }, 900);
+          }
+        });
+      }
+
+      if (listenBtn && listenLabel) {
+        listenBtn.addEventListener('click', function () {
+          listenLabel.textContent = 'Lecture en cours…';
+          setTimeout(function () {
+            listenLabel.textContent = 'Écouter la référence';
+          }, 1400);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
