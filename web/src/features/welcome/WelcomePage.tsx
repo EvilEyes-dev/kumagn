@@ -1,0 +1,65 @@
+import { BrandLogo } from '../../stitch/BrandLogo'
+import { PrimaryButton, SecondaryButton } from '../../stitch/Buttons'
+import { Kemo } from '../../stitch/Kemo'
+
+/**
+ * Bienvenue (/), visiteurs non connectés. Maquettes bienvenue(_desktop).html.
+ *   mobile  : logo, Kémo, promesse, puis « Commencer » et « J'ai déjà un compte » ;
+ *   desktop : logo en tête, promesse à gauche et Kémo à droite, pied de page.
+ * Les langues du pied de page sont écrites en dur : un visiteur non connecté
+ * ne peut pas lire la table des langues (RLS). À tenir à jour avec la base.
+ */
+export default function WelcomePage() {
+  return (
+    <div className="stitch">
+      <div className="w-full max-w-md lg:max-w-6xl mx-auto min-h-dvh flex flex-col justify-between gap-gutter-lg px-page-margin lg:px-gutter-xl py-gutter-xl">
+        <header className="flex justify-center lg:justify-start pt-gutter-md lg:pt-0">
+          <BrandLogo variant="full" className="h-20 lg:h-14" />
+        </header>
+
+        <main className="flex-1 flex flex-col items-center justify-center text-center gap-gutter-lg lg:grid lg:grid-cols-12 lg:items-center lg:text-left lg:gap-gutter-xl">
+          <div className="lg:col-span-5 lg:order-2 flex justify-center">
+            <div className="rounded-full bg-surface-container border border-outline shadow-sm p-gutter-sm">
+              <Kemo pose={1} size="welcome" />
+            </div>
+          </div>
+          <div className="lg:col-span-7 lg:order-1 flex flex-col items-center lg:items-start gap-gutter-md lg:gap-gutter-lg">
+            <span className="hidden lg:inline-flex px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft font-body text-label-sm">
+              KUMAGN · Langues de Guinée
+            </span>
+            <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance max-w-xl">
+              Chaque voix fait grandir une langue.
+            </h1>
+            <p className="font-body text-body-lg text-on-surface-variant text-pretty max-w-lg">
+              Une image apparaît, tu la nommes dans ta langue, en soussou ou en pular. Ta voix fait grandir Kémo, ton
+              compagnon calao, et aide la communauté à faire vivre ta langue.
+            </p>
+            <div className="hidden lg:flex items-center gap-gutter-md pt-gutter-sm">
+              <PrimaryButton to="/inscription" icon="arrow_forward" iconPosition="end" className="px-8">
+                Commencer
+              </PrimaryButton>
+              <SecondaryButton variant="outline" to="/connexion" className="min-h-14 px-6">
+                J'ai déjà un compte
+              </SecondaryButton>
+            </div>
+          </div>
+        </main>
+
+        <footer className="flex flex-col gap-gutter-sm">
+          <div className="flex flex-col gap-gutter-xs lg:hidden">
+            <PrimaryButton to="/inscription" icon="arrow_forward" iconPosition="end" fullWidth>
+              Commencer
+            </PrimaryButton>
+            <SecondaryButton variant="ghost" to="/connexion" fullWidth>
+              J'ai déjà un compte
+            </SecondaryButton>
+          </div>
+          <div className="hidden lg:flex items-center justify-between border-t border-outline pt-gutter-md text-on-surface-variant font-body text-label-sm">
+            <span>Préservation collaborative des langues de Guinée</span>
+            <span>Soussou · Pular · Malinké (en préparation)</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  )
+}
