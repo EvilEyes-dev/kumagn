@@ -66,6 +66,9 @@ export default function LoginPage() {
             disabled={busy}
             required
           />
+          <Link to="/mot-de-passe-oublie" className="self-end -mt-gutter-xs font-body text-label-sm text-primary underline underline-offset-2 hover:opacity-80">
+            Mot de passe oublié ?
+          </Link>
           {error && <ErrorNotice error={error} />}
           <PrimaryButton type="submit" busy={busy} fullWidth>
             {busy ? 'Connexion…' : 'Se connecter'}

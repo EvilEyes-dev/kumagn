@@ -20,7 +20,9 @@ export default function HomePage() {
   const { state, reload } = useHomeData()
   const daily = useDaily()
   // Salutation selon l'heure, lue une fois à l'ouverture de l'accueil.
-  const [greeting] = useState(() => (new Date().getHours() >= 18 ? 'Bonsoir !' : 'Bonjour !'))
+  const [greetingWord] = useState(() => (new Date().getHours() >= 18 ? 'Bonsoir' : 'Bonjour'))
+  const pseudonym = state.status === 'ready' ? state.pseudonym : null
+  const greeting = pseudonym ? `${greetingWord}, ${pseudonym} !` : `${greetingWord} !`
   const streak = daily?.streak ?? null
   const active = state.status === 'ready' ? state.active : null
 

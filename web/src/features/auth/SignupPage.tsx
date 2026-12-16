@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { MIN_PASSWORD_LENGTH, toAuthError, validateEmail, validatePassword } from '../../auth/authMessages'
-import { getSession, signUp } from '../../services/auth'
+import { getSession, isPseudonymAvailable, signUp } from '../../services/auth'
 import type { ServiceError } from '../../services/errors'
 import { PrimaryButton } from '../../stitch/Buttons'
 import { Card } from '../../stitch/Card'
@@ -9,6 +9,7 @@ import { StitchShell } from '../../stitch/Layout'
 import { EmptyState, ErrorNotice } from '../../stitch/States'
 import { TextField } from '../../stitch/TextField'
 import { AuthHeader } from './AuthHeader'
+import { validatePseudonym } from './pseudonym'
 
 /**
  * Création de compte (Supabase Auth via services/auth). Deux issues réelles :
@@ -17,6 +18,8 @@ import { AuthHeader } from './AuthHeader'
  *    prétendre qu'il est connecté.
  */
 export default function SignupPage() {
+  const [pseudonym, setPseudonymValue] = useState('')
+  const [pseudonymTaken, setPseudonymTaken] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
@@ -25,6 +28,7 @@ export default function SignupPage() {
   const [error, setError] = useState<ServiceError | null>(null)
   const [awaitingConfirmation, setAwaitingConfirmation] = useState(false)
 
+  const pseudonymError = submitted ? (validatePseudonym(pseudonym) ?? (pseudonymTaken ? 'Ce pseudonyme est déjà pris. Choisis-en un autre.' : null)) : null
   const emailError = submitted ? validateEmail(email) : null
   const passwordError = submitted ? validatePassword(password) : null
   const confirmError =
@@ -34,10 +38,18 @@ export default function SignupPage() {
     event.preventDefault()
     setSubmitted(true)
     setError(null)
-    if (validateEmail(email) !== null || validatePassword(password) !== null || confirm !== password) return
+    setPseudonymTaken(false)
+    if (validatePseudonym(pseudonym) !== null || validateEmail(email) !== null || validatePassword(password) !== null || confirm !== password)
+      return
     setBusy(true)
     try {
-      await signUp(email.trim(), password)
+      // Vérifié avant de créer le compte, pour signaler tout de suite un pseudonyme déjà pris.
+      if (!(await isPseudonymAvailable(pseudonym.trim()))) {
+        setPseudonymTaken(true)
+        setBusy(false)
+        return
+      }
+      await signUp(email.trim(), password, pseudonym.trim())
       // Sans session, Supabase attend la confirmation de l'adresse e-mail.
       if ((await getSession()) === null) {
         setAwaitingConfirmation(true)
@@ -77,6 +89,19 @@ export default function SignupPage() {
       <Card as="section" label="Créer un compte">
         <form noValidate onSubmit={onSubmit} className="flex flex-col gap-gutter-md">
           <h1 className="font-headline text-headline-lg text-on-surface">Créer un compte</h1>
+          <TextField
+            label="Pseudonyme"
+            autoComplete="username"
+            value={pseudonym}
+            onChange={(v) => {
+              setPseudonymValue(v)
+              setPseudonymTaken(false)
+            }}
+            error={pseudonymError}
+            hint="C'est le nom qui s'affichera dans ton profil. Tes enregistrements restent anonymes."
+            disabled={busy}
+            required
+          />
           <TextField
             label="Adresse e-mail"
             type="email"

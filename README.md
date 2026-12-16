@@ -21,7 +21,11 @@ autorisations explicites et séparées (voir [Données vocales et consentements]
 
 ## Le jeu
 
-1. **Bienvenue** (`/`) : présentation, inscription ou connexion (e-mail et mot de passe).
+1. **Bienvenue** (`/`) : présentation, inscription ou connexion (e-mail et mot de passe). À l'inscription, le
+   joueur choisit un **pseudonyme** (3 à 20 caractères, unique) : c'est lui qui s'affiche dans l'application à la
+   place de l'e-mail (« Bonjour, Kumba ! », profil). Il reste privé : ni les autres joueurs ni les linguistes ne
+   le voient. **Mot de passe oublié** : lien sur la page de connexion, e-mail avec un lien vers
+   `/nouveau-mot-de-passe` (message identique que le compte existe ou non).
 2. **Avant de commencer**, juste après l'inscription et tant que ce n'est pas accepté : un écran unique, à la place
    de tous les écrans du jeu. Le joueur certifie avoir 18 ans ou plus et accepte, par une action explicite
    (« J'accepte et je commence », rien n'est pré-coché), que sa voix soit enregistrée puis écoutée par d'autres
@@ -185,6 +189,7 @@ Le micro du navigateur exige `localhost` ou HTTPS : pour tester depuis un télé
 | `20261216130000_concept_categories.sql` | Catégories d'images (ordre du parcours) et rattachement de chaque image |
 | `20261216150000_require_review_consent.sql` | Enregistrer exige aussi les deux accords de vérification (écoute communautaire et validation linguistique) |
 | `20261216170000_companion_stage_thresholds.sql` | Kémo grandit moins vite : Jeune compagnon à 100 XP, Compagnon évolué à 300 XP |
+| `20261216190000_player_pseudonym.sql` | Pseudonyme du joueur (format, unicité, reprise à l'inscription, `set_pseudonym`, `pseudonym_available`) |
 
 Appliquer sur la base locale les migrations ajoutées depuis le dernier démarrage, sans effacer les données :
 
@@ -212,7 +217,7 @@ d'en-tête** (fichier généré, limites connues du générateur).
 ## Tests et vérifications
 
 ```bash
-# Base de données (depuis la racine, Supabase local démarré) : 254 assertions pgTAP, exécutées puis annulées (rollback)
+# Base de données (depuis la racine, Supabase local démarré) : 267 assertions pgTAP, exécutées puis annulées (rollback)
 npx supabase@3.6.0 test db
 
 # Processus de suppression audio : tests unitaires contre un faux serveur local
@@ -330,16 +335,20 @@ Le site seul ne suffit pas : il appellerait `127.0.0.1:54321`, c'est-à-dire l'a
    consentement) sont dans les migrations.
 3. Dans **Authentication → Sign In / Providers → Email** : désactiver **Confirm email**. Sinon chaque joueur doit
    valider un lien reçu par e-mail avant de jouer (le fichier `supabase/config.jsonc` ne s'applique qu'en local).
-4. Dans **Authentication → URL Configuration** : renseigner l'adresse du site Vercel dans **Site URL** (et dans
-   **Redirect URLs**).
-5. Comptes linguistes : après leur inscription dans l'application, attribuer le rôle dans **SQL Editor** :
+4. Dans **Authentication → URL Configuration** : renseigner l'adresse du site Vercel dans **Site URL**, et ajouter
+   dans **Redirect URLs** l'adresse du site et `https://<site>/nouveau-mot-de-passe` (lien « mot de passe oublié »).
+5. **E-mails (mot de passe oublié)** : sans configuration, Supabase n'envoie des e-mails qu'aux membres de
+   l'équipe du projet, en petite quantité. Pour tous les joueurs, brancher un service d'envoi (Resend, Brevo…) dans
+   **Authentication → Emails → SMTP Settings**. En local, les e-mails sont capturés par Mailpit
+   (http://127.0.0.1:54324), sans être envoyés.
+6. Comptes linguistes : après leur inscription dans l'application, attribuer le rôle dans **SQL Editor** :
 
    ```sql
    update public.profiles set role = 'validator'
    where id = (select id from auth.users where email = '<e-mail du linguiste>');
    ```
 
-6. Relever dans **Project Settings → API Keys** l'**URL du projet** et la clé **publishable** (`sb_publishable_…`).
+7. Relever dans **Project Settings → API Keys** l'**URL du projet** et la clé **publishable** (`sb_publishable_…`).
    Ne jamais utiliser la clé `secret` / `service_role` dans le site.
 
 ### 2. Vercel

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getMyProfile, type MyProfile } from '../../services/auth'
+import { getMyProfile, setPseudonym, type MyProfile } from '../../services/auth'
 import { getMyConsentStates, setConsent, type ConsentScope, type ConsentState } from '../../services/consents'
 import { invalidateParticipation } from '../consent/participation'
 import { shareForReview } from '../consent/shareForReview'
@@ -100,6 +100,12 @@ export function useProfileData() {
     [state, run],
   )
 
+  /** Nouveau pseudonyme ; l'erreur (déjà pris, invalide) remonte à l'appelant. */
+  const changePseudonym = useCallback(async (value: string) => {
+    await setPseudonym(value)
+    setState({ status: 'ready', data: await load() })
+  }, [])
+
   const share = useCallback(() => void run('share', shareForReview), [run])
 
   const withdraw = useCallback(
@@ -107,5 +113,5 @@ export function useProfileData() {
     [run],
   )
 
-  return { state, reload, pending, actionError, changeConsent, share, withdraw }
+  return { state, reload, pending, actionError, changeConsent, changePseudonym, share, withdraw }
 }

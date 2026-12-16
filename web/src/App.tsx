@@ -8,6 +8,8 @@ import { StitchShell } from './stitch/Layout'
 const AuthLayout = lazy(() => import('./features/auth/AuthLayout'))
 const LoginPage = lazy(() => import('./features/auth/LoginPage'))
 const SignupPage = lazy(() => import('./features/auth/SignupPage'))
+const ForgotPasswordPage = lazy(() => import('./features/auth/ForgotPasswordPage'))
+const ResetPasswordPage = lazy(() => import('./features/auth/ResetPasswordPage'))
 const HomePage = lazy(() => import('./features/home/HomePage'))
 const LanguagePage = lazy(() => import('./features/language/LanguagePage'))
 const ChallengePage = lazy(() => import('./features/challenge/ChallengePage'))
@@ -28,6 +30,8 @@ const StitchPreview = import.meta.env.DEV ? lazy(() => import('./stitch/StitchPr
 /**
  * Routes :
  *   /connexion, /inscription   authentification (visiteurs non connectés)
+ *   /mot-de-passe-oublie       demande d'un lien de réinitialisation (visiteurs)
+ *   /nouveau-mot-de-passe      choix du nouveau mot de passe (ouvert par le lien reçu)
  *   /accueil                   accueil du jeu KUMAGN (point d'arrivée après connexion)
  *   /defi                      défi de prononciation (autorisations avant la première voix)
  *   /profil                    profil : autorisations, enregistrements, déconnexion
@@ -56,6 +60,9 @@ export default function App() {
         <Route path="/" element={<Lazy><GuestOnly><WelcomePage /></GuestOnly></Lazy>} />
         <Route path="/connexion" element={<Lazy><GuestOnly><LoginPage /></GuestOnly></Lazy>} />
         <Route path="/inscription" element={<Lazy><GuestOnly><SignupPage /></GuestOnly></Lazy>} />
+        <Route path="/mot-de-passe-oublie" element={<Lazy><GuestOnly><ForgotPasswordPage /></GuestOnly></Lazy>} />
+        {/* Ni GuestOnly ni RequireSession : le lien reçu par e-mail ouvre une session temporaire. */}
+        <Route path="/nouveau-mot-de-passe" element={<Lazy><ResetPasswordPage /></Lazy>} />
         <Route path="/compte" element={<Navigate to="/profil" replace />} />
         <Route path="/accueil" element={<Lazy><RequireSession><PlayerOnly><HomePage /></PlayerOnly></RequireSession></Lazy>} />
         <Route path="/defi" element={<Lazy><RequireSession><PlayerOnly><ChallengePage /></PlayerOnly></RequireSession></Lazy>} />

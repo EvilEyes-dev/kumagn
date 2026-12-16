@@ -13,6 +13,7 @@ import { ErrorNotice, Loading } from '../../stitch/States'
 import { COLLECTION_COPY, SHARE_FOR_REVIEW, REVIEW_COPIES, UNUSED_COPIES } from '../consent/consentCopy'
 import { ConsentRow } from '../consent/ConsentRow'
 import { contributionStatus, isUnshared } from '../contributions/statusLabel'
+import { PseudonymEditor } from './PseudonymEditor'
 import { useProfileData, type ProfileData } from './useProfileData'
 
 const CARD = 'bg-surface-container text-on-surface-container rounded-xl border border-outline'
@@ -25,7 +26,7 @@ const CARD = 'bg-surface-container text-on-surface-container rounded-xl border b
  * enregistrements ; déconnexion.
  */
 export default function ProfilePage() {
-  const { state, reload, pending, actionError, changeConsent, share, withdraw } = useProfileData()
+  const { state, reload, pending, actionError, changeConsent, changePseudonym, share, withdraw } = useProfileData()
   return (
     <StitchShell>
       <div className="w-full lg:max-w-4xl lg:mx-auto flex flex-col gap-gutter-lg">
@@ -47,7 +48,11 @@ export default function ProfilePage() {
           ].filter((copy) => !linguist || isGranted(copy.scope))
           return (
           <>
-            {linguist ? <LinguistIdentity /> : <Identity data={state.data} />}
+            {linguist ? (
+              <LinguistIdentity pseudonym={state.data.profile.pseudonym} onRename={changePseudonym} />
+            ) : (
+              <Identity data={state.data} onRename={changePseudonym} />
+            )}
             <div className="grid gap-gutter-lg lg:grid-cols-2 lg:items-start">
               <div className="flex flex-col gap-gutter-lg">
                 {linguist ? (
@@ -109,6 +114,7 @@ export default function ProfilePage() {
                 )}
                 <section aria-labelledby="compte" className="flex flex-col gap-gutter-sm">
                   <h2 id="compte" className="font-title text-title-md text-on-surface">Compte</h2>
+                  <AccountEmail />
                   <SignOutButton fullWidth />
                 </section>
               </div>
@@ -129,9 +135,15 @@ const NOTES: Partial<Record<string, string>> = {
     'Si tu la retires, tes enregistrements qui attendent encore l’avis des joueurs passent directement à la validation linguistique, même si tu la réactives plus tard.',
 }
 
-function Identity({ data }: { data: ProfileData }) {
-  const session = useSession()
-  const email = session.status === 'signed_in' ? (session.session.user.email ?? '') : ''
+function Avatar({ name }: { name: string | null }) {
+  return (
+    <span className="w-16 h-16 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0 font-headline text-headline-lg" aria-hidden="true">
+      {(name?.[0] ?? '?').toUpperCase()}
+    </span>
+  )
+}
+
+function Identity({ data, onRename }: { data: ProfileData; onRename: (value: string) => Promise<void> }) {
   const recordedWords = new Set(data.contributions.filter((c) => c.status !== 'withdrawn').map((c) => c.challengeId)).size
   return (
     <section
@@ -139,11 +151,9 @@ function Identity({ data }: { data: ProfileData }) {
       className="flex flex-col gap-gutter-md lg:flex-row lg:items-center lg:justify-between lg:bg-surface-container lg:rounded-xl lg:border lg:border-outline lg:p-gutter-lg lg:shadow-sm"
     >
       <div className={`${CARD} shadow-sm p-gutter-lg flex items-center gap-gutter-md min-w-0 lg:bg-transparent lg:border-0 lg:p-0 lg:shadow-none`}>
-        <span className="w-16 h-16 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0 font-headline text-headline-lg" aria-hidden="true">
-          {(email[0] ?? '?').toUpperCase()}
-        </span>
-        <div className="flex flex-col gap-gutter-xs min-w-0">
-          <p className="font-headline text-headline-md lg:text-headline-lg text-on-surface break-all">{email}</p>
+        <Avatar name={data.profile.pseudonym} />
+        <div className="flex flex-col gap-gutter-xs min-w-0 flex-1">
+          <PseudonymEditor pseudonym={data.profile.pseudonym} onSave={onRename} />
           <p className="font-body text-body-md text-on-surface-variant tabular-nums">
             {data.progress ? `${data.progress.xp} XP · Kémo ${data.stage?.label ?? ''}` : 'Aucune langue choisie'}
           </p>
@@ -158,9 +168,7 @@ function Identity({ data }: { data: ProfileData }) {
 }
 
 /** En-tête du profil d'un linguiste : pas d'XP ni de Kémo, il ne joue pas. */
-function LinguistIdentity() {
-  const session = useSession()
-  const email = session.status === 'signed_in' ? (session.session.user.email ?? '') : ''
+function LinguistIdentity({ pseudonym, onRename }: { pseudonym: string | null; onRename: (value: string) => Promise<void> }) {
   return (
     <section
       aria-label="Ton profil"
@@ -169,11 +177,22 @@ function LinguistIdentity() {
       <span className="w-16 h-16 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0" aria-hidden="true">
         <Icon name="verified" size={32} filled />
       </span>
-      <div className="flex flex-col gap-gutter-xs min-w-0">
-        <p className="font-headline text-headline-md lg:text-headline-lg text-on-surface break-all">{email}</p>
+      <div className="flex flex-col gap-gutter-xs min-w-0 flex-1">
+        <PseudonymEditor pseudonym={pseudonym} onSave={onRename} />
         <p className="font-body text-body-md text-on-surface-variant">Linguiste</p>
       </div>
     </section>
+  )
+}
+
+/** L'e-mail ne sert qu'à se connecter : affiché discrètement, à côté de la déconnexion. */
+function AccountEmail() {
+  const session = useSession()
+  const email = session.status === 'signed_in' ? (session.session.user.email ?? '') : ''
+  return (
+    <p className="font-body text-label-sm text-on-surface-variant break-all">
+      E-mail de connexion : {email}
+    </p>
   )
 }
 

@@ -335,14 +335,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "active_language_code": string | null,"adult_attested_at": string | null,"created_at": string,"id": string,"is_demo": boolean,"role": Database["public"]['Enums']["app_role"]
+                    "active_language_code": string | null,"adult_attested_at": string | null,"created_at": string,"id": string,"is_demo": boolean,"pseudonym": string | null,"role": Database["public"]['Enums']["app_role"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "active_language_code"?: string | null,"adult_attested_at"?: string | null,"created_at"?: string,"id": string,"is_demo"?: boolean,"role"?: Database["public"]['Enums']["app_role"]
+                    "active_language_code"?: string | null,"adult_attested_at"?: string | null,"created_at"?: string,"id": string,"is_demo"?: boolean,"pseudonym"?: string | null,"role"?: Database["public"]['Enums']["app_role"]
                   }
                   Update: {
-                    "active_language_code"?: string | null,"adult_attested_at"?: string | null,"created_at"?: string,"id"?: string,"is_demo"?: boolean,"role"?: Database["public"]['Enums']["app_role"]
+                    "active_language_code"?: string | null,"adult_attested_at"?: string | null,"created_at"?: string,"id"?: string,"is_demo"?: boolean,"pseudonym"?: string | null,"role"?: Database["public"]['Enums']["app_role"]
                   }
                   Relationships: [
                     {
@@ -699,6 +699,9 @@ isOneToOne: false
               "contribution_id": string,"decided_on": string,"decision": Database["public"]['Enums']["official_decision"],"justification": string
             }[]
                            },
+"pseudonym_available":
+{ Args: { "p_pseudonym": string }; Returns: boolean
+                           },
 "record_consent":
 { Args: { "p_consent_text_id": string,"p_granted": boolean }; Returns: undefined
                            },
@@ -711,6 +714,9 @@ isOneToOne: false
 { Args: { "p_language_code"?: string }; Returns: {
               "concept_key": string,"contribution_id": string,"corpus_eligible": boolean,"duration_ms": number,"gloss_fr": string,"item_text": string,"language_code": string,"licence": string,"mime_type": string,"storage_path": string,"submitted_month": string,"training_consent_version": string
             }[]
+                           },
+"set_pseudonym":
+{ Args: { "p_pseudonym": string }; Returns: string
                            },
 "start_or_resume_language":
 { Args: { "p_language_code": string }; Returns: {

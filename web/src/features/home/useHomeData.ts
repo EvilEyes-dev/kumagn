@@ -25,7 +25,7 @@ export interface ActiveLanguage {
 export type HomeState =
   | { status: 'loading' }
   | { status: 'error'; error: unknown }
-  | { status: 'ready'; active: ActiveLanguage | null }
+  | { status: 'ready'; active: ActiveLanguage | null; pseudonym: string | null }
 
 export function useHomeData(): { state: HomeState; reload: () => void } {
   const [state, setState] = useState<HomeState>({ status: 'loading' })
@@ -36,7 +36,7 @@ export function useHomeData(): { state: HomeState; reload: () => void } {
     ;(async () => {
       const [profile, progressList, stages] = await Promise.all([getMyProfile(), listMyProgress(), listCompanionStages()])
       const progress = progressList.find((p) => p.languageCode === profile.activeLanguageCode) ?? null
-      if (!progress) return { progress, stages, journey: [], recorded: new Set<string>() }
+      if (!progress) return { progress, stages, journey: [], recorded: new Set<string>(), pseudonym: profile.pseudonym }
       const [challenges, contributions, categories] = await Promise.all([
         listChallenges(progress.languageCode),
         listMyContributions(),
@@ -44,9 +44,9 @@ export function useHomeData(): { state: HomeState; reload: () => void } {
       ])
       const recorded = new Set(contributions.filter((c) => c.status !== 'withdrawn').map((c) => c.challengeId))
       const journey = buildJourney(categories, challenges.filter((c) => c.categoryKey !== null), recorded)
-      return { progress, stages, journey, recorded }
+      return { progress, stages, journey, recorded, pseudonym: profile.pseudonym }
     })()
-      .then(({ progress, stages, journey, recorded }) => {
+      .then(({ progress, stages, journey, recorded, pseudonym }) => {
         if (cancelled) return
         const active: ActiveLanguage | null = progress
           ? {
@@ -59,7 +59,7 @@ export function useHomeData(): { state: HomeState; reload: () => void } {
               recorded,
             }
           : null
-        setState({ status: 'ready', active })
+        setState({ status: 'ready', active, pseudonym })
       })
       .catch((error: unknown) => {
         if (!cancelled) setState({ status: 'error', error })
