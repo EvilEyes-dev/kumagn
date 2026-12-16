@@ -11,7 +11,13 @@ import App from './App.tsx'
  * l'adresse est réécrite vers /nouveau-mot-de-passe, fragment conservé : le
  * joueur arrive sur la bonne page même si Supabase l'a renvoyé vers l'accueil.
  */
-if (/(^|[#&])type=recovery(&|$)/.test(window.location.hash) && window.location.pathname !== '/nouveau-mot-de-passe') {
+// Lien expiré ou déjà utilisé : Supabase renvoie « error_code=otp_expired » (ou une autre erreur d'accès) ;
+// la page du nouveau mot de passe l'explique et propose d'en demander un autre.
+const authLinkError = /(^|[#&])error_code=otp_expired(&|$)/.test(window.location.hash) || /(^|[#&])error=access_denied(&|$)/.test(window.location.hash)
+if (
+  (/(^|[#&])type=recovery(&|$)/.test(window.location.hash) || authLinkError) &&
+  window.location.pathname !== '/nouveau-mot-de-passe'
+) {
   window.history.replaceState(window.history.state, '', `/nouveau-mot-de-passe${window.location.hash}`)
 }
 

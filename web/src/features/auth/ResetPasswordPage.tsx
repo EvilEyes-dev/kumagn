@@ -72,7 +72,8 @@ export default function ResetPasswordPage() {
           </PrimaryButton>
         }
       >
-        Ce lien de réinitialisation n'est plus valable. Demande-en un nouveau : il arrivera dans ta boîte mail.
+        Ce lien de réinitialisation n'est plus valable : il a expiré, ou il a déjà servi, ou un lien plus récent l'a
+        remplacé. Demande-en un nouveau, puis ouvre le dernier e-mail reçu dès son arrivée.
       </EmptyState>
     )
   } else {
