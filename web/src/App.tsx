@@ -31,7 +31,8 @@ const StitchPreview = import.meta.env.DEV ? lazy(() => import('./stitch/StitchPr
  *   /accueil                   accueil du jeu KUMAGN (point d'arrivée après connexion)
  *   /defi                      défi de prononciation (autorisations avant la première voix)
  *   /profil                    profil : autorisations, enregistrements, déconnexion
- *   /collection                collection des mots et état de mes contributions
+ *   /collection                parcours des catégories d'images
+ *   /collection/:categorie     images d'une catégorie ouverte
  *   /langue                    choix de la langue cible
  *   /valider                   validation communautaire (adultes)
  *   /compagnon                 évolution de Kémo
@@ -59,6 +60,7 @@ export default function App() {
         <Route path="/accueil" element={<Lazy><RequireSession><PlayerOnly><HomePage /></PlayerOnly></RequireSession></Lazy>} />
         <Route path="/defi" element={<Lazy><RequireSession><PlayerOnly><ChallengePage /></PlayerOnly></RequireSession></Lazy>} />
         <Route path="/collection" element={<Lazy><RequireSession><PlayerOnly><CollectionPage /></PlayerOnly></RequireSession></Lazy>} />
+        <Route path="/collection/:categorie" element={<Lazy><RequireSession><PlayerOnly><CollectionPage /></PlayerOnly></RequireSession></Lazy>} />
         <Route path="/profil" element={<Lazy><RequireSession><ProfilePage /></RequireSession></Lazy>} />
         <Route path="/langue" element={<Lazy><RequireSession><PlayerOnly><LanguagePage /></PlayerOnly></RequireSession></Lazy>} />
         <Route path="/compagnon" element={<Lazy><RequireSession><PlayerOnly><CompanionPage /></PlayerOnly></RequireSession></Lazy>} />

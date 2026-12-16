@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { PrimaryButton, SecondaryButton } from '../../stitch/Buttons'
+import { Icon } from '../../stitch/Icon'
 import { Badge } from '../../stitch/Indicators'
 import { Kemo } from '../../stitch/Kemo'
 import { StitchShell, TopBar } from '../../stitch/Layout'
@@ -10,17 +11,18 @@ import { ChooseLanguageCard } from '../home/HomeCards'
 import { DailyGoal, StreakBadge } from '../streak/StreakBadge'
 import { useStreak } from '../streak/useStreak'
 import { ChallengeRound } from './ChallengeRound'
+import { buildJourney, type JourneyStep } from '../journey/journey'
 import { hasConsent, useChallengeData, type ChallengeData } from './useChallengeData'
-import { VoiceConsentGate } from './VoiceConsentGate'
 
 /**
  * Défi de prononciation (/defi) : une image s'affiche avec son sens en français,
- * le joueur dit le mot dans sa langue. Session de 3 images tirées au hasard
- * parmi les défis actifs de la langue active. Avant toute voix : attestation de majorité
- * et autorisation de collecte (VoiceConsentGate).
+ * le joueur dit le mot dans sa langue. Session de 3 images de la catégorie en
+ * cours du parcours, ou de celle demandée (?categorie=…) si elle est ouverte.
+ * Les autorisations sont garanties en amont (RequireParticipation).
  */
 export default function ChallengePage() {
-  const { state, reload } = useChallengeData()
+  const [params] = useSearchParams()
+  const { state, reload } = useChallengeData(params.get('categorie'))
 
   if (state.status === 'loading' || state.status === 'error' || state.status === 'no_language') {
     return (
@@ -34,9 +36,6 @@ export default function ChallengePage() {
   }
 
   const { data } = state
-  if (!data.isAdult || !hasConsent(data.consents, 'collection')) {
-    return <VoiceConsentGate isAdult={data.isAdult} consents={data.consents} onDone={reload} />
-  }
   if (data.session.length === 0) {
     return (
       <StitchShell bottomNav={false} width="2xl">
@@ -56,7 +55,8 @@ function Session({ data, onReplay }: { data: ChallengeData; onReplay: () => void
   const [index, setIndex] = useState(0)
   const [xp, setXp] = useState(data.progress.xp)
   const [finished, setFinished] = useState(false)
-  const [answered, setAnswered] = useState(0)
+  const [sent, setSent] = useState<ReadonlySet<string>>(new Set())
+  const answered = sent.size
   const stop = () => navigate('/accueil')
   const audience = {
     community: hasConsent(data.consents, 'community_review'),
@@ -65,7 +65,14 @@ function Session({ data, onReplay }: { data: ChallengeData; onReplay: () => void
 
   const challenge = data.session[index]
   if (finished || !challenge) {
-    return <SessionSummary answered={answered} gained={xp - data.progress.xp} onReplay={onReplay} />
+    return (
+      <SessionSummary
+        answered={answered}
+        gained={xp - data.progress.xp}
+        progressNews={progressNews(data, sent)}
+        onReplay={onReplay}
+      />
+    )
   }
 
   return (
@@ -81,7 +88,7 @@ function Session({ data, onReplay }: { data: ChallengeData; onReplay: () => void
       audience={audience}
       onSent={(xpAfter) => {
         setXp(xpAfter)
-        setAnswered((n) => n + 1)
+        setSent((prev) => new Set(prev).add(challenge.id))
       }}
       onNext={() => (index + 1 >= data.session.length ? setFinished(true) : setIndex(index + 1))}
       onStop={stop}
@@ -89,9 +96,37 @@ function Session({ data, onReplay }: { data: ChallengeData; onReplay: () => void
   )
 }
 
-/** Fin de session : ce qui a été fait, l'XP gagnée, la série et l'objectif du jour. */
-function SessionSummary({ answered, gained, onReplay }: { answered: number; gained: number; onReplay: () => void }) {
+interface ProgressNews {
+  completed: JourneyStep[]
+  unlocked: JourneyStep[]
+}
+
+/** Catégories terminées et débloquées grâce aux images envoyées pendant la session. */
+function progressNews(data: ChallengeData, sent: ReadonlySet<string>): ProgressNews {
+  const { categories, challenges, recorded } = data.journey
+  const before = new Map(buildJourney(categories, challenges, recorded).map((s) => [s.category.key, s.status]))
+  const after = buildJourney(categories, challenges, new Set([...recorded, ...sent]))
+  return {
+    completed: after.filter((s) => s.status === 'done' && before.get(s.category.key) !== 'done'),
+    unlocked: after.filter((s) => s.status === 'open' && before.get(s.category.key) === 'locked'),
+  }
+}
+
+/** Fin de session : ce qui a été fait, l'XP gagnée, le parcours, la série et l'objectif du jour. */
+function SessionSummary({
+  answered,
+  gained,
+  progressNews: news,
+  onReplay,
+}: {
+  answered: number
+  gained: number
+  progressNews: ProgressNews
+  onReplay: () => void
+}) {
+  const navigate = useNavigate()
   const streak = useStreak(answered) // relu à la fin de la session
+  const next = news.unlocked[0]
   return (
     <StitchShell bottomNav={false} width="2xl">
       <div className="flex-1 flex flex-col items-center justify-center text-center gap-gutter-lg">
@@ -111,6 +146,20 @@ function SessionSummary({ answered, gained, onReplay }: { answered: number; gain
             </span>
           )}
         </div>
+        {(news.completed.length > 0 || next) && (
+          <div className="w-full max-w-md flex flex-col items-center gap-gutter-xs p-gutter-md rounded-xl bg-primary-soft text-on-primary-soft animate-pop [animation-delay:320ms]">
+            {news.completed.map((s) => (
+              <p key={s.category.key} className="font-title text-title-md">
+                Catégorie « {s.category.name} » terminée !
+              </p>
+            ))}
+            {next && (
+              <p className="font-body text-body-md flex items-center gap-gutter-xs">
+                <Icon name="star" size={16} className="shrink-0" /> Nouvelle catégorie débloquée : « {next.category.name} »
+              </p>
+            )}
+          </div>
+        )}
         {streak && (
           <div className="w-full max-w-md flex flex-col gap-gutter-md p-gutter-md rounded-xl bg-surface-container border border-outline animate-rise [animation-delay:240ms]">
             <div className="flex items-center justify-between gap-gutter-sm">
@@ -122,9 +171,18 @@ function SessionSummary({ answered, gained, onReplay }: { answered: number; gain
         )}
       </div>
       <div className="w-full flex flex-col gap-gutter-sm lg:max-w-md lg:mx-auto">
-        <PrimaryButton onClick={onReplay} icon="refresh" fullWidth>
-          Rejouer
-        </PrimaryButton>
+        {next ? (
+          <PrimaryButton onClick={() => navigate(`/defi?categorie=${next.category.key}`)} icon="arrow_forward" fullWidth>
+            Jouer : {next.category.name}
+          </PrimaryButton>
+        ) : (
+          <PrimaryButton onClick={onReplay} icon="refresh" fullWidth>
+            Continuer
+          </PrimaryButton>
+        )}
+        <SecondaryButton variant="soft" to="/collection" fullWidth>
+          Voir mon parcours
+        </SecondaryButton>
         <SecondaryButton variant="ghost" to="/accueil" fullWidth>
           Retour à l'accueil
         </SecondaryButton>

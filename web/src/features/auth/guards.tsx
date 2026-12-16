@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router'
 import { useSession } from '../../auth/session'
 import { useMyRoleState } from '../../auth/useMyRole'
+import { RequireParticipation } from '../consent/RequireParticipation'
 import { getMyProfile } from '../../services/auth'
 import { PrimaryButton } from '../../stitch/Buttons'
 import { StitchShell } from '../../stitch/Layout'
@@ -46,7 +47,8 @@ export function RequireSession({ children }: { children: ReactNode }) {
 
 /**
  * Écrans du jeu (accueil, défis, collection, Kémo, validation communautaire),
- * à placer sous RequireSession. Un linguiste (rôle validator) n'y joue pas :
+ * à placer sous RequireSession. Ils exigent la participation acceptée
+ * (RequireParticipation). Un linguiste (rôle validator) n'y joue pas :
  * il est renvoyé vers l'Espace linguiste. Affichage seulement ; en cas d'erreur
  * de lecture du rôle, l'écran s'affiche (le serveur applique ses propres règles,
  * dont l'interdiction de juger sa propre voix ou une voix déjà évaluée).
@@ -55,7 +57,7 @@ export function PlayerOnly({ children }: { children: ReactNode }) {
   const role = useMyRoleState()
   if (role.status === 'loading') return <SessionLoading />
   if (role.status === 'ready' && role.role === 'validator') return <Navigate to="/linguiste" replace />
-  return children
+  return <RequireParticipation>{children}</RequireParticipation>
 }
 
 /**

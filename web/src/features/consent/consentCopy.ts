@@ -6,10 +6,10 @@ import type { ConsentScope } from '../../services/consents'
  * remplacer : le texte complet, seul engageant, reste consultable à côté.
  *
  * Choix produit (validé) : KUMAGN ne demande que ce qui sert au jeu.
- *   - collecte : obligatoire pour jouer avec sa voix ;
- *   - vérification (écoute communautaire + validation linguistique) :
- *     facultative ; proposée en UN choix au premier enregistrement, mais
- *     enregistrée finalité par finalité et réglable séparément dans le Profil ;
+ *   - collecte, écoute communautaire et validation linguistique : nécessaires
+ *     pour jouer (la vérification est la raison d'être de KUMAGN), acceptées en
+ *     une action explicite après l'inscription (RequireParticipation), mais
+ *     enregistrées finalité par finalité et retirables séparément dans le Profil ;
  *   - évaluation IA, entraînement, publication : jamais demandées. Elles ne
  *     sont affichées dans le Profil que si elles ont été accordées un jour,
  *     pour pouvoir les retirer.

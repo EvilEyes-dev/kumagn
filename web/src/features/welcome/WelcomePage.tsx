@@ -1,5 +1,6 @@
 import { BrandLogo } from '../../stitch/BrandLogo'
 import { PrimaryButton, SecondaryButton } from '../../stitch/Buttons'
+import { Icon } from '../../stitch/Icon'
 import { Kemo } from '../../stitch/Kemo'
 
 /**
@@ -31,8 +32,16 @@ export default function WelcomePage() {
               Chaque voix fait grandir une langue.
             </h1>
             <p className="font-body text-body-lg text-on-surface-variant text-pretty max-w-lg">
-              Une image apparaît, tu la nommes dans ta langue, en soussou ou en pular. Ta voix fait grandir Kémo, ton
-              compagnon calao, et aide la communauté à faire vivre ta langue.
+              Une image s'affiche, tu dis ce que tu vois en soussou ou en pular. Tu te réécoutes et tu n'envoies que
+              quand tu es prêt. Chaque réponse fait grandir Kémo, ton compagnon calao, et aide toute la communauté à
+              faire vivre ta langue.
+            </p>
+            <p className="flex items-start gap-gutter-sm max-w-lg p-gutter-sm rounded-xl bg-surface-container border border-outline text-left font-body text-body-md text-on-surface text-pretty">
+              <Icon name="shield" size={20} className="text-primary shrink-0 mt-0.5" />
+              <span>
+                Ta voix reste privée, sans ton nom. Elle est seulement écoutée par d'autres joueurs et par des linguistes
+                pour vérifier ta réponse, et tu peux la retirer quand tu veux.
+              </span>
             </p>
             <div className="hidden lg:flex items-center gap-gutter-md pt-gutter-sm">
               <PrimaryButton to="/inscription" icon="arrow_forward" iconPosition="end" className="px-8">

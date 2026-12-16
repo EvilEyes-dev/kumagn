@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getMyProfile, type MyProfile } from '../../services/auth'
 import { getMyConsentStates, setConsent, type ConsentScope, type ConsentState } from '../../services/consents'
+import { invalidateParticipation } from '../consent/participation'
+import { shareForReview } from '../consent/shareForReview'
 import { listMyContributions, withdrawContribution, type MyContribution } from '../../services/contributions'
 import {
   listCompanionStages,
@@ -78,6 +80,7 @@ export function useProfileData() {
     setActionError(null)
     try {
       await action()
+      invalidateParticipation() // une autorisation a pu changer : relue au prochain écran de jeu
       const data = await load()
       setState({ status: 'ready', data })
     } catch (error) {
@@ -97,10 +100,12 @@ export function useProfileData() {
     [state, run],
   )
 
+  const share = useCallback(() => void run('share', shareForReview), [run])
+
   const withdraw = useCallback(
     (contributionId: string) => void run(`withdraw:${contributionId}`, () => withdrawContribution(contributionId)),
     [run],
   )
 
-  return { state, reload, pending, actionError, changeConsent, withdraw }
+  return { state, reload, pending, actionError, changeConsent, share, withdraw }
 }

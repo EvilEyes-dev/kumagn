@@ -10,9 +10,9 @@ import { Icon } from '../../stitch/Icon'
 import { StatusChip } from '../../stitch/Indicators'
 import { StitchShell } from '../../stitch/Layout'
 import { ErrorNotice, Loading } from '../../stitch/States'
-import { COLLECTION_COPY, REVIEW_COPIES, UNUSED_COPIES } from '../consent/consentCopy'
+import { COLLECTION_COPY, SHARE_FOR_REVIEW, REVIEW_COPIES, UNUSED_COPIES } from '../consent/consentCopy'
 import { ConsentRow } from '../consent/ConsentRow'
-import { contributionStatus } from '../contributions/statusLabel'
+import { contributionStatus, isUnshared } from '../contributions/statusLabel'
 import { useProfileData, type ProfileData } from './useProfileData'
 
 const CARD = 'bg-surface-container text-on-surface-container rounded-xl border border-outline'
@@ -25,7 +25,7 @@ const CARD = 'bg-surface-container text-on-surface-container rounded-xl border b
  * enregistrements ; déconnexion.
  */
 export default function ProfilePage() {
-  const { state, reload, pending, actionError, changeConsent, withdraw } = useProfileData()
+  const { state, reload, pending, actionError, changeConsent, share, withdraw } = useProfileData()
   return (
     <StitchShell>
       <div className="w-full lg:max-w-4xl lg:mx-auto flex flex-col gap-gutter-lg">
@@ -71,8 +71,10 @@ export default function ProfilePage() {
                   <RecordingsSection
                     contributions={state.data.contributions}
                     languageNames={state.data.languageNames}
+                    linguisticReviewGranted={isGranted('linguistic_review')}
                     pending={pending}
                     onWithdraw={withdraw}
+                    onShare={share}
                   />
                 )}
               </div>
@@ -81,7 +83,9 @@ export default function ProfilePage() {
                 <section aria-labelledby="autorisations" className="flex flex-col gap-gutter-sm">
                   <h2 id="autorisations" className="font-title text-title-md text-on-surface">Autorisations</h2>
                   <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                    Chaque autorisation est indépendante et s'applique dès que tu la modifies.
+                    Chaque autorisation est indépendante et s'applique dès que tu la modifies. Les trois premières
+                    sont nécessaires pour jouer : si tu en retires une, le jeu s'arrête jusqu'à ce que tu les
+                    acceptes à nouveau.
                   </p>
                   <p className="flex items-start gap-gutter-xs font-body text-label-sm text-on-surface-variant">
                     <Icon name={state.data.profile.isAdultAttested ? 'check_circle' : 'info'} size={16} className="text-primary shrink-0 mt-px" />
@@ -206,20 +210,38 @@ function LanguageSection({ data }: { data: ProfileData }) {
 function RecordingsSection({
   contributions,
   languageNames,
+  linguisticReviewGranted,
   pending,
   onWithdraw,
+  onShare,
 }: {
   contributions: MyContribution[]
   languageNames: Record<string, string>
+  linguisticReviewGranted: boolean
   pending: string | null
   onWithdraw: (id: string) => void
+  onShare: () => void
 }) {
   const [confirming, setConfirming] = useState<string | null>(null)
   const active = contributions.filter((c) => c.status !== 'withdrawn')
   const withdrawnCount = contributions.length - active.length
+  const unshared = active.filter((c) => isUnshared(c, linguisticReviewGranted)).length
   return (
     <section aria-labelledby="enregistrements" className="flex flex-col gap-gutter-sm">
       <h2 id="enregistrements" className="font-title text-title-md text-on-surface">Mes enregistrements</h2>
+      {unshared > 0 && (
+        <div className={`${CARD} p-gutter-md flex flex-col items-start gap-gutter-sm`}>
+          <p className="font-body text-body-md text-on-surface text-pretty">
+            {unshared > 1
+              ? `${unshared} réponses ne sont pas partagées : personne ne peut les écouter, elles ne seront donc jamais validées.`
+              : 'Une réponse n’est pas partagée : personne ne peut l’écouter, elle ne sera donc jamais validée.'}
+          </p>
+          <p className="font-body text-label-sm text-on-surface-variant text-pretty">{SHARE_FOR_REVIEW.summary}</p>
+          <SecondaryButton variant="soft" icon="groups" onClick={onShare} busy={pending === 'share'}>
+            Partager ma voix pour vérification
+          </SecondaryButton>
+        </div>
+      )}
       {active.length === 0 ? (
         <div className={`${CARD} p-gutter-md flex flex-col items-start gap-gutter-sm`}>
           <p className="font-body text-body-md text-on-surface-variant">Tu n'as encore envoyé aucun enregistrement.</p>
@@ -230,7 +252,7 @@ function RecordingsSection({
       ) : (
         <ul className="flex flex-col gap-gutter-sm">
           {active.map((c) => {
-            const status = contributionStatus(c)
+            const status = contributionStatus(c, linguisticReviewGranted)
             const busy = pending === `withdraw:${c.id}`
             return (
               <li key={c.id} className={`${CARD} p-gutter-md flex flex-col gap-gutter-sm`}>

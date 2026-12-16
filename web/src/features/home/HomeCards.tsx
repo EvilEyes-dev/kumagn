@@ -62,7 +62,9 @@ export function ChallengeCard({ active, streak }: { active: ActiveLanguage; stre
     <article className={`${CARD} p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md lg:gap-gutter-lg`}>
       <header className="flex items-start justify-between gap-gutter-sm lg:gap-gutter-md">
         <div className="flex flex-col gap-gutter-xs">
-          <span className="font-body text-label-sm text-primary">Ton prochain défi</span>
+          <span className="font-body text-label-sm text-primary">
+            {active.step ? `Catégorie « ${active.step.name} » · ${active.step.recorded} / ${active.step.total}` : 'Parcours terminé · rejoue tes images'}
+          </span>
           <h2 className="font-headline text-headline-md lg:text-headline-lg text-on-surface">Dis ce que tu vois en {language}</h2>
           <p className="font-body text-body-md lg:text-body-lg text-on-surface-variant">{hint}</p>
         </div>

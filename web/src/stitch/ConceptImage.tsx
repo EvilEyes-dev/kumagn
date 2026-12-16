@@ -30,11 +30,16 @@ export function ConceptImage({
 }) {
   const url = imagePath ? BY_PATH[imagePath] : undefined
   return (
-    <div className={`${SIZES[size]} rounded-xl bg-surface flex items-center justify-center overflow-hidden shrink-0`}>
+    <div className={`${SIZES[size]} rounded-xl bg-surface-container border border-outline flex items-center justify-center overflow-hidden shrink-0`}>
       {url ? (
-        // Les illustrations ont un fond blanc et de larges marges : agrandies,
-        // et fondues dans le cadre (le blanc prend la couleur du fond).
-        <img src={url} alt={`Image : ${gloss}`} className="w-full h-full object-contain scale-125 mix-blend-multiply" />
+        // Défi (md, lg) : photo entière, c'est elle qu'il faut nommer. Vignettes (thumb, sm) :
+        // le cadre est rempli, quitte à rogner légèrement les bords.
+        <img
+          src={url}
+          alt={`Image : ${gloss}`}
+          className={`w-full h-full ${size === 'thumb' || size === 'sm' ? 'object-cover' : 'object-contain'}`}
+          loading="lazy"
+        />
       ) : (
         <span className="font-body text-label-sm text-on-surface-variant px-gutter-sm text-center">{gloss}</span>
       )}

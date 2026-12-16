@@ -19,12 +19,27 @@ export interface Challenge {
   conceptKey: string
   gloss: string // sens en français
   imagePath: string | null
+  /** Catégorie du parcours ; null pour les anciens défis à mot écrit. */
+  categoryKey: string | null
 }
 
 interface ConceptRow {
   key: string
   gloss_fr: string
   image_path: string | null
+  category_key: string | null
+}
+
+/** Catégorie d'images, dans l'ordre du parcours. */
+export interface Category {
+  key: string
+  name: string
+  position: number
+}
+
+export async function listCategories(): Promise<Category[]> {
+  const rows = unwrap(await supabase.from('categories').select('key, name_fr, position').order('position'))
+  return rows.map((r) => ({ key: r.key, name: r.name_fr, position: r.position }))
 }
 
 export async function listChallenges(languageCode: string): Promise<Challenge[]> {
@@ -32,7 +47,7 @@ export async function listChallenges(languageCode: string): Promise<Challenge[]>
     await supabase
       .from('challenges')
       .select(
-        'id, language_code, position, instruction_key, concept_id, concepts!challenges_concept_id_fkey(key, gloss_fr, image_path), linguistic_items(text, concept_id, concepts(key, gloss_fr, image_path))',
+        'id, language_code, position, instruction_key, concept_id, concepts!challenges_concept_id_fkey(key, gloss_fr, image_path, category_key), linguistic_items(text, concept_id, concepts(key, gloss_fr, image_path, category_key))',
       )
       .eq('language_code', languageCode)
       .order('position'),
@@ -54,6 +69,7 @@ export async function listChallenges(languageCode: string): Promise<Challenge[]>
       conceptKey: concept.key,
       gloss: concept.gloss_fr,
       imagePath: concept.image_path,
+      categoryKey: concept.category_key,
     }
   })
 }

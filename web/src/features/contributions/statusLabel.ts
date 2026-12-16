@@ -2,10 +2,20 @@ import type { MyContribution } from '../../services/contributions'
 import type { ChipTone } from '../../stitch/Indicators'
 
 /**
+ * Une réponse en attente de décision n'est audible par un linguiste que si son
+ * auteur a accordé la validation linguistique : sans elle, elle reste privée et
+ * ne sera jamais décidée (le serveur l'exclut de la file des linguistes).
+ */
+export function isUnshared(c: MyContribution, linguisticReviewGranted: boolean): boolean {
+  return c.status === 'awaiting_decision' && !linguisticReviewGranted
+}
+
+/**
  * Libellé, pour l'auteur, de l'état d'une contribution. Le verdict de la
  * communauté reste provisoire : seul un linguiste rend une décision officielle.
  */
-export function contributionStatus(c: MyContribution): { label: string; tone: ChipTone } {
+export function contributionStatus(c: MyContribution, linguisticReviewGranted: boolean): { label: string; tone: ChipTone } {
+  if (isUnshared(c, linguisticReviewGranted)) return { label: 'Non partagée · personne ne peut l’écouter', tone: 'neutral' }
   switch (c.status) {
     case 'awaiting_review':
       return { label: 'En attente d’avis de la communauté', tone: 'warning' }
