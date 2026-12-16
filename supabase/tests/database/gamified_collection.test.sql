@@ -9,6 +9,18 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select plan(166);
 
+-- Isolation : les enregistrements déjà présents dans la base (comptes créés à la main
+-- pour tester l'interface) ne doivent pas être proposés aux comptes de ce test. Ils
+-- sont mis hors circuit le temps du test ; le rollback final les rétablit.
+update public.contributions set status = 'withdrawn', withdrawn_at = now()
+where user_id::text not like '11111111-%' and status <> 'withdrawn';
+-- Même raison : la file de suppression audio et le bucket ne doivent contenir que ce
+-- que ce test y dépose (sinon d'anciens dépôts seraient comptés comme orphelins).
+delete from private.audio_deletions;
+set local storage.allow_delete_query = 'true';
+delete from storage.objects where bucket_id = 'recordings';
+set local storage.allow_delete_query = 'false';
+
 -- ---------------------------------------------------------------------------
 -- Fixtures (postgres)
 -- ---------------------------------------------------------------------------
@@ -65,10 +77,10 @@ grant select on p to authenticated, service_role;
 select is((select count(*)::int from public.linguistic_items where language_code = 'sus' and status = 'validated'), 16,
   '16 éléments soussou validés');
 select results_eq(
-  $$ select count(*) filter (where item_id is null)::int, count(*) filter (where item_id is not null)::int
+  $$ select count(*) filter (where item_id is null) > 0, count(*) filter (where item_id is not null)::int
      from public.challenges where language_code = 'sus' and is_active $$,
-  $$ values (6, 0) $$,
-  '6 défis soussou par image actifs ; mots écrits désactivés (migration 20261215220000)');
+  $$ values (true, 0) $$,
+  'défis soussou par image actifs ; mots écrits désactivés (nombre exact vérifié dans image_challenges)');
 select results_eq(
   $$ select c.gloss_fr, i.text from public.concepts c join public.linguistic_items i on i.concept_id = c.id
      where c.key in ('nothing', 'zero') order by c.key $$,

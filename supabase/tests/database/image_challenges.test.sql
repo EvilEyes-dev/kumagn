@@ -59,12 +59,12 @@ select results_eq(
   $$ select code, name_fr, status::text from public.languages where code in ('fuf', 'emk') order by code $$,
   $$ values ('emk'::text, 'Malinké'::text, 'in_preparation'::text), ('fuf', 'Pular', 'available') $$,
   'pular disponible, malinké en préparation');
-select is((select count(*)::int from public.concepts where image_path is not null), 6, '6 concepts illustrés');
+select is((select count(*)::int from public.concepts where image_path is not null), 29, '29 concepts illustrés');
 select results_eq(
   $$ select language_code, count(*)::int from public.challenges
      where is_active and item_id is null and instruction_key = 'name_image' group by 1 order by 1 $$,
-  $$ values ('fuf'::text, 6), ('sus', 6) $$,
-  '6 défis par image actifs en pular et en soussou');
+  $$ values ('fuf'::text, 29), ('sus', 29) $$,
+  '29 défis par image actifs en pular et en soussou');
 select is((select count(*)::int from public.challenges where is_active and item_id is not null), 0,
   'défis à mot écrit désactivés');
 select is((select count(*)::int from public.linguistic_items where language_code = 'sus' and status = 'validated'), 16,

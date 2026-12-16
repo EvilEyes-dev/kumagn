@@ -65,6 +65,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"categories": {
+                  Row: {
+                    "key": string,"name_fr": string,"position": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "key": string,"name_fr": string,"position": number
+                  }
+                  Update: {
+                    "key"?: string,"name_fr"?: string,"position"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"challenges": {
                   Row: {
                     "concept_id": string | null,"id": string,"instruction_key": string,"is_active": boolean,"item_id": string | null,"language_code": string,"position": number
@@ -113,17 +127,23 @@ isOneToOne: false
                   ]
                 },"concepts": {
                   Row: {
-                    "gloss_fr": string,"id": string,"image_path": string | null,"key": string,"kind": Database["public"]['Enums']["item_kind"]
+                    "category_key": string | null,"gloss_fr": string,"id": string,"image_path": string | null,"key": string,"kind": Database["public"]['Enums']["item_kind"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "gloss_fr": string,"id"?: string,"image_path"?: string | null,"key": string,"kind": Database["public"]['Enums']["item_kind"]
+                    "category_key"?: string | null,"gloss_fr": string,"id"?: string,"image_path"?: string | null,"key": string,"kind": Database["public"]['Enums']["item_kind"]
                   }
                   Update: {
-                    "gloss_fr"?: string,"id"?: string,"image_path"?: string | null,"key"?: string,"kind"?: Database["public"]['Enums']["item_kind"]
+                    "category_key"?: string | null,"gloss_fr"?: string,"id"?: string,"image_path"?: string | null,"key"?: string,"kind"?: Database["public"]['Enums']["item_kind"]
                   }
                   Relationships: [
-                    
+                    {
+      foreignKeyName: "concepts_category_key_fkey"
+      columns: ["category_key"]
+isOneToOne: false
+      referencedRelation: "categories"
+      referencedColumns: ["key"]
+    }
                   ]
                 },"consent_events": {
                   Row: {
