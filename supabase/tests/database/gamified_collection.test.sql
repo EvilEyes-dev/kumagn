@@ -168,8 +168,8 @@ select ok(pg_get_function_result('public.my_contribution_decisions()'::regproced
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"11111111-0000-0000-0000-000000000001","role":"authenticated"}', true);
 
-select throws_ok($$ select public.start_or_resume_language('emk') $$, '22023', null,
-  'langue en préparation (malinké) : impossible de commencer');
+select throws_ok($$ select public.start_or_resume_language('kqs') $$, '22023', null,
+  'langue en préparation (kissi) : impossible de commencer');
 select throws_ok($$ select public.start_or_resume_language('zzz') $$, '22023', null,
   'langue inconnue : impossible de commencer');
 select lives_ok($$ select public.start_or_resume_language('sus') $$, 'alice commence le soussou');

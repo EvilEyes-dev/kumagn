@@ -5,7 +5,7 @@
 -- B : évaluateur en pular ; S : évaluateur en soussou ; V : linguiste (validator)
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(21);
+select plan(22);
 
 -- ---------------------------------------------------------------------------
 -- Fixtures (postgres)
@@ -56,15 +56,16 @@ grant execute on function pg_temp.as_user(uuid), pg_temp.contribute(uuid) to aut
 -- Contenu et schéma
 -- ---------------------------------------------------------------------------
 select results_eq(
-  $$ select code, name_fr, status::text from public.languages where code in ('fuf', 'emk') order by code $$,
-  $$ values ('emk'::text, 'Malinké'::text, 'in_preparation'::text), ('fuf', 'Pular', 'available') $$,
-  'pular disponible, malinké en préparation');
-select is((select count(*)::int from public.concepts where image_path is not null), 29, '29 concepts illustrés');
+  $$ select code, name_fr, status::text from public.languages order by sort_order $$,
+  $$ values ('sus'::text, 'Soussou'::text, 'available'::text), ('fuf', 'Pular', 'available'), ('emk', 'Malinké', 'available'),
+            ('kqs', 'Kissi', 'in_preparation'), ('gkp', 'Guerzé', 'in_preparation') $$,
+  'soussou, pular et malinké disponibles ; kissi et guerzé en préparation');
+select is((select count(*)::int from public.concepts where image_path is not null), 42, '42 concepts illustrés');
 select results_eq(
   $$ select language_code, count(*)::int from public.challenges
      where is_active and item_id is null and instruction_key = 'name_image' group by 1 order by 1 $$,
-  $$ values ('fuf'::text, 29), ('sus', 29) $$,
-  '29 défis par image actifs en pular et en soussou');
+  $$ values ('emk'::text, 42), ('fuf', 42), ('sus', 42) $$,
+  '42 défis par image actifs en malinké, pular et soussou');
 select is((select count(*)::int from public.challenges where is_active and item_id is not null), 0,
   'défis à mot écrit désactivés');
 select is((select count(*)::int from public.linguistic_items where language_code = 'sus' and status = 'validated'), 16,
@@ -88,8 +89,9 @@ select public.record_consent((select c_collection from ids), true);
 select public.record_consent((select c_community from ids), true);
 select public.record_consent((select c_linguistic from ids), true);
 select lives_ok($$ select public.start_or_resume_language('fuf') $$, 'le pular se démarre (défis par image)');
-select throws_ok($$ select public.start_or_resume_language('emk') $$, '22023', null,
-  'le malinké, en préparation, ne se démarre pas');
+select throws_ok($$ select public.start_or_resume_language('kqs') $$, '22023', null,
+  'le kissi, en préparation, ne se démarre pas');
+select lives_ok($$ select public.start_or_resume_language('emk') $$, 'le malinké se démarre (défis par image)');
 
 select pg_temp.as_user('33333333-0000-0000-0000-000000000002');  -- B
 select public.attest_adult();

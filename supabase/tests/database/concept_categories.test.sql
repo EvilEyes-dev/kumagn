@@ -9,8 +9,11 @@ select results_eq(
   'sept catégories, dans l''ordre du parcours');
 select is((select count(*)::int from public.concepts where image_path is not null and category_key is null), 0,
   'chaque image appartient à une catégorie');
-select is((select count(*)::int from public.concepts where category_key = 'trees'), 1,
-  'Arbres : une image pour l''instant (d''autres viendront)');
+select results_eq(
+  $$ select count(*)::int from public.categories c join public.concepts k on k.category_key = c.key
+     group by c.key order by c.key $$,
+  $$ values (6), (6), (6), (6), (6), (6), (6) $$,
+  'chaque catégorie compte 6 images (migration 20261216210000)');
 
 insert into auth.users (id, email) values ('44444444-0000-0000-0000-000000000001', 'cat@test.local');
 set local role authenticated;
