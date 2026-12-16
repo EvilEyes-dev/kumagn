@@ -11,7 +11,8 @@ import { useLanguageChoice } from './useLanguageChoice'
  *   mobile  : sections empilées, bouton pleine largeur en bas ;
  *   desktop : 2 colonnes (interface 5/12, langue cible 7/12), bouton à droite.
  * Interface : français uniquement (règle validée : pas de choix « English »).
- * Langues cibles : celles de la base ; Malinké n'y figure pas, il n'est pas affiché.
+ * Langues cibles : celles de la base (soussou, pular, malinké ; kissi et guerzé
+ * en préparation, affichés mais pas sélectionnables).
  */
 export default function LanguagePage() {
   const navigate = useNavigate()

@@ -71,7 +71,7 @@ export default function WelcomePage() {
           </div>
           <div className="hidden lg:flex items-center justify-between border-t border-outline pt-gutter-md text-on-surface-variant font-body text-label-sm">
             <span>Préservation collaborative des langues de Guinée</span>
-            <span>Soussou · Pular · Malinké (en préparation)</span>
+            <span>Soussou · Pular · Malinké · Kissi et Guerzé (en préparation)</span>
           </div>
         </footer>
       </div>

@@ -11,7 +11,7 @@ import { currentStep, type JourneyStep } from '../journey/journey'
 import { DailyQuests } from '../streak/DailyQuests'
 import type { Daily } from '../streak/useStreak'
 import { GUARDIAN_NAME, GUARDIAN_XP } from '../review/guardian'
-import { kemoMessages, nextLocked } from './homeMessage'
+import { kemoMessages, nextStep } from './homeMessage'
 import type { ActiveLanguage } from './useHomeData'
 
 const CARD = 'w-full bg-surface-container text-on-surface-container rounded-xl border border-outline shadow-sm'
@@ -98,7 +98,9 @@ export function JourneyCard({ active }: { active: ActiveLanguage }) {
   }
 
   const left = step.challenges.length - step.recorded
-  const next = nextLocked(journey, step)
+  const toUnlock = step.required - step.recorded
+  const next = nextStep(journey, step)
+  const plural = (n: number) => `${n} image${n > 1 ? 's' : ''}`
   const rank = playable.indexOf(step) + 1
   return (
     <article className={`${CARD} p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md`}>
@@ -109,9 +111,11 @@ export function JourneyCard({ active }: { active: ActiveLanguage }) {
           </span>
           <h2 className="font-headline text-headline-md lg:text-headline-lg text-on-surface">{step.category.name}</h2>
           <p className="font-body text-body-md text-on-surface-variant text-pretty">
-            {next
-              ? `Plus que ${left} image${left > 1 ? 's' : ''} à nommer en ${language} pour débloquer « ${next.category.name} ».`
-              : `Plus que ${left} image${left > 1 ? 's' : ''} à nommer en ${language} pour terminer le parcours.`}
+            {next && toUnlock > 0
+              ? `Plus que ${plural(toUnlock)} à nommer en ${language} pour débloquer « ${next.category.name} ».`
+              : next
+                ? `« ${next.category.name} » est débloquée ! Il te reste ${plural(left)} pour compléter cette catégorie.`
+                : `Plus que ${plural(left)} à nommer en ${language} pour terminer le parcours.`}
           </p>
         </div>
         <span className="inline-flex items-center justify-center w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-accent-soft shrink-0">
@@ -138,7 +142,7 @@ export function JourneyCard({ active }: { active: ActiveLanguage }) {
       <PrimaryButton to={`/defi?categorie=${step.category.key}`} icon="play" fullWidth>
         {step.recorded === 0 ? `Commencer « ${step.category.name} »` : `Continuer « ${step.category.name} »`}
       </PrimaryButton>
-      {next && (
+      {next && next.status === 'locked' && (
         <Link
           to="/collection"
           className="flex items-center gap-gutter-sm p-gutter-sm rounded-lg bg-surface-container-low text-on-surface-variant font-body text-label-sm hover:text-on-surface"

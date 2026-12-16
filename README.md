@@ -31,7 +31,8 @@ autorisations explicites et séparées (voir [Données vocales et consentements]
    (« J'accepte et je commence », rien n'est pré-coché), que sa voix soit enregistrée puis écoutée par d'autres
    joueurs adultes et par des linguistes. La vérification est la raison d'être de KUMAGN : sans cet accord, on ne
    joue pas (seule la déconnexion reste possible).
-3. **Choix de la langue** : soussou et pular sont jouables ; le malinké est affiché « en préparation ».
+3. **Choix de la langue** : soussou, pular et malinké sont jouables ; le kissi et le guerzé sont affichés « en
+   préparation ».
 4. **Défi par image** (`/defi`) : une image et son sens en français (« L'eau », « Le soleil »…) ; le joueur
    s'enregistre, se réécoute, recommence s'il le souhaite, puis envoie. Un pré-contrôle technique écarte les
    prises vides ou trop courtes. La session porte sur la catégorie en cours du parcours (ou celle choisie dans la
@@ -46,7 +47,8 @@ autorisations explicites et séparées (voir [Données vocales et consentements]
    aucune voix à écouter.
 7. **Collection : un parcours par catégories** (`/collection`) : Salutations et maison, Fruits, Légumes,
    Tubercules et céréales, Vêtements, Nature et animaux, Arbres. Seule la première est ouverte au départ ; une
-   catégorie s'ouvre quand **toutes les images de la précédente ont été envoyées** (sans attendre leur validation).
+   catégorie s'ouvre quand **5 images sur 6 de la précédente ont été envoyées** (sans attendre leur validation),
+   pour qu'un mot inconnu ne bloque jamais le joueur ; chaque catégorie compte 6 images.
    Une catégorie verrouillée ne s'ouvre pas ; une catégorie sans image (« Bientôt ») ne bloque pas la suite. Une
    catégorie ouverte (`/collection/<catégorie>`) montre ses images, l'état de chaque réponse (en attente d'avis,
    validée par un linguiste, non retenue, non partagée…) et un bouton « Jouer cette catégorie ». **Kémo** (`/compagnon`) : ses stades d'évolution.
@@ -67,12 +69,12 @@ cartes, remplissage des barres, Kémo) désactivées si le système demande moin
 ## État actuel
 
 **Contenu** :
-- **29 images** (concepts illustrés) : aliments (mangue, manioc, gombo, arachides, tomates…), vêtements, animaux,
-  nature et vie quotidienne (l'eau, le soleil, la route, le champ…), salutations (bonjour, merci) ;
+- **42 images** (concepts illustrés), **6 par catégorie** : salutations et maison, fruits, légumes, tubercules et
+  céréales, vêtements, nature et animaux, arbres ;
 - les photos sont **générées par IA** (sauf « Merci », illustration d'origine) ; sources dans
   `frontend-stitch/assets/images/`, versions WebP de l'application dans `web/src/assets/concepts/` ;
-- **58 défis actifs** : ces 29 images en soussou et en pular ;
-- malinké : langue déclarée « en préparation », sans défi jouable ;
+- **126 défis actifs** : ces 42 images en soussou, en pular et en malinké ;
+- kissi (`kqs`) et guerzé (`gkp`) : langues déclarées « en préparation », sans défi jouable ;
 - les 16 anciens défis à mot écrit soussou (issus du lexique validé `ml/lexicon/slr106_susu_lexicon.csv`) sont
   **désactivés** ; ce lexique reste en base pour le quiz.
 
@@ -191,6 +193,7 @@ Le micro du navigateur exige `localhost` ou HTTPS : pour tester depuis un télé
 | `20261216150000_require_review_consent.sql` | Enregistrer exige aussi les deux accords de vérification (écoute communautaire et validation linguistique) |
 | `20261216170000_companion_stage_thresholds.sql` | Kémo grandit moins vite : Jeune compagnon à 100 XP, Compagnon évolué à 300 XP |
 | `20261216190000_player_pseudonym.sql` | Pseudonyme du joueur (format, unicité, reprise à l'inscription, `set_pseudonym`, `pseudonym_available`) |
+| `20261216210000_complete_categories_and_languages.sql` | 13 images (6 par catégorie), malinké jouable, kissi et guerzé en préparation |
 
 Appliquer sur la base locale les migrations ajoutées depuis le dernier démarrage, sans effacer les données :
 
@@ -218,7 +221,7 @@ d'en-tête** (fichier généré, limites connues du générateur).
 ## Tests et vérifications
 
 ```bash
-# Base de données (depuis la racine, Supabase local démarré) : 267 assertions pgTAP, exécutées puis annulées (rollback)
+# Base de données (depuis la racine, Supabase local démarré) : 268 assertions pgTAP, exécutées puis annulées (rollback)
 npx supabase@3.6.0 test db
 
 # Processus de suppression audio : tests unitaires contre un faux serveur local

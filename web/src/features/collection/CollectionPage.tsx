@@ -13,7 +13,7 @@ import { useCollection, type CollectionWord, type WordState } from './useCollect
 /**
  * Collection, organisée en parcours de catégories.
  *   /collection              les catégories dans l'ordre ; une catégorie s'ouvre
- *                            quand toutes les images de la précédente sont envoyées ;
+ *                            quand la précédente compte 5 images envoyées sur 6 ;
  *   /collection/:categorie   les images d'une catégorie ouverte (maquettes
  *                            collection_linguistique(_desktop).html) et « Jouer ».
  * Écart assumé : filtre « Enregistrés » au lieu de « Maîtrisés » (notion absente du serveur).
@@ -88,14 +88,14 @@ function JourneyView({ journey, words }: { journey: JourneyStep[]; words: Collec
         </div>
         <ProgressBar value={recorded} max={total} label="Images envoyées" />
         <p className="font-body text-body-md text-on-surface-variant text-pretty">
-          Nomme toutes les images d'une catégorie pour débloquer la suivante.
+          Nomme 5 images sur 6 d'une catégorie pour débloquer la suivante.
         </p>
       </header>
       {words.some((w) => w.state === 'unshared') && <UnsharedNotice />}
       <ol aria-label="Parcours des catégories" className="grid gap-gutter-md lg:grid-cols-2 lg:gap-gutter-lg">
         {journey.map((step, index) => (
           <li key={step.category.key} className="animate-rise" style={{ animationDelay: `${index * 60}ms` }}>
-            <StepCard step={step} rank={index + 1} />
+            <StepCard step={step} rank={index + 1} blocker={journey.find((s) => s.category.key === step.lockedBy?.key) ?? null} />
           </li>
         ))}
       </ol>
@@ -110,7 +110,7 @@ const STEP_CHIP: Record<JourneyStep['status'], { label: string; tone: ChipTone; 
   soon: { label: 'Bientôt', tone: 'neutral', icon: 'schedule' },
 }
 
-function StepCard({ step, rank }: { step: JourneyStep; rank: number }) {
+function StepCard({ step, rank, blocker }: { step: JourneyStep; rank: number; blocker: JourneyStep | null }) {
   const playable = isPlayable(step)
   const cover = step.challenges[0]
   const chip = STEP_CHIP[step.status]
@@ -139,7 +139,10 @@ function StepCard({ step, rank }: { step: JourneyStep; rank: number }) {
           <span className="font-body text-label-sm text-on-surface-variant">De nouvelles images arrivent bientôt.</span>
         ) : step.status === 'locked' ? (
           <span className="font-body text-label-sm text-on-surface-variant text-pretty">
-            Termine « {step.lockedBy?.name} » pour débloquer · {images(step.challenges.length)}
+            {blocker
+              ? `Nomme encore ${images(blocker.required - blocker.recorded)} de « ${blocker.category.name} » pour débloquer`
+              : 'Verrouillée'}{' '}
+            · {images(step.challenges.length)}
           </span>
         ) : (
           <>
@@ -190,7 +193,7 @@ function CategoryView({ step, states }: { step: JourneyStep | undefined; states:
           }
         >
           {step?.status === 'locked'
-            ? `Termine d'abord « ${step.lockedBy?.name} » : nomme toutes ses images pour débloquer celle-ci.`
+            ? `Avance d'abord dans « ${step.lockedBy?.name} » : nomme 5 images sur 6 pour débloquer celle-ci.`
             : step?.status === 'soon'
               ? 'De nouvelles images arrivent bientôt dans cette catégorie.'
               : "Cette catégorie n'existe pas."}
