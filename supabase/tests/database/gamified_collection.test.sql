@@ -108,10 +108,10 @@ select is((select count(*)::int from pg_class
                              'official_decisions', 'quiz_completions', 'xp_events')),
   13, 'RLS active sur les 13 nouvelles tables');
 select results_eq(
-  $$ select public.companion_stage(0), public.companion_stage(49), public.companion_stage(50),
-            public.companion_stage(149), public.companion_stage(150) $$,
+  $$ select public.companion_stage(0), public.companion_stage(99), public.companion_stage(100),
+            public.companion_stage(299), public.companion_stage(300) $$,
   $$ values (1::smallint, 1::smallint, 2::smallint, 2::smallint, 3::smallint) $$,
-  'stades du compagnon : 0 / 50 / 150 XP');
+  'stades du compagnon : 0 / 100 / 300 XP (migration 20261216170000)');
 
 -- Les défis à mot écrit (désactivés par 20261215220000) sont réactivés pour ce
 -- fichier : il couvre leurs parcours (quiz, contributions). Les défis par image
@@ -301,7 +301,7 @@ select results_eq(
   $$ values ('sus'::text, 10) $$, 'retour au soussou : progression retrouvée');
 select results_eq(
   $$ select language_code, xp, companion_stage, next_stage_xp from public.my_language_progress order by 1 $$,
-  $$ values ('sus'::text, 10, 1::smallint, 50), ('tst', 0, 1::smallint, 50) $$,
+  $$ values ('sus'::text, 10, 1::smallint, 100), ('tst', 0, 1::smallint, 100) $$,
   'un compagnon par langue, stade calculé sur l''XP de la langue');
 select is((select count(*)::int from public.request_review('sus')), 0,
   'alice ne reçoit jamais sa propre contribution à évaluer');
@@ -322,7 +322,7 @@ select is((select count(*)::int from (
            join public.linguistic_items i on i.id = c.item_id
            where c.language_code = 'sus' and c.position between 2 and 10) s), 9, 'mineur : 9 autres quiz réussis');
 select results_eq($$ select xp, companion_stage from public.my_language_progress where language_code = 'sus' $$,
-  $$ values (50, 2::smallint) $$, 'mineur : 50 XP sans audio, le compagnon évolue');
+  $$ values (50, 1::smallint) $$, 'mineur : 50 XP sans audio, progression comptée (stade suivant à 100 XP)');
 select public.record_consent((select c_collection from ids), true);
 select throws_ok($$ select * from public.begin_contribution((select ch1 from ids)) $$, '42501', null,
   'mineur : pas d''emplacement de dépôt, même avec consentement');
