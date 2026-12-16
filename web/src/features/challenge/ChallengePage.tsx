@@ -58,6 +58,7 @@ function Session({ data, onReplay }: { data: ChallengeData; onReplay: () => void
   const [xp, setXp] = useState(data.progress.xp)
   const [finished, setFinished] = useState(false)
   const [sent, setSent] = useState<ReadonlySet<string>>(new Set())
+  const [skipped, setSkipped] = useState(0)
   const answered = sent.size
   const stop = () => navigate('/accueil')
   const audience = {
@@ -70,6 +71,7 @@ function Session({ data, onReplay }: { data: ChallengeData; onReplay: () => void
     return (
       <SessionSummary
         answered={answered}
+        skipped={skipped}
         gained={xp - data.progress.xp}
         progressNews={progressNews(data, sent)}
         onReplay={onReplay}
@@ -93,6 +95,11 @@ function Session({ data, onReplay }: { data: ChallengeData; onReplay: () => void
         setSent((prev) => new Set(prev).add(challenge.id))
       }}
       onNext={() => (index + 1 >= data.session.length ? setFinished(true) : setIndex(index + 1))}
+      onSkip={() => {
+        setSkipped((n) => n + 1)
+        if (index + 1 >= data.session.length) setFinished(true)
+        else setIndex(index + 1)
+      }}
       onStop={stop}
     />
   )
@@ -117,11 +124,13 @@ function progressNews(data: ChallengeData, sent: ReadonlySet<string>): ProgressN
 /** Fin de session : ce qui a été fait, l'XP gagnée, le parcours, la série et l'objectif du jour. */
 function SessionSummary({
   answered,
+  skipped,
   gained,
   progressNews: news,
   onReplay,
 }: {
   answered: number
+  skipped: number
   gained: number
   progressNews: ProgressNews
   onReplay: () => void
@@ -140,6 +149,13 @@ function SessionSummary({
           <p className="font-body text-body-md lg:text-body-lg text-on-surface-variant">
             {answered > 1 ? `Tu as nommé ${answered} images.` : answered === 1 ? 'Tu as nommé une image.' : 'À bientôt pour la suite !'}
           </p>
+          {skipped > 0 && (
+            <p className="font-body text-body-md text-on-surface-variant text-pretty">
+              {skipped > 1
+                ? `${skipped} images passées : demande autour de toi, elles te seront reproposées plus tard.`
+                : 'Une image passée : demande autour de toi, elle te sera reproposée plus tard.'}
+            </p>
+          )}
           {gained > 0 && (
             <span className="animate-pop [animation-delay:250ms]">
               <Badge icon="star" label={`${gained} points d'expérience gagnés`}>

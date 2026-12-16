@@ -35,7 +35,8 @@ autorisations explicites et séparées (voir [Données vocales et consentements]
 4. **Défi par image** (`/defi`) : une image et son sens en français (« L'eau », « Le soleil »…) ; le joueur
    s'enregistre, se réécoute, recommence s'il le souhaite, puis envoie. Un pré-contrôle technique écarte les
    prises vides ou trop courtes. La session porte sur la catégorie en cours du parcours (ou celle choisie dans la
-   Collection), images jamais enregistrées d'abord.
+   Collection), images jamais enregistrées d'abord. Un joueur qui ne connaît pas le mot peut **passer** l'image
+   (avant ou après une prise) : rien n'est enregistré et elle lui sera reproposée.
 5. **Récompenses** : +10 XP par réponse envoyée, écran « Bien joué ! » ou « Kémo a grandi ! » au passage d'un
    stade, récapitulatif de fin de session (« Catégorie terminée ! Nouvelle catégorie débloquée »).
 6. **Gardien des voix** (`/valider`, onglet « Gardien » du menu) : écouter la réponse anonyme d'un autre joueur

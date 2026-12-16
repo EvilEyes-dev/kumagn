@@ -33,6 +33,7 @@ export function ChallengeRound({
   audience,
   onSent,
   onNext,
+  onSkip,
   onStop,
 }: {
   challenge: Challenge
@@ -47,6 +48,8 @@ export function ChallengeRound({
   audience: Audience
   onSent: (xpAfter: number) => void
   onNext: () => void
+  /** Le joueur ne connaît pas le mot : image suivante, sans enregistrement (elle reviendra plus tard). */
+  onSkip: () => void
   onStop: () => void
 }) {
   const { take, recorder, restart, send, sendError } = useTake(challenge.id, languageCode)
@@ -90,8 +93,8 @@ export function ChallengeRound({
           <SecondaryButton variant="outline" icon="refresh" onClick={restart} disabled={take.step === 'sending'} fullWidth>
             Recommencer
           </SecondaryButton>
-          <SecondaryButton variant="ghost" onClick={onStop} fullWidth>
-            S'arrêter
+          <SecondaryButton variant="ghost" onClick={onSkip} disabled={take.step === 'sending'} fullWidth>
+            Passer cette image
           </SecondaryButton>
         </Actions>
       </RoundShell>
@@ -203,6 +206,9 @@ export function ChallengeRound({
           L'enregistrement s'arrête seul après {Math.round(recorder.maxMs / 1000)} secondes.
         </p>
         {micError && <ErrorNotice error={new ServiceError('invalid', micError)} onRetry={restart} />}
+        <SecondaryButton variant="ghost" icon="arrow_forward" iconPosition="end" onClick={onSkip} disabled={recording || checking}>
+          Je ne connais pas ce mot · Passer
+        </SecondaryButton>
       </div>
     </StitchShell>
   )
