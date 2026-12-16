@@ -65,27 +65,22 @@ export default function HomePage() {
 }
 
 function HomeGrid({ active, daily }: { active: ActiveLanguage; daily: Daily | null }) {
-  // Mobile : Kémo, parcours, objectifs, communauté. Desktop : deux colonnes.
+  // Grille 2 × 2 sur ordinateur, cartes alignées par rangée (même hauteur) :
+  // Kémo | Ton parcours, puis Objectifs du jour | Gardien des voix.
+  // Sur téléphone, le même ordre en une colonne.
   return (
-    <div className="grid gap-gutter-lg lg:grid-cols-2 lg:items-start">
-      <div className="flex flex-col gap-gutter-lg">
-        <div className="animate-rise">
-          <KemoHero active={active} daily={daily} />
-        </div>
-        <div className="hidden lg:block animate-rise [animation-delay:180ms]">
-          <QuestsCard daily={daily} />
-        </div>
+    <div className="grid gap-gutter-lg lg:grid-cols-2">
+      <div className="animate-rise">
+        <KemoHero active={active} daily={daily} />
       </div>
-      <div className="flex flex-col gap-gutter-lg">
-        <div className="animate-rise [animation-delay:90ms]">
-          <JourneyCard active={active} />
-        </div>
-        <div className="lg:hidden animate-rise [animation-delay:180ms]">
-          <QuestsCard daily={daily} />
-        </div>
-        <div className="animate-rise [animation-delay:270ms]">
-          <GuardianCard daily={daily} />
-        </div>
+      <div className="animate-rise [animation-delay:90ms]">
+        <JourneyCard active={active} />
+      </div>
+      <div className="animate-rise [animation-delay:180ms]">
+        <QuestsCard daily={daily} />
+      </div>
+      <div className="animate-rise [animation-delay:270ms]">
+        <GuardianCard daily={daily} />
       </div>
     </div>
   )

@@ -29,24 +29,26 @@ export function KemoHero({ active, daily }: { active: ActiveLanguage; daily: Dai
   const message = messages[turn % messages.length] ?? ''
   const missing = progress.nextStageXp === null ? 0 : progress.nextStageXp - progress.xp
   return (
-    <section aria-label="Ton compagnon Kémo" className={`${CARD} p-gutter-lg lg:p-gutter-xl flex flex-col items-center text-center gap-gutter-md`}>
-      <p
-        key={turn}
-        role="status"
-        className="relative max-w-sm px-gutter-md py-gutter-sm rounded-2xl bg-accent-soft text-on-surface font-body text-body-md text-pretty animate-pop after:content-[''] after:absolute after:left-1/2 after:-bottom-2 after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-accent-soft after:border-b-0"
-      >
-        {message}
-      </p>
-      <button
-        type="button"
-        onClick={() => setTurn((n) => n + 1)}
-        aria-label="Toucher Kémo pour qu'il te parle"
-        className="rounded-full focus-visible:outline-2 focus-visible:outline-primary cursor-pointer"
-      >
-        <span key={turn} className={`block ${turn === 0 ? 'animate-float' : 'animate-hop'}`}>
-          <Kemo pose={toKemoStage(progress.companionStage)} size="hero" stageLabel={stageLabel} />
-        </span>
-      </button>
+    <section aria-label="Ton compagnon Kémo" className={`${CARD} h-full p-gutter-lg lg:p-gutter-xl flex flex-col items-center text-center gap-gutter-md`}>
+      <div className="flex-1 flex flex-col items-center justify-center gap-gutter-md">
+        <p
+          key={turn}
+          role="status"
+          className="relative max-w-sm px-gutter-md py-gutter-sm rounded-2xl bg-accent-soft text-on-surface font-body text-body-md text-pretty animate-pop after:content-[''] after:absolute after:left-1/2 after:-bottom-2 after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-accent-soft after:border-b-0"
+        >
+          {message}
+        </p>
+        <button
+          type="button"
+          onClick={() => setTurn((n) => n + 1)}
+          aria-label="Toucher Kémo pour qu'il te parle"
+          className="rounded-full focus-visible:outline-2 focus-visible:outline-primary cursor-pointer"
+        >
+          <span key={turn} className={`block ${turn === 0 ? 'animate-float' : 'animate-hop'}`}>
+            <Kemo pose={toKemoStage(progress.companionStage)} size="hero" stageLabel={stageLabel} />
+          </span>
+        </button>
+      </div>
       <div className="w-full flex flex-col gap-gutter-sm">
         <div className="flex items-center justify-between gap-gutter-sm">
           <Link to="/compagnon" className="font-title text-title-md lg:font-headline lg:text-headline-md text-on-surface hover:text-primary">
@@ -84,7 +86,7 @@ export function JourneyCard({ active }: { active: ActiveLanguage }) {
 
   if (!step) {
     return (
-      <article className={`${CARD} p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md`}>
+      <article className={`${CARD} h-full p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md`}>
         <span className="font-body text-label-sm text-primary">Ton parcours</span>
         <h2 className="font-headline text-headline-md text-on-surface">Parcours terminé, bravo !</h2>
         <p className="font-body text-body-md text-on-surface-variant">
@@ -103,7 +105,7 @@ export function JourneyCard({ active }: { active: ActiveLanguage }) {
   const plural = (n: number) => `${n} image${n > 1 ? 's' : ''}`
   const rank = playable.indexOf(step) + 1
   return (
-    <article className={`${CARD} p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md`}>
+    <article className={`${CARD} h-full p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md`}>
       <header className="flex items-start justify-between gap-gutter-sm">
         <div className="flex flex-col gap-gutter-xs">
           <span className="font-body text-label-sm text-primary">
@@ -139,19 +141,21 @@ export function JourneyCard({ active }: { active: ActiveLanguage }) {
         </p>
       </div>
 
-      <PrimaryButton to={`/defi?categorie=${step.category.key}`} icon="play" fullWidth>
-        {step.recorded === 0 ? `Commencer « ${step.category.name} »` : `Continuer « ${step.category.name} »`}
-      </PrimaryButton>
-      {next && next.status === 'locked' && (
-        <Link
-          to="/collection"
-          className="flex items-center gap-gutter-sm p-gutter-sm rounded-lg bg-surface-container-low text-on-surface-variant font-body text-label-sm hover:text-on-surface"
-        >
-          <Icon name="lock" size={16} className="shrink-0" />
-          <span className="flex-1">Ensuite : « {next.category.name} » · {next.challenges.length} images à découvrir</span>
-          <Icon name="chevron_right" size={16} className="shrink-0" />
-        </Link>
-      )}
+      <div className="mt-auto flex flex-col gap-gutter-md">
+        <PrimaryButton to={`/defi?categorie=${step.category.key}`} icon="play" fullWidth>
+          {step.recorded === 0 ? `Commencer « ${step.category.name} »` : `Continuer « ${step.category.name} »`}
+        </PrimaryButton>
+        {next && next.status === 'locked' && (
+          <Link
+            to="/collection"
+            className="flex items-center gap-gutter-sm p-gutter-sm rounded-lg bg-surface-container-low text-on-surface-variant font-body text-label-sm hover:text-on-surface"
+          >
+            <Icon name="lock" size={16} className="shrink-0" />
+            <span className="flex-1">Ensuite : « {next.category.name} » · {next.challenges.length} images à découvrir</span>
+            <Icon name="chevron_right" size={16} className="shrink-0" />
+          </Link>
+        )}
+      </div>
     </article>
   )
 }
@@ -183,7 +187,7 @@ function ImageStrip({ step, recorded }: { step: JourneyStep; recorded: ReadonlyS
 /** Objectifs du jour et série. */
 export function QuestsCard({ daily }: { daily: Daily | null }) {
   return (
-    <section aria-labelledby="objectifs" className={`${CARD} p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md`}>
+    <section aria-labelledby="objectifs" className={`${CARD} h-full p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md`}>
       <div className="flex items-center justify-between gap-gutter-sm">
         <h2 id="objectifs" className="font-title text-title-md lg:font-headline lg:text-headline-md text-on-surface">
           Objectifs du jour
@@ -214,7 +218,7 @@ export function QuestsCard({ daily }: { daily: Daily | null }) {
 export function GuardianCard({ daily }: { daily: Daily | null }) {
   const quest = daily?.quests.find((q) => q.key === 'review')
   return (
-    <article className={`${CARD} p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md overflow-hidden relative`}>
+    <article className={`${CARD} h-full p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md overflow-hidden relative`}>
       <div className="flex items-start gap-gutter-md">
         <span className="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 animate-pop">
           <Icon name="hearing" size={26} />
@@ -243,9 +247,11 @@ export function GuardianCard({ daily }: { daily: Daily | null }) {
           </span>
         )}
       </div>
-      <PrimaryButton to="/valider" icon="hearing" fullWidth>
-        Écouter une voix
-      </PrimaryButton>
+      <div className="mt-auto">
+        <PrimaryButton to="/valider" icon="hearing" fullWidth>
+          Écouter une voix
+        </PrimaryButton>
+      </div>
     </article>
   )
 }
