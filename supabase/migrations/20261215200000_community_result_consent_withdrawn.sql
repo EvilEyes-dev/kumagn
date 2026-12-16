@@ -1,0 +1,11 @@
+-- =============================================================================
+-- WALI — nouvelle valeur de community_result : consent_withdrawn.
+--
+-- Phase communautaire terminée SANS verdict, parce que l'auteur a retiré son
+-- consentement à l'écoute communautaire (community_review). La contribution
+-- passe alors en attente de décision linguistique (migration suivante).
+--
+-- Fichier séparé : PostgreSQL interdit d'utiliser une valeur d'enum dans la
+-- transaction qui l'ajoute.
+-- =============================================================================
+alter type public.community_result add value if not exists 'consent_withdrawn';

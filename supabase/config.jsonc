@@ -146,8 +146,10 @@
     // },
 
     // Allow connections via S3 compatible clients
+    // Désactivé pour le MVP SoussouVoice : surface d'attaque réduite.
+    // L'application et le janitor n'utilisent que l'API Storage standard.
     "s3_protocol": {
-      "enabled": true
+      "enabled": false
     },
 
     // Image transformation API is available to Supabase Pro plan.

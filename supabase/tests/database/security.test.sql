@@ -19,6 +19,11 @@ update public.profiles set role = 'validator'
   where id in ('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-00000000000c');
 update public.profiles set role = 'researcher'
   where id = '00000000-0000-0000-0000-00000000000e';
+-- Depuis la migration 20261215120100, le dépôt « {user_id}/… » de ce circuit
+-- est fermé. Alice est déclarée adulte pour montrer que le refus ne vient
+-- pas de la règle de majorité.
+update public.profiles set adult_attested_at = now()
+  where id = '00000000-0000-0000-0000-00000000000a';
 
 insert into public.sentences (id, prompt_text, is_active) values
   ('10000000-0000-0000-0000-000000000001', '[TEST] phrase factice 1', true),
@@ -49,12 +54,26 @@ select throws_ok(
   $$ insert into storage.objects (bucket_id, name) values ('recordings', '00000000-0000-0000-0000-00000000000d/20000000-0000-0000-0000-000000000001.webm') $$,
   '42501', null, 'upload dans le dossier d''un autre utilisateur refusé');
 
-select lives_ok(
+select throws_ok(
   $$ insert into storage.objects (bucket_id, name) values
-     ('recordings', '00000000-0000-0000-0000-00000000000a/20000000-0000-0000-0000-000000000001.webm'),
-     ('recordings', '00000000-0000-0000-0000-00000000000a/20000000-0000-0000-0000-000000000002.webm') $$,
-  'upload dans son propre dossier accepté');
+     ('recordings', '00000000-0000-0000-0000-00000000000a/20000000-0000-0000-0000-000000000001.webm') $$,
+  '42501', null, 'ancien circuit fermé : dépôt dans son propre dossier refusé (adulte consentant)');
 
+-- Les fichiers nécessaires à la suite de ces tests sont créés en fixture
+-- (administrateur), puisque plus aucun utilisateur ne peut déposer ici.
+reset role;
+insert into storage.objects (bucket_id, name) values
+  ('recordings', '00000000-0000-0000-0000-00000000000a/20000000-0000-0000-0000-000000000001.webm'),
+  ('recordings', '00000000-0000-0000-0000-00000000000a/20000000-0000-0000-0000-000000000002.webm');
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
+
+-- Depuis 20261215120100 (A4), create_recording / submit_transcript /
+-- validate_recording ne sont plus exécutables par les clients. Leurs RÈGLES
+-- MÉTIER restent testées ici en administrateur (reset role), l'identité de
+-- l'utilisateur étant simulée par request.jwt.claims. La fermeture des droits
+-- est testée dans gamified_collection.test.sql.
+reset role;
 select throws_ok(
   $$ select public.create_recording('20000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000002',
        '00000000-0000-0000-0000-00000000000a/20000000-0000-0000-0000-000000000001.webm', 'audio/webm', 3000) $$,
@@ -71,10 +90,12 @@ select results_eq(
   $$ select prompt_text, human_transcript is null from public.recordings where id = '20000000-0000-0000-0000-000000000001' $$,
   $$ values ('[TEST] phrase factice 1'::text, true) $$,
   'prompt_text copié, human_transcript NON prérempli');
+set local role authenticated;
 
 select throws_ok(
   $$ update public.recordings set status = 'validated' where id = '20000000-0000-0000-0000-000000000001' $$,
   '42501', null, 'UPDATE direct interdit (pas d''auto-validation)');
+reset role;
 
 select throws_ok(
   $$ select public.validate_recording('20000000-0000-0000-0000-000000000001', 'validated') $$,
@@ -86,14 +107,20 @@ select lives_ok(
 
 select is((select human_transcript from public.recordings where id = '20000000-0000-0000-0000-000000000001'),
   '[TEST] ce qui a été réellement dit', 'la transcription est nettoyée (trim)');
+set local role authenticated;
 
 -- ---------------------------------------------------------------------------
 -- Bob (validateur) : transcrit le 2e enregistrement, valide le 1er
 -- ---------------------------------------------------------------------------
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
 
-select is((select count(*)::int from storage.objects where bucket_id = 'recordings'), 2,
-  'un validateur peut lire les audios non retirés');
+-- Depuis 20261215120100 : plus aucune lecture tierce de l'ancien circuit
+-- (chemins « {user_id}/… » identifiants).
+-- Seuls les chemins de l'ancien circuit sont comptés : les fichiers « c/… » du
+-- circuit des contributions (éventuellement présents en base) ont leurs propres règles.
+select is((select count(*)::int from storage.objects where bucket_id = 'recordings' and name !~ '^c/'), 0,
+  'ancien circuit : un validateur ne lit plus les audios (chemins identifiants)');
+reset role;
 
 select lives_ok($$ select public.submit_transcript('20000000-0000-0000-0000-000000000002', '[TEST] transcrit par bob') $$,
   'un validateur peut transcrire');
@@ -106,6 +133,7 @@ select throws_ok($$ select public.validate_recording('20000000-0000-0000-0000-00
 
 select lives_ok($$ select public.validate_recording('20000000-0000-0000-0000-000000000001', 'validated') $$,
   'bob valide l''enregistrement d''alice');
+set local role authenticated;
 
 -- ---------------------------------------------------------------------------
 -- Dave (autre contributeur) : ne voit rien d'alice
@@ -128,12 +156,11 @@ select lives_ok($$ select public.record_consent((select c_ai from ids), true) $$
 
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000e","role":"authenticated"}', true);
 
-select results_eq($$ select id from public.ml_eligible_recordings $$,
-  $$ values ('20000000-0000-0000-0000-000000000001'::uuid) $$,
-  'avec consentement : seul l''enregistrement validé est éligible');
+select is((select count(*)::int from public.ml_eligible_recordings), 0,
+  'pseudonymisation : la vue héritée (user_id, chemins identifiants) ne renvoie rien au researcher');
 
-select is((select count(*)::int from storage.objects where bucket_id = 'recordings'), 1,
-  'le researcher ne lit que l''audio éligible');
+select is((select count(*)::int from storage.objects where bucket_id = 'recordings'), 0,
+  'pseudonymisation : le researcher ne lit plus les audios de l''ancien circuit');
 
 select lives_ok(
   $$ insert into public.asr_runs (id, model_id) values ('30000000-0000-0000-0000-000000000001', 'test/model');
