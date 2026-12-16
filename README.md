@@ -1,56 +1,85 @@
-# WALI
+# KUMAGN
 
-> « Chaque voix fait grandir une langue. »
+> « La voix de nos cultures. »
 
-**WALI** est une application ludique d'apprentissage et de découverte du **soussou** (susu), une langue de
-Guinée. Le joueur relève des défis de prononciation, gagne de l'XP, fait évoluer **Kémo**, son compagnon calao,
-complète une collection de mots et peut participer à la communauté en écoutant les prononciations d'autres joueurs.
+**KUMAGN** est un jeu vocal qui fait vivre les langues de Guinée. Une **image** s'affiche avec son sens en
+français ; le joueur la **nomme à voix haute** dans sa langue (soussou ou pular). D'autres joueurs adultes de la
+même langue écoutent anonymement cette réponse et donnent leur avis, puis un **linguiste** rend la décision
+officielle. Chaque réponse fait gagner de l'XP et grandir **Kémo**, le compagnon calao du joueur.
 
-Projet préparé pour le hackathon Orange Digital Center (15–17 décembre 2026). Le dépôt s'appelle encore
-`SoussouVoice`, son nom de travail initial ; l'application s'appelle WALI.
+Aucun mot écrit n'est imposé : c'est le joueur qui apporte le mot, avec sa prononciation. Les enregistrements
+validés constituent peu à peu une ressource vocale pour des langues peu outillées.
+
+Projet préparé pour le hackathon Orange Digital Center (15–17 décembre 2026). Noms antérieurs : **SoussouVoice**
+(nom de travail, encore présent dans le premier texte de consentement) puis **WALI** (présent dans les
+commentaires de migrations déjà appliquées, qui ne sont jamais modifiées).
+
+- Application en ligne : https://kumagn.vercel.app
 
 Les enregistrements vocaux sont des données personnelles : la voix n'est jamais enregistrée ni utilisée sans des
 autorisations explicites et séparées (voir [Données vocales et consentements](#données-vocales-et-consentements)).
 
+## Le jeu
+
+1. **Bienvenue** (`/`) : présentation, inscription ou connexion (e-mail et mot de passe).
+2. **Choix de la langue** : soussou et pular sont jouables ; le malinké est affiché « en préparation ».
+3. **Autorisations**, avant le premier enregistrement : attestation de majorité, collecte de la voix, et un choix
+   unique « Partager ma voix pour qu'elle soit vérifiée » (voir plus bas).
+4. **Défi par image** (`/defi`) : une image et son sens en français (« L'eau », « Le soleil »…) ; le joueur
+   s'enregistre, se réécoute, recommence s'il le souhaite, puis envoie. Un pré-contrôle technique écarte les
+   prises vides ou trop courtes. Les images jamais enregistrées sont proposées en premier.
+5. **Récompenses** : +10 XP par réponse envoyée, écran « Bien joué ! » ou « Kémo a grandi ! » au passage d'un
+   stade, récapitulatif de fin de session.
+6. **Vérifier une prononciation** (`/valider`), mission facultative : écouter la réponse anonyme d'un autre
+   joueur et répondre « Correct », « Incorrect » ou « Je ne sais pas ».
+7. **Collection** (`/collection`) : les images déjà nommées et l'état de chaque réponse (en attente d'avis,
+   validée par un linguiste, non retenue…). **Kémo** (`/compagnon`) : ses stades d'évolution.
+8. **Profil** (`/profil`) : langue, autorisations réglables séparément, liste de ses enregistrements avec retrait
+   définitif, déconnexion.
+9. **Espace linguiste** (`/linguiste`) : réservé au rôle `validator`. Le linguiste ne joue pas : son interface se
+   limite à cet espace et à son profil. Il écoute les réponses classées par résultat communautaire (désaccords,
+   indécis, jugées incorrectes, sans avis, jugées correctes), décide une par une ou par lot et
+   consulte l'historique de ses décisions. Aucune identité d'auteur ni d'évaluateur n'est affichée.
+
+**Engagement** : série de jours consécutifs et objectif du jour (3 actions récompensées), calculés côté
+navigateur à partir de l'historique d'XP du joueur ; micro-animations (Kémo, compteur d'XP) désactivées si le
+système demande moins d'animations.
+
 ## État actuel
 
-Le projet est en cours de développement. Ce README décrit uniquement ce qui existe dans le dépôt.
+**Contenu** :
+- **6 images** (concepts illustrés) : l'eau, le soleil, la maison, l'arbre, bonjour, merci ;
+- **12 défis actifs** : ces 6 images en soussou et en pular ;
+- malinké : langue déclarée « en préparation », sans défi jouable ;
+- les 16 anciens défis à mot écrit soussou (issus du lexique validé `ml/lexicon/slr106_susu_lexicon.csv`) sont
+  **désactivés** ; ce lexique reste en base pour le quiz.
 
-**Disponible dans l'interface (`web/`)**
+**Prévu côté serveur, sans écran** : le **quiz** destiné aux joueurs sans voix (mineurs), fondé sur les mots écrits
+validés (`answer_quiz`). Un mineur ne peut aujourd'hui ni enregistrer ni écouter de voix.
 
-- Création de compte, connexion, déconnexion et reprise de session (Supabase Auth, e-mail et mot de passe).
-- Coquille de l'application WALI : barre latérale en desktop, barre d'onglets en mobile.
-- Routes protégées : `/accueil`, `/defi`, `/collection`, `/profil` exigent une session.
-- L'écran **Accueil** est une coquille vide. **Jouer**, **Collection** et **Profil** affichent « Bientôt
-  disponible ». La page `/compte` (provisoire) permet de se déconnecter.
-
-**Prêt côté serveur, pas encore relié aux écrans**
-
-Le schéma Supabase et ses fonctions (RPC) couvrent déjà : langues cibles, progression et XP par langue, stades de
-Kémo, défis, quiz, contribution vocale, avis communautaires, décisions linguistiques officielles, retrait et
-suppression des enregistrements. Les services TypeScript qui les appellent sont dans `web/src/services/`.
-Ces fonctionnalités sont testées en SQL, mais **aucun écran ne les utilise encore**.
-
-**Contenu linguistique** : une langue disponible (soussou), une en préparation (pular, non jouable).
-Les défis portent sur **16 mots soussou validés** (issus du lexique `ml/lexicon/slr106_susu_lexicon.csv`).
-Aucune illustration de mot n'existe encore.
+**Pas encore fait** : effacement physique automatique des fichiers audio en ligne (voir
+[Limites connues en ligne](#limites-connues-en-ligne)), relecture juridique des textes de consentement, transcription
+écrite par les linguistes, davantage d'images.
 
 ## Organisation du dépôt
 
 ```
-web/              Application WALI : React 19, TypeScript strict, Vite, Tailwind CSS 4
-  src/stitch/       Composants visuels (design Stitch) : boutons, cartes, Kémo, navigation, logo WALI
-  src/features/     Écrans : authentification (auth/), accueil et pages provisoires (home/)
-  src/services/     Accès à Supabase : auth, consentements, progression, défis, contributions, avis
-  src/auth/         Session Supabase partagée par les écrans
+web/              Application KUMAGN : React 19, TypeScript strict, Vite, Tailwind CSS 4
+  src/stitch/       Composants visuels (design Stitch) : boutons, cartes, Kémo, micro, images, navigation, logo
+  src/features/     Écrans, un dossier par fonctionnalité : welcome, auth, home, language, challenge, consent,
+                    review, collection, companion, profile, linguist, streak, contributions
+  src/services/     Accès à Supabase : auth, consentements, progression, défis, contributions, avis, linguiste
+  src/auth/         Session Supabase partagée et rôle du compte (affichage seulement)
   src/hooks/        Hooks réutilisables (capture micro)
+  src/assets/       Kémo, illustrations des concepts, logo KUMAGN (WebP)
   src/lib/          Configuration, client Supabase typé, types générés depuis le schéma
+  vercel.json       Réécriture des routes vers index.html (déploiement Vercel)
 supabase/         Configuration locale, migrations SQL, tests pgTAP
   migrations/       Schéma, RLS, Storage, RPC (une migration par évolution)
-  tests/database/   Tests pgTAP (sécurité, collecte gamifiée)
+  tests/database/   Tests pgTAP (sécurité, collecte, retrait du consentement communautaire, défis par image)
   janitor/          Processus local de suppression des fichiers audio retirés
-ml/               Laboratoire ML expérimental, indépendant de WALI (voir ml/README.md)
-frontend-stitch/  Maquettes Stitch de référence (HTML desktop et mobile, illustrations)
+ml/               Laboratoire ML expérimental, indépendant de KUMAGN (voir ml/README.md)
+frontend-stitch/  Maquettes Stitch de référence (desktop et mobile), illustrations et logo d'origine
 ```
 
 ## Prérequis
@@ -75,7 +104,8 @@ npx supabase@3.6.0 start
 ```
 
 Au premier démarrage, la base est créée et les migrations de `supabase/migrations/` sont appliquées : elles
-contiennent le schéma **et** les données initiales (langues, stades de Kémo, 16 mots, défis, textes de consentement).
+contiennent le schéma **et** les données initiales (langues, stades de Kémo, lexique, concepts illustrés, défis,
+textes de consentement).
 
 > ⚠️ **À confirmer sur une installation vierge.** `supabase/config.jsonc` active un seed (`./seed.sql`), mais ce
 > fichier n'existe pas : le comportement de la CLI dans ce cas (simple avertissement ou erreur) n'a pas encore été
@@ -117,8 +147,12 @@ npm install
 npm run dev
 ```
 
-Ouvrir http://localhost:5173 : sans session, l'application mène à la page de connexion. Après connexion, elle mène
-à `/accueil`.
+Ouvrir http://localhost:5173 : un visiteur arrive sur la page de **Bienvenue**. Après connexion, un joueur arrive
+sur `/accueil`, un linguiste sur `/linguiste`. Une page protégée ouverte sans session mène à la connexion, puis
+revient à cette page.
+
+Le micro du navigateur exige `localhost` ou HTTPS : pour tester depuis un téléphone, utiliser la version en ligne
+(voir [Déploiement](#déploiement-supabase-cloud--vercel)).
 
 ## Migrations
 
@@ -127,6 +161,9 @@ Ouvrir http://localhost:5173 : sans session, l'application mène à la page de c
 | `20261214210227_init_schema.sql` | Profils et rôles, consentements versionnés, bucket audio privé, premier circuit d'enregistrement (fermé aux clients par `20261215120100_gamified_collection.sql`, tables conservées) |
 | `20261215120000_consent_scopes.sql` | Ajout des finalités `community_review` et `linguistic_review` |
 | `20261215120100_gamified_collection.sql` | Langues, progression, Kémo, défis, quiz, contributions, avis, décisions, retrait, données linguistiques initiales |
+| `20261215200000_community_result_consent_withdrawn.sql` | Nouvelle valeur `consent_withdrawn` du résultat communautaire |
+| `20261215200100_community_consent_withdrawal.sql` | Retrait de `community_review` : les réponses en attente d'avis passent directement à la validation linguistique |
+| `20261215220000_image_challenges.sql` | Défis par image (concepts illustrés), 6 images en soussou et en pular, pular disponible, malinké en préparation, anciens défis écrits désactivés |
 
 Appliquer sur la base locale les migrations ajoutées depuis le dernier démarrage, sans effacer les données :
 
@@ -154,7 +191,7 @@ d'en-tête** (fichier généré, limites connues du générateur).
 ## Tests et vérifications
 
 ```bash
-# Base de données (depuis la racine, Supabase local démarré) : tests pgTAP, exécutés puis annulés (rollback)
+# Base de données (depuis la racine, Supabase local démarré) : 245 assertions pgTAP, exécutées puis annulées (rollback)
 npx supabase@3.6.0 test db
 
 # Processus de suppression audio : tests unitaires contre un faux serveur local
@@ -186,14 +223,21 @@ l'interface.
   version actuelle du texte.
   - `ai_evaluation` et `publication` sont enregistrées en base mais **ne pilotent encore aucun usage** dans le
     circuit actuel.
-  - **Aucun écran ne recueille encore ces six autorisations** : elles ne sont aujourd'hui accessibles que par les
-    RPC et les services (`web/src/services/consents.ts`).
+  - **Ce que demande KUMAGN** : avant le premier enregistrement, la collecte, puis un choix unique « Partager ma
+    voix pour qu'elle soit vérifiée », qui enregistre **séparément** `community_review` et `linguistic_review`.
+    Dans le Profil, ces trois autorisations se règlent une par une.
+  - `ai_evaluation`, `training` et `publication` ne sont **jamais demandées** : KUMAGN n'utilise pas les voix des
+    joueurs pour une IA. Elles n'apparaissent dans le Profil que si elles ont été accordées un jour, pour pouvoir
+    les retirer.
+  - Retirer `community_review` fait passer les réponses en attente d'avis directement à la validation
+    linguistique.
 - **Voix réservée aux adultes** (attestation déclarative) : enregistrer sa voix, mais aussi **écouter et évaluer**
-  les contributions d'autres joueurs. Un mineur peut jouer au quiz, sans voix.
+  les contributions d'autres joueurs. Le quiz sans voix prévu pour les mineurs n'a pas encore d'écran.
 - **Pseudonymat** : l'audio est stocké sous une clé aléatoire, et chaque contribution a des identifiants
   indépendants. Un évaluateur n'a accès ni à l'identité de l'auteur, ni à un identifiant permettant de relier deux
   enregistrements. En revanche, **il entend la voix**, qui peut suffire à reconnaître une personne ou à rapprocher
-  plusieurs enregistrements. Pas d'auto-évaluation.
+  plusieurs enregistrements. Pas d'auto-évaluation. Un linguiste ne peut décider ni sur sa propre voix, ni sur une
+  réponse qu'il a déjà évaluée comme joueur.
 - **Validation communautaire** : trois avis décisifs au plus (« Correct » ou « Incorrect » ;
   « Je ne sais pas » n'est pas décisif), cinq attributions au plus. Le verdict communautaire reste provisoire :
   **seul un linguiste habilité** (rôle `validator`) rend une décision officielle.
@@ -202,7 +246,7 @@ l'interface.
   - l'**effacement physique** du fichier n'a lieu qu'au passage du processus `supabase/janitor/audio_janitor.py`,
     lancé **manuellement**, en local, avec la clé `service_role` passée par variable d'environnement (voir
     l'en-tête du script). Aucun planificateur n'est installé ;
-  - restent conservés : l'XP gagnée, les avis et décisions déjà rendus, et une trace minimale (mot demandé, dates) ;
+  - restent conservés : l'XP gagnée, les avis et décisions déjà rendus, et une trace minimale (image demandée, dates) ;
   - une copie déjà téléchargée par un évaluateur ou un linguiste **ne peut pas être révoquée**.
 - **XP** (par langue) :
   - contribution vocale : +10 par soumission enregistrée (y compris si elle est rejetée ensuite), **conservés
@@ -215,8 +259,8 @@ l'interface.
 > ⚠️ Les textes de consentement en base sont des **brouillons non validés juridiquement**. Aucune collecte réelle
 > ne doit avoir lieu avant leur relecture par une personne compétente.
 
-**Rôles** : `contributor` (par défaut), `validator` (linguiste), `researcher`. Un rôle ne s'attribue que par un
-administrateur, en SQL, sur la base concernée :
+**Rôles** : `contributor` (joueur, par défaut), `validator` (linguiste : Espace linguiste et Profil uniquement),
+`researcher`. Un rôle ne s'attribue que par un administrateur, en SQL, sur la base concernée :
 
 ```sql
 update public.profiles set role = 'validator' where id = '<user-uuid>';
@@ -224,12 +268,12 @@ update public.profiles set role = 'validator' where id = '<user-uuid>';
 
 ## Laboratoire ML expérimental (`ml/`)
 
-`ml/` contient un travail de recherche **séparé de WALI** : reconnaissance d'un vocabulaire fermé de commandes
+`ml/` contient un travail de recherche **séparé de KUMAGN** : reconnaissance d'un vocabulaire fermé de commandes
 soussou sur le corpus public SLR106 (MFCC + DTW, puis classifieur de rejet), avec ses résultats mesurés, son
 lexique validé et une API locale expérimentale.
 
-- WALI **n'utilise pas** ce laboratoire : aucun écran, aucun appel réseau, aucun démarrage automatique.
-  Aucune évaluation automatique de la prononciation n'est proposée dans WALI.
+- KUMAGN **n'utilise pas** ce laboratoire : aucun écran, aucun appel réseau, aucun démarrage automatique.
+  Aucune évaluation automatique de la prononciation n'est proposée dans KUMAGN.
 - Installation, données, méthode, résultats et limites : voir [`ml/README.md`](ml/README.md).
 - Le corpus et les modèles (`ml/data/`) sont hors Git.
 
