@@ -177,6 +177,7 @@ Le micro du navigateur exige `localhost` ou HTTPS : pour tester depuis un télé
 | `20261215220000_image_challenges.sql` | Défis par image (concepts illustrés), 6 images en soussou et en pular, pular disponible, malinké en préparation, anciens défis écrits désactivés |
 | `20261216120000_more_image_concepts.sql` | 23 nouveaux concepts illustrés et leurs défis en soussou et en pular (29 au total) |
 | `20261216130000_concept_categories.sql` | Catégories d'images (ordre du parcours) et rattachement de chaque image |
+| `20261216150000_require_review_consent.sql` | Enregistrer exige aussi les deux accords de vérification (écoute communautaire et validation linguistique) |
 
 Appliquer sur la base locale les migrations ajoutées depuis le dernier démarrage, sans effacer les données :
 
@@ -204,7 +205,7 @@ d'en-tête** (fichier généré, limites connues du générateur).
 ## Tests et vérifications
 
 ```bash
-# Base de données (depuis la racine, Supabase local démarré) : 252 assertions pgTAP, exécutées puis annulées (rollback)
+# Base de données (depuis la racine, Supabase local démarré) : 254 assertions pgTAP, exécutées puis annulées (rollback)
 npx supabase@3.6.0 test db
 
 # Processus de suppression audio : tests unitaires contre un faux serveur local
@@ -239,8 +240,9 @@ l'interface.
   - **Ce que demande KUMAGN** : juste après l'inscription, en une action explicite, l'attestation de majorité
     et trois autorisations **enregistrées séparément** : `collection`, `community_review` et `linguistic_review`.
     Elles sont nécessaires pour jouer (vérifier les voix est la raison d'être de l'application) ; chacune se
-    retire dans le Profil, ce qui met le jeu en pause. Cette exigence est appliquée par l'interface ; le serveur,
-    lui, exige la majorité et la collecte pour enregistrer, et la majorité pour écouter.
+    retire dans le Profil, ce qui met le jeu en pause. Le **serveur** l'impose aussi : il refuse tout
+    enregistrement sans majorité, collecte, écoute communautaire **et** validation linguistique (vérifiées à la
+    réservation de l'emplacement et à l'envoi), et toute écoute sans majorité.
   - `ai_evaluation`, `training` et `publication` ne sont **jamais demandées** : KUMAGN n'utilise pas les voix des
     joueurs pour une IA. Elles n'apparaissent dans le Profil que si elles ont été accordées un jour, pour pouvoir
     les retirer.

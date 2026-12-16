@@ -3,7 +3,8 @@
 -- Utilisateurs et fichiers audio : FIXTURES FACTICES.
 --
 -- A  : auteur (collecte + écoute communautaire + validation linguistique)
--- A2 : auteur sans validation linguistique
+-- A2 : auteur qui retire la validation linguistique après son envoi
+--      (depuis 20261216150000, enregistrer exige les deux accords de vérification)
 -- O  : autre auteur (isolation)
 -- B, C, D : évaluateurs adultes ; V : linguiste (validator)
 --
@@ -75,16 +76,18 @@ select public.record_consent((select c_community from ids), true);
 select public.record_consent((select c_linguistic from ids), true);
 select public.start_or_resume_language('sus');
 
-select pg_temp.as_user('22222222-0000-0000-0000-000000000002');  -- A2, sans linguistique
+select pg_temp.as_user('22222222-0000-0000-0000-000000000002');  -- A2 (retirera la validation linguistique)
 select public.attest_adult();
 select public.record_consent((select c_collection from ids), true);
 select public.record_consent((select c_community from ids), true);
+select public.record_consent((select c_linguistic from ids), true);
 select public.start_or_resume_language('sus');
 
 select pg_temp.as_user('22222222-0000-0000-0000-000000000007');  -- O
 select public.attest_adult();
 select public.record_consent((select c_collection from ids), true);
 select public.record_consent((select c_community from ids), true);
+select public.record_consent((select c_linguistic from ids), true);
 select public.start_or_resume_language('sus');
 
 select pg_temp.as_user('22222222-0000-0000-0000-000000000003');  -- B
@@ -192,10 +195,11 @@ select results_eq(
   '6. avec validation linguistique : cA1 dans la file du linguiste, avis partiels visibles');
 
 -- ---------------------------------------------------------------------------
--- 6. Consentement linguistique indépendant (A2 ne l'a jamais accordé)
+-- 6. Consentement linguistique indépendant (A2 le retire après son envoi)
 -- ---------------------------------------------------------------------------
 select pg_temp.as_user('22222222-0000-0000-0000-000000000002');  -- A2
 insert into t select 'cN1', pg_temp.contribute((select ch1 from ids));
+select public.record_consent((select c_linguistic from ids), false);
 select public.record_consent((select c_community from ids), false);
 
 reset role;
@@ -205,7 +209,7 @@ select results_eq(
   '6. sans validation linguistique : la contribution est quand même transférée');
 select ok(private.has_consent('22222222-0000-0000-0000-000000000001', 'linguistic_review')
           and not private.has_consent('22222222-0000-0000-0000-000000000002', 'linguistic_review'),
-  '6. le retrait communautaire ne modifie aucun consentement linguistique');
+  '6. consentements linguistiques indépendants : celui de A reste accordé, celui de A2 retiré');
 
 set local role authenticated;
 select pg_temp.as_user('22222222-0000-0000-0000-000000000006');  -- V

@@ -7,7 +7,7 @@
 -- X et Y (comptes de démonstration).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(166);
+select plan(168);
 
 -- Isolation : les enregistrements déjà présents dans la base (comptes créés à la main
 -- pour tester l'interface) ne doivent pas être proposés aux comptes de ce test. Ils
@@ -478,17 +478,27 @@ select results_eq($$ select status::text, community_result::text from public.con
 set local role authenticated;
 
 -- ---------------------------------------------------------------------------
--- E : collecte seulement. Finalités indépendantes.
+-- E : finalités indépendantes. Depuis 20261216150000, enregistrer exige la
+-- collecte ET les deux accords de vérification ; E les accorde, envoie, puis
+-- retire les deux accords de vérification.
 -- ---------------------------------------------------------------------------
 select set_config('request.jwt.claims', '{"sub":"11111111-0000-0000-0000-000000000005","role":"authenticated"}', true);
 select public.record_consent((select c_collection from ids), true);
 select public.record_consent((select c_ai from ids), true);
+select throws_ok($$ select * from public.begin_contribution((select ch1 from ids)) $$, '42501', null,
+  'collecte seule (et IA) : aucun emplacement de dépôt sans accord de vérification');
+select public.record_consent((select c_community from ids), true);
+select throws_ok($$ select * from public.begin_contribution((select ch1 from ids)) $$, '42501', null,
+  'écoute communautaire sans validation linguistique : toujours refusé');
+select public.record_consent((select c_linguistic from ids), true);
 insert into t select 'k4', audio_key from public.begin_contribution((select ch1 from ids));
 insert into storage.objects (bucket_id, name, metadata) select 'recordings', path, '{"size":24000,"mimetype":"audio/webm"}' from p where who = 'k4';
 insert into t select 'c4', id from public.submit_contribution((select id from t where who = 'k4'), 1200, '{"peak":0.5,"clipped_ratio":0,"voiced_ratio":0.6}');
+select public.record_consent((select c_community from ids), false);
+select public.record_consent((select c_linguistic from ids), false);
 select results_eq($$ select status::text, community_result::text from public.contributions where id = (select id from t where who = 'c4') $$,
-  $$ values ('awaiting_decision'::text, 'not_applicable'::text) $$,
-  'sans consentement communautaire : jamais proposé aux joueurs');
+  $$ values ('awaiting_decision'::text, 'consent_withdrawn'::text) $$,
+  'accords de vérification retirés après l''envoi : plus jamais proposé aux joueurs');
 
 select set_config('request.jwt.claims', '{"sub":"11111111-0000-0000-0000-000000000009","role":"authenticated"}', true);
 select results_eq(
@@ -828,6 +838,8 @@ select throws_ok(
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"11111111-0000-0000-0000-000000000007","role":"authenticated"}', true);
 select public.record_consent((select c_collection from ids), true);
+select public.record_consent((select c_community from ids), true);
+select public.record_consent((select c_linguistic from ids), true);
 select is((select count(*)::int from (
            select public.begin_contribution((select ch1 from ids)) from generate_series(1, 60)) s), 60,
   '60 emplacements de dépôt délivrés dans la journée');
