@@ -117,6 +117,37 @@ frontend-stitch/  Maquettes Stitch de référence (desktop et mobile), illustrat
 Python n'est nécessaire que pour le processus de suppression audio et ses tests (Python ≥ 3.9, bibliothèque
 standard uniquement ; testé en Python 3.12), et pour le laboratoire ML (voir `ml/README.md`).
 
+## Démarrage rapide (une seule commande)
+
+Prérequis : **Node.js** `^20.19` ou `≥ 22.12`, et **Docker** démarré (Docker Desktop sous Windows et macOS).
+
+```bash
+git clone https://github.com/EvilEyes-dev/kumagn.git
+cd kumagn
+npm start
+```
+
+`npm start` (script `scripts/start.mjs`) fait tout le reste :
+
+1. vérifie Node.js et Docker, et explique quoi installer s'il manque quelque chose ;
+2. installe les dépendances du site (`web/`) ;
+3. démarre la base **locale** Supabase (CLI 3.6.0 téléchargée automatiquement) : au premier lancement, les images
+   Docker sont téléchargées (quelques minutes) et toutes les migrations sont appliquées ;
+4. crée `web/.env.local` avec l'adresse de l'API locale et la clé **publique** (jamais la clé secrète) ; un fichier
+   existant n'est jamais écrasé ;
+5. lance le site sur http://localhost:5173.
+
+Chacun travaille sur **sa propre base locale** : la base en ligne n'est jamais touchée.
+
+| Commande | Effet |
+|---|---|
+| `npm start` | base locale + site |
+| `npm start -- --studio` | idem, avec l'interface d'administration de la base (http://127.0.0.1:54323) |
+| `npm run stop` | arrête la base locale (les données sont conservées) |
+
+Les e-mails envoyés en local (« mot de passe oublié ») ne partent pas : ils sont capturés par Mailpit,
+http://127.0.0.1:54324. Le détail des étapes, pour un lancement manuel, est dans la section suivante.
+
 ## Lancement local
 
 Toutes les commandes `npx supabase@3.6.0` se lancent depuis la **racine du dépôt**.

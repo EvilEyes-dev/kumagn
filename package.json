@@ -1,0 +1,13 @@
+{
+  "name": "kumagn",
+  "private": true,
+  "description": "KUMAGN — la voix de nos cultures. Lancement local en une commande : npm start.",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "stop": "node scripts/stop.mjs"
+  }
+}
