@@ -22,20 +22,28 @@ autorisations explicites et séparées (voir [Données vocales et consentements]
 ## Le jeu
 
 1. **Bienvenue** (`/`) : présentation, inscription ou connexion (e-mail et mot de passe).
-2. **Choix de la langue** : soussou et pular sont jouables ; le malinké est affiché « en préparation ».
-3. **Autorisations**, avant le premier enregistrement : attestation de majorité, collecte de la voix, et un choix
-   unique « Partager ma voix pour qu'elle soit vérifiée » (voir plus bas).
+2. **Avant de commencer**, juste après l'inscription et tant que ce n'est pas accepté : un écran unique, à la place
+   de tous les écrans du jeu. Le joueur certifie avoir 18 ans ou plus et accepte, par une action explicite
+   (« J'accepte et je commence », rien n'est pré-coché), que sa voix soit enregistrée puis écoutée par d'autres
+   joueurs adultes et par des linguistes. La vérification est la raison d'être de KUMAGN : sans cet accord, on ne
+   joue pas (seule la déconnexion reste possible).
+3. **Choix de la langue** : soussou et pular sont jouables ; le malinké est affiché « en préparation ».
 4. **Défi par image** (`/defi`) : une image et son sens en français (« L'eau », « Le soleil »…) ; le joueur
    s'enregistre, se réécoute, recommence s'il le souhaite, puis envoie. Un pré-contrôle technique écarte les
-   prises vides ou trop courtes. Les images jamais enregistrées sont proposées en premier.
+   prises vides ou trop courtes. La session porte sur la catégorie en cours du parcours (ou celle choisie dans la
+   Collection), images jamais enregistrées d'abord.
 5. **Récompenses** : +10 XP par réponse envoyée, écran « Bien joué ! » ou « Kémo a grandi ! » au passage d'un
-   stade, récapitulatif de fin de session.
+   stade, récapitulatif de fin de session (« Catégorie terminée ! Nouvelle catégorie débloquée »).
 6. **Vérifier une prononciation** (`/valider`), mission facultative : écouter la réponse anonyme d'un autre
    joueur et répondre « Correct », « Incorrect » ou « Je ne sais pas ».
-7. **Collection** (`/collection`) : les images déjà nommées et l'état de chaque réponse (en attente d'avis,
-   validée par un linguiste, non retenue…). **Kémo** (`/compagnon`) : ses stades d'évolution.
-8. **Profil** (`/profil`) : langue, autorisations réglables séparément, liste de ses enregistrements avec retrait
-   définitif, déconnexion.
+7. **Collection : un parcours par catégories** (`/collection`) : Salutations et maison, Fruits, Légumes,
+   Tubercules et céréales, Vêtements, Nature et animaux, Arbres. Seule la première est ouverte au départ ; une
+   catégorie s'ouvre quand **toutes les images de la précédente ont été envoyées** (sans attendre leur validation).
+   Une catégorie verrouillée ne s'ouvre pas ; une catégorie sans image (« Bientôt ») ne bloque pas la suite. Une
+   catégorie ouverte (`/collection/<catégorie>`) montre ses images, l'état de chaque réponse (en attente d'avis,
+   validée par un linguiste, non retenue, non partagée…) et un bouton « Jouer cette catégorie ». **Kémo** (`/compagnon`) : ses stades d'évolution.
+8. **Profil** (`/profil`) : langue, autorisations (retirer l'une des trois met le jeu en pause jusqu'à un nouvel
+   accord), liste de ses enregistrements avec retrait définitif, déconnexion.
 9. **Espace linguiste** (`/linguiste`) : réservé au rôle `validator`. Le linguiste ne joue pas : son interface se
    limite à cet espace et à son profil. Il écoute les réponses classées par résultat communautaire (désaccords,
    indécis, jugées incorrectes, sans avis, jugées correctes), décide une par une ou par lot et
@@ -48,8 +56,11 @@ système demande moins d'animations.
 ## État actuel
 
 **Contenu** :
-- **6 images** (concepts illustrés) : l'eau, le soleil, la maison, l'arbre, bonjour, merci ;
-- **12 défis actifs** : ces 6 images en soussou et en pular ;
+- **29 images** (concepts illustrés) : aliments (mangue, manioc, gombo, arachides, tomates…), vêtements, animaux,
+  nature et vie quotidienne (l'eau, le soleil, la route, le champ…), salutations (bonjour, merci) ;
+- les photos sont **générées par IA** (sauf « Merci », illustration d'origine) ; sources dans
+  `frontend-stitch/assets/images/`, versions WebP de l'application dans `web/src/assets/concepts/` ;
+- **58 défis actifs** : ces 29 images en soussou et en pular ;
 - malinké : langue déclarée « en préparation », sans défi jouable ;
 - les 16 anciens défis à mot écrit soussou (issus du lexique validé `ml/lexicon/slr106_susu_lexicon.csv`) sont
   **désactivés** ; ce lexique reste en base pour le quiz.
@@ -164,6 +175,8 @@ Le micro du navigateur exige `localhost` ou HTTPS : pour tester depuis un télé
 | `20261215200000_community_result_consent_withdrawn.sql` | Nouvelle valeur `consent_withdrawn` du résultat communautaire |
 | `20261215200100_community_consent_withdrawal.sql` | Retrait de `community_review` : les réponses en attente d'avis passent directement à la validation linguistique |
 | `20261215220000_image_challenges.sql` | Défis par image (concepts illustrés), 6 images en soussou et en pular, pular disponible, malinké en préparation, anciens défis écrits désactivés |
+| `20261216120000_more_image_concepts.sql` | 23 nouveaux concepts illustrés et leurs défis en soussou et en pular (29 au total) |
+| `20261216130000_concept_categories.sql` | Catégories d'images (ordre du parcours) et rattachement de chaque image |
 
 Appliquer sur la base locale les migrations ajoutées depuis le dernier démarrage, sans effacer les données :
 
@@ -191,7 +204,7 @@ d'en-tête** (fichier généré, limites connues du générateur).
 ## Tests et vérifications
 
 ```bash
-# Base de données (depuis la racine, Supabase local démarré) : 245 assertions pgTAP, exécutées puis annulées (rollback)
+# Base de données (depuis la racine, Supabase local démarré) : 252 assertions pgTAP, exécutées puis annulées (rollback)
 npx supabase@3.6.0 test db
 
 # Processus de suppression audio : tests unitaires contre un faux serveur local
@@ -223,9 +236,11 @@ l'interface.
   version actuelle du texte.
   - `ai_evaluation` et `publication` sont enregistrées en base mais **ne pilotent encore aucun usage** dans le
     circuit actuel.
-  - **Ce que demande KUMAGN** : avant le premier enregistrement, la collecte, puis un choix unique « Partager ma
-    voix pour qu'elle soit vérifiée », qui enregistre **séparément** `community_review` et `linguistic_review`.
-    Dans le Profil, ces trois autorisations se règlent une par une.
+  - **Ce que demande KUMAGN** : juste après l'inscription, en une action explicite, l'attestation de majorité
+    et trois autorisations **enregistrées séparément** : `collection`, `community_review` et `linguistic_review`.
+    Elles sont nécessaires pour jouer (vérifier les voix est la raison d'être de l'application) ; chacune se
+    retire dans le Profil, ce qui met le jeu en pause. Cette exigence est appliquée par l'interface ; le serveur,
+    lui, exige la majorité et la collecte pour enregistrer, et la majorité pour écouter.
   - `ai_evaluation`, `training` et `publication` ne sont **jamais demandées** : KUMAGN n'utilise pas les voix des
     joueurs pour une IA. Elles n'apparaissent dans le Profil que si elles ont été accordées un jour, pour pouvoir
     les retirer.
@@ -290,7 +305,7 @@ Le site seul ne suffit pas : il appellerait `127.0.0.1:54321`, c'est-à-dire l'a
 ### 1. Supabase Cloud
 
 1. Créer un projet sur https://supabase.com (région proche des joueurs) et noter son **mot de passe de base**.
-2. Depuis la racine du dépôt, lier le projet puis appliquer les 6 migrations de `supabase/migrations/` :
+2. Depuis la racine du dépôt, lier le projet puis appliquer les migrations de `supabase/migrations/` :
 
    ```bash
    npx supabase@3.6.0 login
